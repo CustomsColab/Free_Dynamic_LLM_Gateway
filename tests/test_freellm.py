@@ -14,7 +14,7 @@ from freellm import FreeLLM, AllModelsFailed, tool  # noqa: E402
 
 HOST_TO_GW = {"api.groq.com": "groq", "api.cerebras.ai": "cerebras", "openrouter.ai": "openrouter",
               "generativelanguage.googleapis.com": "gemini", "api.mistral.ai": "mistral",
-              "integrate.api.nvidia.com": "nvidia"}
+              "integrate.api.nvidia.com": "nvidia", "api.fastrouter.ai": "fastrouter"}
 
 
 def ok(text="hi", tool_calls=None, headers=None):

@@ -146,21 +146,24 @@ class TestSlowModelsAndPayments(unittest.TestCase):
         def slow(req):
             raise httpx.ReadTimeout("slow", request=req)
         env.script = {"nvidia": [slow], "gemini": [ok("from gemini")], "mistral": [ok("from mistral")], "groq": [ok("from groq")]}
-        llm = env.llm(registry=reg(ROWS))
+        llm = env.llm(registry=reg(ROWS), task_order={"animation": ["kimi"]})
         res = llm.chat("hi", task="animation")
         why = " ".join(w for _, w in res.attempts)
         self.assertIn("timed out after 300s", why)
         self.assertNotEqual(res.text, "")
+        blocked = {b["what"]: b["reason"] for b in llm.blocked()}
+        self.assertIn("timed out", blocked["nvidia/moonshotai/kimi-k3.1-pro"])          # skipped for hours, not retried on every request
+        self.assertNotIn("moonshotai/kimi-k3.1-pro", [c["model_id"] for c in llm.candidates("animation")])
 
     def test_402_blocks_only_that_model_not_the_whole_gateway(self):
         env = Env()
-        env.script = {"mistral": [httpx.Response(402, json={"message": "Payment required for mistral-medium"}), ok("small works")],
+        env.script = {"mistral": [httpx.Response(402, json={"message": "Payment required for mistral-code"}), ok("small works")],
                       "nvidia": [ok("n")], "gemini": [ok("g")], "groq": [ok("r")]}
-        llm = env.llm(registry=reg(ROWS), task_order={"coding": ["mistral medium 3.5"]})
+        llm = env.llm(registry=reg(ROWS + [("mistral", {"id": "mistral-small-latest"})]), task_order={"coding": ["mistral code"]})
         llm.chat("hi", task="coding")
         blocked = {b["what"]: b for b in llm.blocked()}
-        self.assertIn("mistral/mistral-medium-3.5", blocked)
-        self.assertIn("payment", blocked["mistral/mistral-medium-3.5"]["reason"])
+        self.assertIn("mistral/mistral-code-latest", blocked)
+        self.assertIn("payment", blocked["mistral/mistral-code-latest"]["reason"])
         self.assertNotIn("gateway mistral", blocked)                           # other Mistral models stay usable
         self.assertTrue(any(m["gateway"] == "mistral" for m in llm.candidates("coding")))
 
@@ -186,7 +189,8 @@ class TestTaskOrder(unittest.TestCase):
     def test_animation_prefers_listed_models_first(self):
         llm = Env().llm(registry=reg(ROWS))
         c = llm.candidates("animation")
-        self.assertEqual(c[0]["model_id"], "moonshotai/kimi-k3.1-pro")
+        self.assertEqual(c[0]["model_id"], "gemini-3.8-flash")                          # Kimi is listed later (slow on NVIDIA)
+        self.assertIn("moonshotai/kimi-k3.1-pro", [x["model_id"] for x in c][:6])
         self.assertNotIn("gemini-3.1-pro-preview", [x["model_id"] for x in c])        # paid-only on Google's free tier
         self.assertIn("gemini-3.8-flash", [x["model_id"] for x in c][:4])
         paid = Env().llm(registry=reg(ROWS), allow_paid=True).candidates("animation")
@@ -194,10 +198,10 @@ class TestTaskOrder(unittest.TestCase):
 
     def test_custom_order_and_fallthrough_when_blocked(self):
         env = Env()
-        llm = env.llm(registry=reg(ROWS), task_order={"animation": ["kimi", "mistral medium"]})
+        llm = env.llm(registry=reg(ROWS), task_order={"animation": ["kimi", "gemini 3.8 flash"]})
         self.assertEqual(llm.candidates("animation")[0]["model_id"], "moonshotai/kimi-k3.1-pro")
         llm._exhaust(next(m for m in llm.candidates("animation")[:1]), env.t + 3600, "daily")  # block kimi
-        self.assertEqual(llm.candidates("animation")[0]["model_id"], "mistral-medium-3.5")
+        self.assertEqual(llm.candidates("animation")[0]["model_id"], "gemini-3.8-flash")
 
     def test_per_call_prefer_models(self):
         llm = Env().llm(registry=reg(ROWS))
@@ -248,13 +252,97 @@ class TestCompareAndBuild(unittest.TestCase):
                        ("fastrouter", {"id": "google/gemini-2.5-flash", "pricing": {"prompt": "0.0000003", "completion": "0.0000025"}})]
         env = Env()
         llm = env.llm(registry=reg(rows))
-        top = llm.candidates("planning")
+        top = llm.candidates("animation")
         self.assertEqual(top[0]["uid"], "fastrouter/google/gemini-3.1-pro-preview")
+        self.assertFalse([c for c in llm.candidates("planning") if c["gateway"] == "fastrouter"])     # script-writer: no credits spent
+        self.assertFalse([c for c in llm.candidates("chat") if c["gateway"] == "fastrouter"])
         self.assertFalse([c for c in top if c["gateway"] == "gemini" and "pro" in c["model_id"]])      # Google direct Pro: paid, skipped
         self.assertFalse([c for c in top if c["uid"] == "fastrouter/google/gemini-2.5-flash"] and False)
-        self.assertNotIn("fastrouter/google/gemini-2.5-flash", [c["uid"] for c in llm.candidates("planning", prefer_models=["gemini 3.1 pro"])])  # priced, not listed -> credits not spent
+        self.assertNotIn("fastrouter/google/gemini-2.5-flash", [c["uid"] for c in llm.candidates("animation", prefer_models=["gemini 3.1 pro"])])  # priced, not listed -> credits not spent
         none = env.llm(registry=reg(rows), paid_gateways=[])
-        self.assertFalse([c for c in none.candidates("planning") if c["gateway"] == "fastrouter"])
+        self.assertFalse([c for c in none.candidates("animation") if c["gateway"] == "fastrouter"])
+
+    def test_finish_reason_length_is_reported_as_truncated(self):
+        env = Env()
+        cut = lambda req: httpx.Response(200, json={"choices": [{"message": {"content": "x = ("}, "finish_reason": "length"}]})
+        env.script = {g: [cut, ok("fine")] for g in ("gemini", "nvidia", "groq", "mistral")}
+        llm = env.llm(registry=reg(ROWS))
+        events = []
+        with llm.listen(events.append):
+            r1 = llm.chat("hi")
+            r2 = llm.chat("hi")
+        self.assertTrue(r1.truncated)
+        self.assertFalse(r2.truncated)
+        self.assertEqual([e["finish_reason"] for e in events if e["kind"] == "ok"][0], "length")
+
+    def test_account_wide_credit_402_blocks_the_whole_gateway_at_once(self):
+        import os
+        os.environ["FASTROUTER_API_KEY"] = "x"
+        rows = [("fastrouter", {"id": f"google/gemini-{v}-pro", "pricing": {"prompt": "0.000002", "completion": "0.00001"}}) for v in ("3.1", "2.5")] + ROWS
+        env = Env()
+        calls = []
+
+        def broke(req):
+            calls.append(str(req.url))
+            return httpx.Response(402, json={"error": {"message": "user credit limit exceeded"}})
+        env.script = {"fastrouter": [broke] * 5, "gemini": [ok("fine")] * 5, "nvidia": [ok("fine")] * 5, "groq": [ok("fine")] * 5, "mistral": [ok("fine")] * 5}
+        llm = env.llm(registry=reg(rows))
+        res = llm.chat("hi", task="animation")
+        self.assertEqual(len([c for c in calls if "fastrouter" in c]), 1)           # one try, not three
+        self.assertNotEqual(res.gateway, "fastrouter")
+        self.assertIn("credits used up", llm.blocked().__repr__())
+
+    def test_model_specific_402_blocks_only_that_model(self):
+        env = Env()
+        sub = lambda req: httpx.Response(402, json={"error": {"message": "You need a subscription to access this API."}})
+        env.script = {"mistral": [sub] + [ok("fine")] * 4, "gemini": [ok("fine")] * 4, "nvidia": [ok("fine")] * 4, "groq": [ok("fine")] * 4}
+        llm = env.llm(registry=reg(ROWS))
+        llm.chat("hi")
+        gw_blocked = [b for b in llm.blocked() if b.get("what") == "mistral"]
+        self.assertFalse(gw_blocked)
+
+    def test_instant_failures_do_not_use_up_the_attempt_limit(self):
+        """8 models that fail at once (402/401...) must not stop the router from reaching a working one."""
+        env = Env()
+        dead = lambda req: httpx.Response(404, json={"error": {"message": "model gone"}})
+        rows = [("groq", {"id": f"model-{i}-70b", "context_window": 131072}) for i in range(8)] + [("mistral", {"id": "mistral-small-latest"})]
+        env.script = {"groq": [dead] * 20, "mistral": [ok("finally")]}
+        llm = env.llm(registry=reg(rows), max_attempts=3)
+        self.assertEqual(llm.chat("hi").text, "finally")
+
+    def test_image_generation_models_are_not_text_models(self):
+        for mid in ("gemini-2.5-flash-image", "gemini-3.1-flash-image-preview", "google/gemini-3-pro-image-preview", "gemini-3.1-flash-image"):
+            self.assertFalse(freellm.is_text_model(mid), mid)
+        for mid in ("gemini-2.5-flash", "gemini-3.8-flash", "google/gemini-3.1-pro-preview", "qwen3-vl-235b", "pixtral-large-latest"):
+            self.assertTrue(freellm.is_text_model(mid), mid)
+
+    def test_mistral_frontier_models_are_paid_and_gateways_can_be_skipped(self):
+        llm = Env().llm(registry=reg(ROWS))
+        ids = [m["model_id"] for m in llm.candidates("animation")]
+        self.assertNotIn("mistral-medium-3.5", ids)                       # needs a Mistral subscription
+        self.assertIn("mistral-code-latest", [m["model_id"] for m in llm.candidates("coding")])
+        none = Env().llm(registry=reg(ROWS), skip_gateways=["mistral"])
+        self.assertFalse([m for m in none.candidates("coding") if m["gateway"] == "mistral"])
+
+    def test_default_attempt_limit_is_ten(self):
+        self.assertEqual(Env().llm(registry=reg(ROWS)).max_attempts, 10)
+
+    def test_plan_prompt_has_word_limits_and_trim_plan_enforces_them(self):
+        p = ak.build_plan_prompt("photosynthesis", "remotion", duration_s=15)
+        self.assertIn("WORD LIMITS", p)
+        self.assertIn("under", p)
+        long_ = " ".join(["word"] * 60)
+        plan = ak.Plan(topic="x", title=long_, lesson=long_, facts=[long_] * 9,
+                       beats=[{"title": "t", "what_happens": long_, "motion": long_, "caption": long_, "takeaway": long_,
+                               "visuals": [long_] * 6, "on_screen_text": "6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂"}])
+        ak.trim_plan(plan)
+        b = plan.beats[0]
+        self.assertLessEqual(len(plan.title.split()), 8)
+        self.assertLessEqual(len(plan.facts), 5)
+        self.assertLessEqual(len(b["what_happens"].split()), 20)
+        self.assertLessEqual(len(b["caption"].split()), 12)
+        self.assertEqual(len(b["visuals"]), 3)
+        self.assertEqual(b["on_screen_text"], "6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂")      # equations are never cut
 
     def test_extract_code(self):
         t = "intro\n```python\nprint(1)\n```\ntext\n```python\nprint('longer one')\nx=2\n```"

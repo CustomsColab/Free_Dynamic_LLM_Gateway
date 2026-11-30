@@ -8,6 +8,7 @@ Short topic -> script-writer LLM (detailed steps) -> fact-checker LLM -> teacher
 Developed by K M Ramyasri, TGT — Suthukeny High School.
 """
 
+import contextlib
 import json
 import os
 import re
@@ -173,8 +174,12 @@ class VidyaLLM(FreeLLM):
         return reg
 
 
+APP_BUILD = "2026-11-30-g"           # shown in the sidebar: tells you which app.py is really running
+
+
 @st.cache_resource(show_spinner=False)
-def get_router() -> VidyaLLM:
+def get_router(freellm_stamp: float = 0.0) -> VidyaLLM:
+    # freellm_stamp = freellm.py's modification time: a NEW freellm.py makes a NEW router instead of the stale cached one.
     # One shared router per server: its ledger of today's rate limits is shared by all teachers.
     return VidyaLLM(
         state_path=str(APP_DIR / ".freellm_state.json"),
@@ -184,7 +189,18 @@ def get_router() -> VidyaLLM:
     )
 
 
-router = get_router()
+router = get_router((APP_DIR / "freellm.py").stat().st_mtime)
+
+
+def listening(callback):
+    """router.listen(callback) for the live pipeline panel; with an OLD freellm.py (no listen) the app still works, just
+    without the per-model cards."""
+    return router.listen(callback) if hasattr(router, "listen") else contextlib.nullcontext()
+
+
+if not hasattr(router, "listen"):
+    st.warning("⚠️ Your **freellm.py is an old version** (the live model cards, Gemini Pro fix and timeouts are missing). "
+               "Replace freellm.py with the one from the update package, then reboot the app.")
 
 TASK_MODES = {
     "Best coder (recommended)": dict(task="animation", prefer="quality"),
@@ -195,6 +211,7 @@ TASK_MODES = {
 # --- SIDEBAR ---
 with st.sidebar:
     st.header("🧠 Free AI Models")
+    st.caption(f"App build `{APP_BUILD}` · router: {'new ✅' if hasattr(router, 'listen') else 'OLD ❌ (reboot the app / replace freellm.py)'}")
     st.caption("Routed by `freellm.py` — picks the best free model and skips any that hit today's limit.")
     mode_label = st.selectbox("Model choice", list(TASK_MODES.keys()))
     min_size = st.select_slider(
@@ -339,8 +356,9 @@ def summarize_render_error(raw: str) -> str:
 
 
 def call_llm_for_tsx(user_prompt: str, previous_code: str = "", feedback: str = "",
-                     exclude: list | None = None, pin: str | None = None) -> tuple[str, str]:
-    """Ask the free-model router for scene code. Returns (code, 'gateway/model' that answered).
+                     exclude: list | None = None, pin: str | None = None,
+                     max_tokens: int = CODE_MAX_TOKENS) -> tuple[str, str, bool]:
+    """Ask the free-model router for scene code. Returns (code, 'gateway/model' that answered, was_cut_off).
     pin = a model name the teacher chose ("kimi k3"); if it is unavailable the router falls back to the best other model."""
     messages = [{"role": "system", "content": ak.system_prompt("remotion")}, {"role": "user", "content": user_prompt}]
     if feedback:
@@ -354,8 +372,8 @@ def call_llm_for_tsx(user_prompt: str, previous_code: str = "", feedback: str = 
     elif pin:
         filters.update(model=pin, fallback=True)
     # auto_context is off: prompts are < 15K tokens, and with it on, models whose context the gateway does not report would be skipped.
-    res = router.chat(messages, temperature=0.2, max_tokens=CODE_MAX_TOKENS, auto_context=False, **filters)
-    return extract_code(res.text), f"{res.gateway}/{res.model_id}"
+    res = router.chat(messages, temperature=0.2, max_tokens=max_tokens, auto_context=False, **filters)
+    return extract_code(res.text), f"{res.gateway}/{res.model_id}", bool(getattr(res, "truncated", False))
 
 
 def make_plan(topic: str, seconds: int, pipe: Pipeline, pin: str | None = None):
@@ -380,7 +398,7 @@ def make_plan(topic: str, seconds: int, pipe: Pipeline, pin: str | None = None):
             else:
                 pipe.end(key, ok=False, note="Fact-check unavailable; keeping the first plan.")
 
-    with router.listen(pipe.on_llm_event):
+    with listening(pipe.on_llm_event):
         return ak.plan_animation(
             router, f"{subject}: {topic}", "remotion", audience=f"{class_level} students in a rural Indian school",
             duration_s=seconds, language=language_note, components=ART_COMPONENTS, verify=True,
@@ -439,14 +457,27 @@ def generate_and_render(topic: str, seconds: int, pipe: Pipeline, plan=None, sto
     board = storyboard or (plan.to_text(seconds) if plan is not None else None)
     user_prompt = build_user_prompt(topic, seconds, board) if use_llm else ""
 
+    cut_off = {"last": False}
+
     def write(label: str, previous: str = "", feedback: str = "", exclude=None) -> str:
         pipe.begin("code", note=label)
+        tokens = CODE_MAX_TOKENS
+        if cut_off["last"]:
+            # The last reply hit the output-token limit (thinking models spend part of that budget on reasoning).
+            tokens = CODE_MAX_TOKENS * 2
+            feedback = (feedback + "\n\n" if feedback else "") + (
+                "IMPORTANT: your previous reply was CUT OFF by the output limit. Write a COMPACT but complete file: "
+                "no comments, no blank lines, short helper functions, at most ~350 lines, and finish with the closing braces.")
         try:
-            with router.listen(pipe.on_llm_event):
-                code, model = call_llm_for_tsx(user_prompt, previous_code=previous, feedback=feedback, exclude=exclude, pin=pin)
+            with listening(pipe.on_llm_event):
+                code, model, cut = call_llm_for_tsx(user_prompt, previous_code=previous, feedback=feedback, exclude=exclude,
+                                                    pin=pin, max_tokens=tokens)
         except BaseException:
             pipe.end("code", ok=False)
             raise
+        cut_off["last"] = cut
+        if cut:
+            pipe.note("code", "The model's reply was cut off by the output limit; the repair asks for a more compact file.", bad=True)
         models_used.append(model)
         pipe.end("code", note=f"{code.count(chr(10)) + 1} lines of code written by {model}")
         return code
@@ -716,7 +747,12 @@ def run_job(job: dict) -> None:
                 st.session_state.plan_state = None
                 pipe.finish(True, "Video delivered. Teacher: please verify every label and fact before class.")
             else:
-                pipe.finish(False, "Render failed after the repair attempts. Open Edit & Re-render Code to fix by hand.")
+                if pipe.stages["render"]["status"] == "wait":
+                    pipe.finish(False, "Nothing was rendered: the code stayed incomplete and no model could repair it "
+                                       "(see the code-writer card for each model's reason). Try again later, or pick another "
+                                       "code-writer under Advanced.")
+                else:
+                    pipe.finish(False, "Render failed after the repair attempts. Open Edit & Re-render Code to fix by hand.")
                 st.session_state.last_result = {"ok": False, "code": result["code"], "seconds": seconds}
                 st.session_state.last_failure = result["error"]
     except AllModelsFailed as e:

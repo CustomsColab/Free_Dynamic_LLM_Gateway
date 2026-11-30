@@ -162,6 +162,8 @@ _LIB_RULES["remotion"] = """LIBRARY: Remotion (React + TypeScript) with 100% inl
 - LIFE: nothing is ever static: `Math.sin(frame * 0.2)` floating, wiggling, rippling; 15+ particles or bubbles of different sizes using
   deterministic positions (no Math.random: renders must be repeatable); `spring()` entrances for callout cards.
 - HUD: header bar with the lesson title and an animated step pill / progress bar that changes with the acts ("Step 1: ..." -> "Step 2: ..." -> ...).
+- SIZE: keep the file COMPACT and finish it: at most about 400 lines, no comments, build repeated shapes with arrays + `.map()` and small helper
+  components. A complete shorter file beats a long one that is cut off (a cut-off file is useless).
 - Keep it one file, valid TSX, every tag closed, no `any` tricks that break compilation."""
 
 _REQUIRED_FINISH = """BEFORE YOU ANSWER, silently check this list and fix the code until every item is true:
@@ -574,12 +576,37 @@ _PLAN_SHAPE = """{
 }"""
 
 
+def _words(text: str, n: int) -> str:
+    w = str(text).split()
+    return str(text).strip() if len(w) <= n else " ".join(w[:n]).rstrip(",;:") + "."
+
+
+def trim_plan(plan: "Plan") -> "Plan":
+    """Enforce the word limits even when a model ignores them (long plans make the code-writer slow and its code too long).
+    on_screen_text is left alone: equations must stay exact."""
+    plan.title, plan.lesson = _words(plan.title, 8), _words(plan.lesson, 18)
+    plan.facts = [_words(f, 14) for f in plan.facts[:5]]
+    for b in plan.beats:
+        for key, n in (("what_happens", 20), ("motion", 20), ("caption", 12), ("takeaway", 10), ("title", 8)):
+            if b.get(key):
+                b[key] = _words(b[key], n)
+        v = b.get("visuals")
+        if isinstance(v, list):
+            b["visuals"] = [_words(x, 10) for x in v[:3]]
+        elif isinstance(v, str):
+            b["visuals"] = _words(v, 30)
+    return plan
+
+
 def build_plan_prompt(topic: str, library: str = "manim", *, audience: str = "school students (grades 8-12)",
                       duration_s: float = 15, language: str = "English", components: Optional[list | str] = None) -> str:
     n = _beat_count(duration_s)
     names = ALL_COMPONENTS if components == "all" else list(components or [])
     avail = (f"\nReady-made art the animator can place: {', '.join(names)}. Everything else must be describable as simple SVG/vector shapes."
              if library == "remotion" and names else "")
+    limits = (f"WORD LIMITS (strict: a short plan is quicker to animate and cannot be cut off): title <= 8 words; lesson <= 18 words; "
+              f"at most 5 facts of <= 14 words; per beat: what_happens <= 20 words, at most 3 visuals of <= 10 words each, "
+              f"motion <= 20 words, caption <= 12 words, takeaway <= 10 words. The WHOLE plan must stay under {60 + 55 * n} words.")
     return (f"ROLE: SCRIPTWRITER for a lively educational cartoon. You turn a SHORT topic into a detailed step-by-step animation plan.\n\n"
             f"TOPIC: {topic}\nAUDIENCE: {audience}\nLENGTH: {duration_s:g} seconds ({int(duration_s * 30)} frames at 30 fps)\nCAPTION LANGUAGE: {language}{avail}\n\n"
             f"Think like a teacher AND an animator:\n"
@@ -591,7 +618,8 @@ def build_plan_prompt(topic: str, library: str = "manim", *, audience: str = "sc
             f"4. Where the topic has an equation, formula, label or number, make it POP UP at the moment the matching event happens "
             f"(put the exact text in on_screen_text, max 40 characters; use unicode subscripts like CO₂, H₂O).\n"
             f"5. Be scientifically/mathematically CORRECT. Double-check inputs vs outputs, directions of flow, units and orders of magnitude.\n"
-            f"6. Visuals must be concrete and drawable (name shapes, colours, positions, sizes, counts: e.g. '12 yellow rays from the sun at top-right').\n\n"
+            f"6. Visuals must be concrete and drawable (name shapes, colours, positions, sizes, counts: e.g. '12 yellow rays from the sun at top-right').\n"
+            f"7. {limits}\n\n"
             f"Return ONLY valid JSON, no commentary, in exactly this shape:\n{_PLAN_SHAPE}")
 
 
@@ -604,6 +632,7 @@ def build_verify_prompt(plan_json: str, topic: str, *, audience: str) -> str:
             "- Coverage: the beats cover 0-100 % with no gaps or overlaps; the key moment gets enough time; a hook and a recap exist.\n"
             "- Drawability: every visual is concrete (shapes, colours, counts, positions); vague ones ('nice background') are made concrete.\n"
             "- Student-friendliness: captions short and simple; no jargon without a visual.\n"
+            "- Keep the plan SHORT: never make any field longer than it is (title <= 8 words, what_happens/motion <= 20, caption <= 12, at most 3 visuals of <= 10 words); shorten wordy ones.\n"
             "Return ONLY valid JSON in the SAME shape as the plan, plus one extra key \"corrections\": a list of short strings, one per thing you changed "
             "(empty list if the plan was already correct).")
 
@@ -623,7 +652,7 @@ def plan_animation(llm: FreeLLM, topic: str, library: str = "manim", *, audience
 
     prompt = build_plan_prompt(topic, library, audience=audience, duration_s=duration_s, language=language, components=components)
     stage("scriptwriter", "start")
-    res = llm.chat(prompt, task="planning", model=model, fallback=bool(model), max_tokens=kw.pop("max_tokens", 6000), **kw)
+    res = llm.chat(prompt, task="planning", model=model, fallback=bool(model), max_tokens=kw.pop("max_tokens", 3500), **kw)
     models = [f"{res.gateway}/{res.model_id}"]
     data = _parse_json(res.text)
     if data is None:                                               # one polite retry for valid JSON
@@ -641,6 +670,7 @@ def plan_animation(llm: FreeLLM, topic: str, library: str = "manim", *, audience
         return Plan(topic=topic, raw=res.text, models=models)
     plan = Plan(topic=topic, beats=[b for b in data["beats"] if isinstance(b, dict)], title=str(data.get("title", "")),
                 lesson=str(data.get("lesson", "")), facts=[str(f) for f in data.get("facts", [])], models=models)
+    trim_plan(plan)
     stage("scriptwriter", "end", ok=True, plan=plan)
     if not verify:
         stage("factchecker", "skip")
@@ -660,6 +690,7 @@ def plan_animation(llm: FreeLLM, topic: str, library: str = "manim", *, audience
                 plan.lesson = str(fixed.get("lesson", plan.lesson))
                 plan.facts = [str(f) for f in fixed.get("facts", plan.facts)]
                 plan.corrections = [str(c) for c in fixed.get("corrections", [])]
+                trim_plan(plan)
         except Exception as e:                                      # the check is a bonus: keep the first plan
             llm._log(f"plan verification skipped: {e}")
             stage("factchecker", "end", ok=False, error=str(e))

@@ -137,13 +137,20 @@ MODEL_OVERRIDES: list[tuple[str, dict]] = [
 NON_TEXT = (r"lyria|seedream|leonardo|lucid-|phoenix|nova-3|deepgram|nvclip|gliner|synthetic-video|content-safety|"
             r"safety|wan-v|wanx|happyhorse|prompt-to-audio|native-audio|computer-use|robotics|deep-research|"
             r"antigravity|genie-|riva-translate|nano-banana|-live|gpt-live|live-translate|ising-calibration|"
-            r"cosmos-reason|tts|whisper|embed|rerank|moderat")
+            r"cosmos-reason|tts|whisper|embed|rerank|moderat|-image(?:-|$)|image-preview|imagen")
 
 
 # Google's free tier does NOT include the Pro models (3.1 Pro: "Free tier: not available"; 2.5 Pro free limits were withdrawn),
 # but /models lists them for every key, so a plain "everything listed is free" rule wrongly marks them free.
 def gemini_pro_not_free(gateway: str, model_id: str) -> bool:
-    return gateway == "gemini" and bool(re.search(r"(^|[-/])pro([-.]|$)", model_id.lower().replace("models/", "")))
+    """Models that a gateway LISTS for every key but that its free plan cannot use (they answer 402/429/404):
+    Google's Gemini Pro, and Mistral's frontier models (Medium / Large / Magistral: 'You need a subscription')."""
+    low = model_id.lower().replace("models/", "")
+    if gateway == "gemini":
+        return bool(re.search(r"(^|[-/])pro([-.]|$)", low))
+    if gateway == "mistral":
+        return bool(re.search(r"medium|large|magistral", low))
+    return False
 
 
 def is_text_model(model_id: str) -> bool:
@@ -196,14 +203,15 @@ def apply_overrides(row: dict, extra: Optional[list] = None) -> dict:
 # to the normal ranking. Words are matched like model="...": "gemini 3.1 pro" == gemini-3.1-pro-preview.
 # Override: FreeLLM(task_order={"animation": ["kimi", "gemini pro"]}) or per call: chat(..., prefer_models=[...]).
 DEFAULT_TASK_ORDER: dict[str, list[str]] = {
-    # "gemini ... pro" is NOT free on Google's own free tier (those rows are marked paid and skipped), but it works through
-    # FastRouter (paid_gateways) - so it comes first: it is only ever tried where you can actually use it.
-    "planning": ["gemini 3.1 pro", "gemini 2.5 pro", "kimi k3", "nemotron ultra", "mistral medium 3.5", "gemini 3.8 flash",
-                 "gemini 2.5 flash", "gpt oss 120b"],
-    "animation": ["gemini 3.1 pro", "gemini 2.5 pro", "kimi k3", "nemotron ultra", "mistral medium 3.5", "gemini 3.8 flash",
-                  "gemini 3.7 flash", "qwen3.8 27b", "gemini 2.5 flash"],
-    "coding": ["qwen3 coder", "gemini 3.1 pro", "gemini 2.5 pro", "kimi k3", "mistral medium 3.5", "gemini 3.8 flash",
-               "codestral", "qwen3.8 27b"],
+    # Gemini (via FastRouter credits, paid_gateways) is for the CODE-WRITER only: "animation" and "coding".
+    # The script-writer and fact-checker ("planning") start with other models, so no credits are spent there.
+    # Mistral Medium/Large are not on the free plan (402 "You need a subscription"), so they are not listed.
+    # Kimi is listed late: on NVIDIA's free endpoint it often takes longer than the timeout (it is then skipped for 3 h).
+    "planning": ["nemotron ultra", "gpt oss 120b", "gemma 4 31b", "qwen3.8 27b", "kimi k3", "nemotron 3 nano omni", "openrouter free"],
+    "animation": ["gemini 3.1 pro", "gemini 2.5 pro", "nemotron ultra", "gemini 3.8 flash", "gemini 3.7 flash",
+                  "qwen3.8 27b", "gemma 4 31b", "kimi k3", "nemotron 3 nano omni", "gemini 2.5 flash", "openrouter free"],
+    "coding": ["qwen3 coder", "gemini 3.1 pro", "gemini 2.5 pro", "gemini 3.8 flash", "codestral",
+               "qwen3.8 27b", "kimi k3", "gemma 4 31b", "openrouter free"],
 }
 
 
@@ -638,6 +646,11 @@ class LLMResult:
     usage: dict = field(default_factory=dict)
     attempts: list = field(default_factory=list)   # [(uid, "reason"), ...] for failed tries
     steps: list = field(default_factory=list)      # tool executions in run()
+    finish_reason: str = ""                        # "stop" = finished; "length" = CUT OFF by the output-token limit
+
+    @property
+    def truncated(self) -> bool:
+        return self.finish_reason in ("length", "max_tokens", "MAX_TOKENS")
 
     @property
     def tool_calls(self) -> list:
@@ -711,16 +724,29 @@ class FreeLLM:
                  registry_path: Optional[str] = None, cache_path: str = "freellm_registry_cache.json",
                  cache_ttl: int = 1800, state_path: Optional[str] = None, allow_paid: bool = False,
                  timeout: float = 60.0, clock: Callable[[], float] = time.time,
-                 transport: Optional[httpx.BaseTransport] = None, max_attempts: int = 6,
+                 transport: Optional[httpx.BaseTransport] = None, max_attempts: int = 10,
                  strict_local_limits: bool = False, verbose: bool = False,
                  overrides: Optional[list] = None, task_order: Optional[dict] = None,
-                 paid_gateways: Optional[list] = None):
+                 paid_gateways: Optional[list] = None, paid_tasks: Optional[list] = None,
+                 paid_models: Optional[str] = None, max_seconds: float = 900.0,
+                 skip_gateways: Optional[list] = None):
         """overrides=[(regex, {"quality": 90, "coding": True})] adjusts how models are rated;
         task_order={"animation": ["kimi", "gemini pro"]} = models to try first for that task (see DEFAULT_TASK_ORDER).
         paid_gateways=["fastrouter"] (default; env FREELLM_PAID_GATEWAYS="a,b" or "" for none): models of THESE gateways may be
         used even when they are not free, because you hold free starting credits there (FastRouter's Gemini Pro).
-        When the credits run out the gateway answers 402 and the router stops using that model for the day."""
+        When the credits run out the gateway answers 402 and the router stops using that model for the day.
+        Credits are spent only for tasks in paid_tasks (default animation, coding = the code-writer) and only on models whose
+        id matches the regex paid_models (default "gemini"); env FREELLM_PAID_TASKS / FREELLM_PAID_MODELS.
+        max_seconds: stop starting NEW models inside one chat() call after this many seconds (slow timeouts add up)."""
         self.overrides = list(overrides or [])
+        self.paid_tasks = set(paid_tasks if paid_tasks is not None else
+                              [x.strip() for x in os.getenv("FREELLM_PAID_TASKS", "animation,coding").split(",") if x.strip()])
+        self.paid_models = paid_models if paid_models is not None else os.getenv("FREELLM_PAID_MODELS", "gemini")
+        self.max_seconds = max_seconds
+        self.timeout_cooldown = float(os.getenv("FREELLM_TIMEOUT_COOLDOWN", 3 * 3600))   # seconds a timed-out model is skipped
+        # skip_gateways=["mistral"] (or env FREELLM_SKIP_GATEWAYS="mistral,together") drops a gateway completely.
+        self.skip_gateways = set(skip_gateways if skip_gateways is not None else
+                                 [x.strip() for x in os.getenv("FREELLM_SKIP_GATEWAYS", "").split(",") if x.strip()])
         self.paid_gateways = set(paid_gateways if paid_gateways is not None else
                                  [x.strip() for x in os.getenv("FREELLM_PAID_GATEWAYS", "fastrouter").split(",") if x.strip()])
         self.task_order = {**DEFAULT_TASK_ORDER, **(task_order or {})}
@@ -891,6 +917,8 @@ class FreeLLM:
                 g, uid = m["gateway"], m["uid"]
                 if gateways and g not in gateways:
                     continue
+                if g in self.skip_gateways:
+                    continue
                 if exclude and (g in exclude or uid in exclude):
                     continue
                 if not self._key(g):
@@ -926,8 +954,10 @@ class FreeLLM:
                         score += 1000 - 40 * i - 3 * min(mm[0], 5)     # closer name wins ties
                         preferred = True
                         break
-                if not m.get("is_free") and not self.allow_paid and not preferred and not model:
-                    continue        # credits of a paid_gateways gateway are spent only on models you listed (task_order / model=)
+                if not m.get("is_free") and not self.allow_paid and not model:
+                    # credits of a paid_gateways gateway: only for listed models, only for paid_tasks, only paid_models
+                    if not (preferred and task in self.paid_tasks and re.search(self.paid_models or "$^", m["model_id"], re.I)):
+                        continue
                 row = dict(m)
                 row["score"] = round(score, 1)
                 row["_blocked"] = blocked
@@ -1068,15 +1098,21 @@ class FreeLLM:
                                                 f"has {filters['min_context']:,}+ (models with unknown context are "
                                                 f"skipped for big prompts). Shorten the input or pass auto_context=False")])
         attempts: list = []
-        tried = 0
+        tried = 0          # slow attempts (a model that really ran); instant failures (402/401/429 ...) are nearly free
+        total = 0
+        t_start = time.time()
         self._emit("shortlist", task=task, models=[c["uid"] for c in cands[:self.max_attempts]])
         for m in cands:
-            if tried >= self.max_attempts:
+            if tried >= self.max_attempts or total >= 4 * self.max_attempts:
+                break
+            if total and time.time() - t_start > self.max_seconds:
+                self._log(f"time budget of {self.max_seconds:g}s used up; not starting more models")
+                attempts.append(("(router)", f"time budget of {self.max_seconds:g}s used up"))
                 break
             with self._lock:
                 if self._gateway_blocked(m["gateway"]) or self._model_blocked(m["uid"]):
                     continue  # got blocked by an earlier failure in this very loop
-            tried += 1
+            total += 1
             body: dict = {"model": m["model_id"], "messages": messages}
             if tools:
                 body["tools"] = tools
@@ -1094,11 +1130,15 @@ class FreeLLM:
             t_call = time.time()
             try:
                 res = self._call(m, body, attempts, timeout)
-                self._emit("ok", uid=m["uid"], seconds=time.time() - t_call, usage=res.usage, chars=len(res.text or ""))
+                self._emit("ok", uid=m["uid"], seconds=time.time() - t_call, usage=res.usage, chars=len(res.text or ""),
+                           finish_reason=res.finish_reason)
                 return res
             except _CallFailed as e:
+                spent = time.time() - t_call
+                if spent >= 3:                  # only a failure that took real time uses up one of the max_attempts
+                    tried += 1
                 attempts.append((m["uid"], str(e)))
-                self._emit("fail", uid=m["uid"], seconds=time.time() - t_call, error=str(e))
+                self._emit("fail", uid=m["uid"], seconds=spent, error=str(e))
                 self._log(f"failed {m['uid']}: {e}")
         raise AllModelsFailed(attempts)
 
@@ -1114,7 +1154,7 @@ class FreeLLM:
         try:
             r = self._client.post(url, json=body, headers=headers, timeout=timeout or self.timeout)
         except httpx.HTTPError as e:
-            self._on_error(m, 599, {}, f"network: {e}")
+            self._on_error(m, 598 if isinstance(e, httpx.TimeoutException) else 599, {}, f"network: {e}")
             if isinstance(e, httpx.TimeoutException):
                 raise _CallFailed(f"timed out after {timeout or self.timeout:g}s ({type(e).__name__}): model too slow for this call")
             raise _CallFailed(f"network error: {type(e).__name__}")
@@ -1136,7 +1176,8 @@ class FreeLLM:
         self._on_success(m, dict(r.headers))
         msg = data["choices"][0].get("message") or {}
         return LLMResult(text=msg.get("content") or "", message=msg, gateway=g,
-                         model_id=m["model_id"], usage=data.get("usage") or {}, attempts=list(attempts))
+                         model_id=m["model_id"], usage=data.get("usage") or {}, attempts=list(attempts),
+                         finish_reason=str(data["choices"][0].get("finish_reason") or ""))
 
     # ---- state transitions -----------------------------------------------
     def _on_success(self, m: dict, headers: dict) -> None:
@@ -1197,6 +1238,12 @@ class FreeLLM:
                         gs.update(exhausted_until=t + max(wait or 0, 60), reason="burst of 429s")
             elif status == 401:
                 self._g(g).update(exhausted_until=t + 3600, reason="auth failed (check API key)")
+            elif status == 402 and re.search(r"credit|balance|insufficient|top.?up|limit exceeded", text, re.I) \
+                    and not re.search(r"subscription|upgrade|this model", text, re.I):
+                # "user credit limit exceeded": the ACCOUNT is out of credit, so every model of this gateway fails the same way.
+                # Block the whole gateway now (do not burn 3 attempts finding that out). It is retried after midnight UTC.
+                self._g(g).update(exhausted_until=next_utc_midnight(t), reason=f"credits used up: {snippet[:60]}")
+                ms.update(exhausted_until=next_utc_midnight(t), reason="credits used up")
             elif status == 402:
                 ms.update(exhausted_until=next_utc_midnight(t), reason=f"payment/credits required for this model: {snippet[:60]}")
                 paid_only = [k for k, v in self._state["models"].items()
@@ -1205,6 +1252,10 @@ class FreeLLM:
                     self._g(g).update(exhausted_until=next_utc_midnight(t), reason="credits/payment required")
             elif status == 404:
                 ms.update(cooldown_until=t + 86400, reason="model not found (removed?)")
+            elif status == 598:
+                # A model that already timed out will very likely time out again: do not make every next request wait for it.
+                ms.update(cooldown_until=t + self.timeout_cooldown,
+                          reason=f"timed out: too slow, skipped for {self.timeout_cooldown / 3600:g} h")
             elif status in (400, 422):
                 ms.update(cooldown_until=t + 300, reason=f"bad request: {snippet}")
             else:

@@ -137,8 +137,10 @@ class Pipeline:
             for r in reversed(rows):
                 if r.get("kind") == "model" and r["uid"] == ev["uid"] and r["status"] == "run":
                     r["status"], r["t1"] = kind, ev["t"]
-                    r["detail"] = (f"{ev.get('chars', 0):,} characters returned" if kind == "ok"
-                                   else str(ev.get("error", "failed"))[:160])
+                    cut = ev.get("finish_reason") in ("length", "max_tokens", "MAX_TOKENS")
+                    r["detail"] = ((f"{ev.get('chars', 0):,} characters returned" + (" · CUT OFF by the output limit" if cut else ""))
+                                   if kind == "ok" else str(ev.get("error", "failed"))[:160])
+                    r["cut"] = cut
                     break
         self.refresh()
 
@@ -203,7 +205,7 @@ class Pipeline:
                     else:
                         t = _fmt(r["t1"] - r["t0"])
                     icon_m = {"run": '<b class="spin"></b>', "ok": "✔ SELECTED", "fail": "✘ FAILED"}[r["status"]]
-                    rows.append(f'<div class="row mdl {r["status"]}"><span class="who">{_e(r["uid"])}</span>'
+                    rows.append(f'<div class="row mdl {r["status"]}{" cut" if r.get("cut") else ""}"><span class="who">{_e(r["uid"])}</span>'
                                 f'<span class="st">{icon_m}</span><span class="tt">{t}</span><span class="dt">{_e(r["detail"])}</span></div>')
             cards.append(f'<div class="card {s["status"]}"><div class="ct">{icon} {name} <em>{LABEL[s["status"]]}</em></div>{"".join(rows)}</div>')
         dossier = "".join(cards) or '<div class="card"><div class="row note">▸ No agent has been deployed yet.</div></div>'
@@ -255,7 +257,7 @@ _CSS = """
 .ct{font-weight:700;letter-spacing:.08em;color:#fff;margin-bottom:5px}.ct em{font-style:normal;font-size:10px;color:#7b8194;margin-left:8px}
 .row{padding:2px 0;color:#aab0c0;word-break:break-word}.row.bad{color:#ff7b7b}.row.good{color:#3dff7a}.row.note{color:#8d93a6}
 .row.mdl{display:grid;grid-template-columns:minmax(150px,1.3fr) 110px 80px 3fr;gap:8px;align-items:center}.who{color:#e8ebf5;font-weight:700}
-.row.run .st{color:#ffb020}.row.ok .st{color:#3dff7a}.row.fail .st{color:#ff2b2b}.dt{color:#7b8194;font-size:12px}.row.fail .dt{color:#ff8a8a}
+.row.run .st{color:#ffb020}.row.ok .st{color:#3dff7a}.row.fail .st{color:#ff2b2b}.dt{color:#7b8194;font-size:12px}.row.cut .dt{color:#ffb020}.row.fail .dt{color:#ff8a8a}
 .spin{display:inline-block;width:12px;height:12px;border:2px solid #ffb02055;border-top-color:#ffb020;border-radius:50%;animation:rot .8s linear infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 7px #ff2b2b11,0 0 30px #ff2b2b}}@keyframes blink{50%{opacity:.45}}@keyframes rot{to{transform:rotate(360deg)}}
 @keyframes fuse{from{left:0}to{left:calc(100% - 10px)}}@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
