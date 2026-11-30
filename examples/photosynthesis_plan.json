@@ -1,0 +1,121 @@
+{
+  "title": "How Plants Make Food: Photosynthesis",
+  "lesson": "Plants use sunlight, water and carbon dioxide to make food (glucose) and release oxygen.",
+  "facts": [
+    "Sunlight is the energy source",
+    "Roots absorb water from the soil",
+    "Leaves take in carbon dioxide (CO₂) from the air",
+    "Reaction: carbon dioxide + water + light energy → glucose (food) + oxygen",
+    "Oxygen is released into the air; glucose feeds the plant"
+  ],
+  "beats": [
+    {
+      "title": "Hook: a plant in the sun",
+      "start_pct": 0,
+      "end_pct": 10,
+      "what_happens": "A green plant stands in a field; the title appears and the sun rises.",
+      "visuals": [
+        "blue sky gradient",
+        "big yellow sun with glow top-right",
+        "green plant with stem, 6 leaves, roots visible in a soil cutaway",
+        "title banner"
+      ],
+      "motion": "Sun rises and glows; plant sways gently; title slides in from the top with a spring",
+      "caption": "How does a plant make its own food?",
+      "on_screen_text": "",
+      "takeaway": "The question: where does plant food come from?"
+    },
+    {
+      "title": "Sunlight travels to the leaves",
+      "start_pct": 10,
+      "end_pct": 27,
+      "what_happens": "Light rays leave the sun and hit the leaves.",
+      "visuals": [
+        "12 golden rays from the sun to the leaves",
+        "small sparkles where rays hit",
+        "label 'Sunlight' with an arrow"
+      ],
+      "motion": "Rays shoot out one after another (stagger 0.1 s), travel in straight lines with a glow trail; leaves brighten when hit",
+      "caption": "Sunlight gives the plant energy.",
+      "on_screen_text": "Sunlight",
+      "takeaway": "Light is the energy source"
+    },
+    {
+      "title": "Roots drink water",
+      "start_pct": 27,
+      "end_pct": 42,
+      "what_happens": "Water drops soak into the soil and travel up the stem to the leaves.",
+      "visuals": [
+        "blue water drops in the soil cutaway",
+        "roots glowing blue as water enters",
+        "water moving up the stem as a blue pulse",
+        "label 'Water (H₂O)'"
+      ],
+      "motion": "Drops fall into the soil, roots light up from the tips, a blue pulse climbs the stem and fades into the leaves",
+      "caption": "Roots absorb water from the soil.",
+      "on_screen_text": "Water (H₂O)",
+      "takeaway": "Water enters through the roots"
+    },
+    {
+      "title": "Leaves breathe in carbon dioxide",
+      "start_pct": 42,
+      "end_pct": 58,
+      "what_happens": "Grey CO₂ bubbles from the air enter the leaf through tiny pores.",
+      "visuals": [
+        "15 grey-purple bubbles labelled CO₂ drifting in the air",
+        "a leaf close-up with tiny pores (stomata)",
+        "arrows pointing into the leaf"
+      ],
+      "motion": "Bubbles float toward the leaves with a gentle wobble and shrink as they enter the pores",
+      "caption": "Leaves take in carbon dioxide from the air.",
+      "on_screen_text": "Carbon dioxide (CO₂)",
+      "takeaway": "CO₂ comes in from the air"
+    },
+    {
+      "title": "The reaction: the key moment",
+      "start_pct": 58,
+      "end_pct": 74,
+      "what_happens": "Inside the leaf, light + water + CO₂ combine and turn into glucose and oxygen; the equation pops up.",
+      "visuals": [
+        "zoomed leaf cell with green chloroplasts",
+        "rays, blue drops and grey bubbles flowing into one chloroplast",
+        "a flash of light",
+        "equation card in the centre"
+      ],
+      "motion": "Three streams converge into the chloroplast, it pulses and flashes; the equation card springs in with each part lighting up in order: inputs first, arrow, then outputs",
+      "caption": "Light, water and carbon dioxide turn into food and oxygen.",
+      "on_screen_text": "6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂",
+      "takeaway": "Inputs: CO₂, water, light. Outputs: glucose and oxygen"
+    },
+    {
+      "title": "Food feeds the plant",
+      "start_pct": 74,
+      "end_pct": 86,
+      "what_happens": "Glucose (food) travels from the leaves to all parts and the plant grows.",
+      "visuals": [
+        "golden glucose molecules (hexagon shapes) moving down the stem",
+        "a new leaf and a flower growing",
+        "label 'Glucose (food)'"
+      ],
+      "motion": "Golden hexagons flow along the stem to roots and buds; a new leaf unfurls and a flower blooms with a spring",
+      "caption": "The plant uses the food to grow.",
+      "on_screen_text": "Glucose (food)",
+      "takeaway": "Glucose is the plant's food"
+    },
+    {
+      "title": "A big burst of oxygen",
+      "start_pct": 86,
+      "end_pct": 100,
+      "what_happens": "Many oxygen bubbles leave the leaves and rise into the air; recap banner.",
+      "visuals": [
+        "30 light-blue bubbles labelled O₂ rising from all leaves",
+        "a happy child and an old man breathing in (optional)",
+        "recap banner with 3 icons: sun, water drop, oxygen"
+      ],
+      "motion": "A large burst of bubbles pours out and drifts upward, varied sizes and speeds; recap banner springs in and holds for the last second",
+      "caption": "The plant releases oxygen for us to breathe!",
+      "on_screen_text": "Oxygen (O₂)",
+      "takeaway": "Plants give us the oxygen we breathe"
+    }
+  ]
+}

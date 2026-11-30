@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import freellm  # noqa: E402
 
-TABLE_FORMAT_VERSION = 2   # v2 = grouped + colour-coded models.csv / models.xlsx
+TABLE_FORMAT_VERSION = 3   # v2 = grouped + colour-coded models.csv / models.xlsx
 CLASS_ORDER = ["ultra", "long", "medium", "short", "unknown"]
 CLASS_GUIDE = {
     "ultra":   ("over 200K", "~150K+ words", "whole books, huge codebases, dozens of documents at once",
@@ -40,6 +40,8 @@ TASK_USE = {
     "coding": "write / fix code", "reasoning": "multi-step logic, maths, planning",
     "extraction": "JSON, SQL, ontology / structured output", "vision": "images and screenshots",
     "long_doc": "documents over ~50 pages (needs 64K+ context)", "agent": "function calling / tools",
+    "animation": "long, detailed visual code (animations)",
+    "planning": "turn a short topic into detailed, fact-checked steps",
 }
 
 
@@ -215,26 +217,13 @@ CTX_FILL = {"ultra": "A9D6F5", "long": "C6EFCE", "medium": "FFF2CC", "short": "F
 # General multimodal models (Gemini, Gemma 3, Pixtral, Llama 4...) are NOT matched: they stay on top.
 VISION_SPECIALIST_TOKENS = {"vl", "vlm", "vision", "llava", "paligemma", "florence", "neva", "vila", "kosmos",
                             "ocr", "cogvlm", "internvl", "molmo", "fuyu", "idefics", "image"}
-# Words dropped when deciding that two gateways serve "the same model".
-_DROP_WORDS = {"instruct", "it", "versatile", "instant", "latest", "fp8", "bf16", "awq", "int4", "free"}
+canonical_key = freellm.canonical_key   # same matching code the router uses for model=
+clean_name = freellm.clean_name
 
 COLUMNS = ["Rank", "Model", "Intelligence", "Tier (1-5)", "Size", "Gateway", "Gateway model id",
            "Context class", "Context (tokens)", "Modality", "Tools", "JSON", "Reasoning", "Coding",
            "Speed (0-100)", "Free type", "Best for", "Gateways in group"]
 COL_IDX = {name: i for i, name in enumerate(COLUMNS)}
-
-
-def canonical_key(model_id: str) -> str:
-    """Key under which the same model on different gateways collapses together.
-    'openai/gpt-oss-120b:free' == 'gpt-oss-120b';  'llama3.1-8b' == 'meta/llama-3.1-8b-instruct' == 'llama-3.1-8b-instant';
-    'qwen-3-32b' == 'qwen/qwen3-32b'.  'flash' and 'flash-lite' stay different."""
-    s = model_id.lower().split(":")[0].rsplit("/", 1)[-1]
-    parts = [p for p in re.split(r"[-_]", s) if p and p not in _DROP_WORDS]
-    return "".join(re.sub(r"[^a-z0-9]", "", p) for p in parts)
-
-
-def clean_name(model_id: str) -> str:
-    return model_id.split(":")[0].rsplit("/", 1)[-1]
 
 
 def is_vision_specialist(model_id: str) -> bool:

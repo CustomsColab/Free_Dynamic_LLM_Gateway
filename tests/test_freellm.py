@@ -12,7 +12,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import freellm  # noqa: E402
 from freellm import FreeLLM, AllModelsFailed, tool  # noqa: E402
 
-HOST_TO_GW = {"api.groq.com": "groq", "api.cerebras.ai": "cerebras", "openrouter.ai": "openrouter"}
+HOST_TO_GW = {"api.groq.com": "groq", "api.cerebras.ai": "cerebras", "openrouter.ai": "openrouter",
+              "generativelanguage.googleapis.com": "gemini", "api.mistral.ai": "mistral",
+              "integrate.api.nvidia.com": "nvidia"}
 
 
 def ok(text="hi", tool_calls=None, headers=None):
@@ -513,7 +515,8 @@ class TestDecisionTable(unittest.TestCase):
         fill = lambda r, name: ws.cell(r, col[name]).fill.start_color.rgb[-6:]
         self.assertEqual(ws.cell(2, col["Intelligence"]).value, "Top")
         self.assertEqual(fill(2, "Intelligence"), "D5B8EA")                   # Top = purple
-        self.assertEqual(fill(2, "Context class"), "C6EFCE")                  # Long = green
+        oss = next(r for r in range(2, n_main + 2) if ws.cell(r, col["Model"]).value == "gpt-oss-120b")
+        self.assertEqual(fill(oss, "Context class"), "C6EFCE")                # Long = green
         gem = next(r for r in range(2, n_main + 2) if ws.cell(r, col["Model"]).value == "gemini-2.5-pro")
         self.assertEqual(fill(gem, "Context class"), "A9D6F5")                # Ultra = blue
         unk = next(r for r in range(2, n_main + 2) if ws.cell(r, col["Gateway"]).value == "cerebras")
@@ -554,6 +557,120 @@ class TestIntelligence(unittest.TestCase):
         self.assertIn("★★★★☆ Strong (86)", md)
         old_row = {"quality_hint": 86}                      # registry written before this field existed
         self.assertEqual(render_tables.tier_of(old_row), 4)
+
+
+class TestModelByName(unittest.TestCase):
+    KEYS = dict(GROQ_API_KEY="k", CEREBRAS_API_KEY="k", OPENROUTER_API_KEY="k", GEMINI_API_KEY="k",
+                MISTRAL_API_KEY="k", NVIDIA_API_KEY="k")
+
+    def setUp(self):
+        os.environ.update(self.KEYS)
+        self.env = Env()
+        self.llm = self.env.llm(registry=freellm.seed_registry())
+
+    def uids(self, name, **kw):
+        return [m["uid"] for m in self.llm.candidates(model=name, **kw)]
+
+    def test_loose_name_picks_closest_model(self):
+        self.assertEqual(self.uids("gemini flash"), ["gemini/gemini-2.5-flash"])          # not flash-lite, not pro
+        self.assertEqual(self.uids("Gemini 2.5 Flash"), ["gemini/gemini-2.5-flash"])
+        self.assertEqual(self.uids("gemini-2.5-flash"), ["gemini/gemini-2.5-flash"])
+        self.assertEqual(self.uids("gemini flash lite"), ["gemini/gemini-2.5-flash-lite"])
+        self.assertEqual(self.uids("gemini-2.5-flash-lite"), ["gemini/gemini-2.5-flash-lite"])
+        self.assertEqual(self.uids("gemini pro"), ["gemini/gemini-2.5-pro"])
+        self.assertEqual(self.uids("gemini25flash"), ["gemini/gemini-2.5-flash"])           # compact spelling
+
+    def test_same_model_on_every_gateway_that_serves_it(self):
+        self.assertEqual(set(self.uids("gpt-oss-120b")), {"groq/openai/gpt-oss-120b", "cerebras/gpt-oss-120b"})
+        self.assertEqual(set(self.uids("llama 3.3 70b")),
+                         {"groq/llama-3.3-70b-versatile", "nvidia/meta/llama-3.3-70b-instruct",
+                          "openrouter/meta-llama/llama-3.3-70b-instruct:free"})
+        self.assertEqual(set(self.uids("llama 3.1 8b")),
+                         {"groq/llama-3.1-8b-instant", "cerebras/llama3.1-8b", "nvidia/meta/llama-3.1-8b-instruct"})
+
+    def test_pin_a_gateway_with_the_uid(self):
+        self.assertEqual(self.uids("cerebras/gpt-oss-120b"), ["cerebras/gpt-oss-120b"])
+        self.assertEqual(self.uids("groq/openai/gpt-oss-120b"), ["groq/openai/gpt-oss-120b"])
+
+    def test_chat_sends_each_gateways_own_model_id_and_fails_over(self):
+        # groq is daily-limited -> same model continues on cerebras, using cerebras' own id
+        self.env.script["groq"] = [httpx.Response(429, text="requests per day limit", headers={"retry-after": "7200"})]
+        res = self.llm.chat("hi", model="gpt-oss-120b", prefer="quality")
+        self.assertEqual(res.gateway, "cerebras")
+        self.assertEqual(res.model_id, "gpt-oss-120b")
+        self.assertEqual([m for _, m in self.env.calls if _ == "groq"], ["openai/gpt-oss-120b"])
+        self.assertEqual({m for g, m in self.env.calls}, {"openai/gpt-oss-120b", "gpt-oss-120b"})
+
+    def test_named_model_never_silently_swapped_for_a_different_one(self):
+        self.env.script["gemini"] = [httpx.Response(429, text="free-models-per-day limit exceeded")]
+        with self.assertRaises(AllModelsFailed):
+            self.llm.chat("hi", model="gemini flash")
+        self.env.calls.clear()
+        with self.assertRaises(AllModelsFailed) as cm:
+            self.llm.chat("hi", model="gemini flash")
+        self.assertIn("rate-limited", str(cm.exception))
+        self.assertIn("fallback=True", str(cm.exception))
+        self.assertEqual(self.env.calls, [])                                   # zero requests wasted, flash-lite not used
+
+    def test_fallback_true_uses_another_model_when_named_one_is_blocked(self):
+        self.env.script["gemini"] = [httpx.Response(429, text="free-models-per-day limit exceeded")]
+        with self.assertRaises(AllModelsFailed):
+            self.llm.chat("hi", model="gemini flash")
+        res = self.llm.chat("hi", model="gemini flash", fallback=True)
+        self.assertNotEqual(res.model_id, "gemini-2.5-flash")
+        self.assertTrue(res.text)
+
+    def test_fallback_true_tries_named_model_first(self):
+        res = self.llm.chat("hi", model="gemini flash", fallback=True)
+        self.assertEqual((res.gateway, res.model_id), ("gemini", "gemini-2.5-flash"))
+
+    def test_not_found_gives_suggestions(self):
+        with self.assertRaises(freellm.ModelNotFound) as cm:
+            self.llm.chat("hi", model="gemini-flsh")
+        self.assertIn("gemini-2.5-flash", cm.exception.suggestions)
+        self.assertIsInstance(cm.exception, AllModelsFailed)
+        with self.assertRaises(freellm.ModelNotFound) as cm2:
+            self.llm.chat("hi", model="zzzzzzzz")
+        self.assertIn("freellm.py find", str(cm2.exception))
+        self.assertEqual(self.env.calls, [])
+
+    def test_missing_api_key_is_explained(self):
+        del os.environ["GEMINI_API_KEY"]
+        try:
+            with self.assertRaises(AllModelsFailed) as cm:
+                self.llm.chat("hi", model="gemini flash")
+            self.assertIn("GEMINI_API_KEY", str(cm.exception))
+        finally:
+            os.environ["GEMINI_API_KEY"] = "k"
+
+    def test_requirements_not_met_is_explained(self):
+        with self.assertRaises(AllModelsFailed) as cm:
+            self.llm.chat("hi", model="gpt-oss-120b", task="vision")          # gpt-oss is text only
+        self.assertIn("does not meet", str(cm.exception))
+
+    def test_big_prompt_filters_named_model_by_context(self):
+        res = self.llm.chat("x" * 200_000, model="gpt-oss-120b")              # ~50K tokens: cerebras (unknown ctx) skipped
+        self.assertEqual(res.gateway, "groq")
+
+    def test_find_models_lists_matches_best_first(self):
+        rows = self.llm.find_models("gemini flash")
+        self.assertEqual(rows[0]["uid"], "gemini/gemini-2.5-flash")
+        self.assertEqual((rows[0]["match_rank"], rows[0]["model_group"]), (1, "gemini-2.5-flash"))
+        self.assertIn("gemini/gemini-2.5-flash-lite", [r["uid"] for r in rows])   # also listed, lower rank
+        self.assertGreater(max(r["match_rank"] for r in rows), 1)
+        self.assertEqual(self.llm.find_models("no-such-model"), [])
+
+    def test_run_accepts_model(self):
+        @tool
+        def ping(x: int) -> int:
+            """Echo."""
+            return x
+        res = self.llm.run("go", [ping], model="gemini flash")
+        self.assertEqual(res.model_id, "gemini-2.5-flash")
+
+    def test_other_calls_unchanged_without_model(self):
+        self.assertTrue(self.llm.candidates("chat"))
+        self.assertGreater(len(self.llm.candidates("chat")), 1)
 
 
 class TestRefreshLog(unittest.TestCase):

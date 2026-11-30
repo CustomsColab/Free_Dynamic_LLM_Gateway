@@ -13,7 +13,11 @@ Env:
   FREELLM_STATE          ledger file (default .freellm_state.json) - share it between apps
   <GATEWAY>_API_KEY      one per gateway you use (see GATEWAYS below)
 
-CLI:  python freellm.py status | pick --task coding | ask "hello"
+  FREELLM_OVERRIDES      optional JSON file of model ratings: {"kimi-k": {"quality": 90, "coding": true}}
+
+CLI:  python freellm.py status | pick --task coding | find gemini flash | ask --model "gemini flash" "hello"
+      python freellm.py compare --models "gemini 3.1 pro, kimi, mistral medium" --animation "How a transistor works"
+      python freellm.py animate "How a transistor works" manim
 """
 from __future__ import annotations
 
@@ -33,7 +37,8 @@ from typing import Any, Callable, Optional
 
 import httpx
 
-__all__ = ["FreeLLM", "LLMResult", "tool", "ask", "get_llm", "AllModelsFailed"]
+__all__ = ["FreeLLM", "LLMResult", "BuildResult", "tool", "ask", "get_llm", "extract_code", "AllModelsFailed",
+           "ModelNotFound", "MODEL_OVERRIDES", "DEFAULT_TASK_ORDER"]
 
 # --------------------------------------------------------------------------- #
 # 1. Gateway configuration (shared by the refresh script and the app)
@@ -109,10 +114,140 @@ FAMILY_QUALITY = [
     (r"mistral-(large|medium)", 82), (r"mistral-small|ministral", 62), (r"codestral|devstral", 72),
     (r"qwen3-coder", 85),
 ]
+# Hand-written priors that REPLACE the size-based score, because "no size in the name" is not "weak" (Kimi, GLM,
+# MiniMax, Gemini Pro ...). First matching pattern wins for quality; `coding=True` is added to the capabilities.
+# These are judgement calls from model family/name (not benchmarks). Edit freely, or pass FreeLLM(overrides=[...])
+# or set FREELLM_OVERRIDES=path/to/overrides.json  ({"regex": {"quality": 88, "coding": true}, ...}).
+MODEL_OVERRIDES: list[tuple[str, dict]] = [
+    (r"qwen.*coder|deepseek.*(v3|r1|coder)", {"quality": 88, "coding": True}),
+    (r"kimi-k", {"quality": 88, "coding": True}),
+    (r"glm-[3-9]", {"quality": 84, "coding": True}),
+    (r"minimax-m", {"quality": 84, "coding": True}),
+    (r"gemini-[0-9.]+-pro|gemini-pro|gemini.*pro-preview", {"quality": 94, "coding": True}),
+    (r"gemini-[0-9.]+-flash(?!-lite)|gemini-flash-latest", {"quality": 80, "coding": True}),
+    (r"mistral-(large|medium)", {"quality": 84, "coding": True}),
+    (r"step-[0-9]", {"quality": 80}),
+    (r"laguna", {"quality": 70, "coding": True}),
+    (r"starcoder", {"coding": True}),
+    (r"mistral-code|vibe-cli", {"quality": 58}),
+]
+# Models that are not text-chat models (music, image/video generation, speech, safety classifiers, PII, realtime
+# audio, agents). They show up in free lists but make no sense for chat / coding, so they are dropped.
+NON_TEXT = (r"lyria|seedream|leonardo|lucid-|phoenix|nova-3|deepgram|nvclip|gliner|synthetic-video|content-safety|"
+            r"safety|wan-v|wanx|happyhorse|prompt-to-audio|native-audio|computer-use|robotics|deep-research|"
+            r"antigravity|genie-|riva-translate|nano-banana|-live|gpt-live|live-translate|ising-calibration|"
+            r"cosmos-reason|tts|whisper|embed|rerank|moderat")
+
+
+def is_text_model(model_id: str) -> bool:
+    return not re.search(NON_TEXT, model_id.lower())
+
+
+_OVERRIDE_FILE_CACHE: dict = {}
+
+
+def _load_override_file() -> list[tuple[str, dict]]:
+    p = os.getenv("FREELLM_OVERRIDES")
+    if not p or not Path(p).exists():
+        return []
+    try:
+        mt = Path(p).stat().st_mtime
+        if _OVERRIDE_FILE_CACHE.get("k") != (p, mt):
+            data = json.loads(Path(p).read_text("utf-8"))
+            _OVERRIDE_FILE_CACHE.update(k=(p, mt), v=[(k, v) for k, v in data.items() if isinstance(v, dict)])
+        return _OVERRIDE_FILE_CACHE["v"]
+    except Exception:
+        return []
+
+
+def apply_overrides(row: dict, extra: Optional[list] = None) -> dict:
+    """Return `row` with quality / coding priors applied (idempotent; safe on old registries)."""
+    low = row.get("model_id", "").lower()
+    rules = list(extra or []) + _load_override_file() + MODEL_OVERRIDES
+    q_done = False
+    new = dict(row)
+    caps = dict(new.get("capabilities") or {})
+    cats = list(new.get("categories") or [])
+    for pat, o in rules:
+        if not re.search(pat, low):
+            continue
+        if "quality" in o and not q_done:
+            q = float(o["quality"]) + (5 if caps.get("reasoning") and o["quality"] < 95 else 0)
+            new["quality_hint"] = round(min(100.0, q))
+            tier = intelligence_tier(new["quality_hint"])
+            new["intelligence_tier"], new["intelligence_label"] = tier, INTELLIGENCE_LABELS[tier]
+            q_done = True
+        if o.get("coding"):
+            caps["coding"] = True
+            if "coding" not in cats:
+                cats.append("coding")
+    new["capabilities"], new["categories"] = caps, cats
+    return new
+
+
+# Preferred models per task, tried first (in this order) when they are usable today; the router then falls back
+# to the normal ranking. Words are matched like model="...": "gemini 3.1 pro" == gemini-3.1-pro-preview.
+# Override: FreeLLM(task_order={"animation": ["kimi", "gemini pro"]}) or per call: chat(..., prefer_models=[...]).
+DEFAULT_TASK_ORDER: dict[str, list[str]] = {
+    "planning": ["gemini 3.1 pro", "gemini 2.5 pro", "nemotron ultra", "mistral medium 3.5", "kimi k3", "gpt oss 120b"],
+    "animation": ["gemini 3.1 pro", "gemini 2.5 pro", "gemini pro latest", "nemotron ultra", "kimi k3",
+                  "mistral medium 3.5", "gemini 3.8 flash", "gemini 3.7 flash", "qwen3.8 27b", "gemini 2.5 flash"],
+    "coding": ["qwen3 coder", "gemini 3.1 pro", "gemini 2.5 pro", "kimi k3", "mistral medium 3.5",
+               "codestral", "qwen3.8 27b"],
+}
 
 
 def tokens(text: str) -> set[str]:
     return set(re.split(r"[^a-z0-9.]+", text.lower())) - {""}
+
+
+# Words ignored when deciding that two gateways serve "the same model" (also used by scripts/render_tables.py).
+_DROP_WORDS = {"instruct", "it", "versatile", "instant", "latest", "fp8", "bf16", "awq", "int4", "free"}
+
+
+def clean_name(model_id: str) -> str:
+    """'meta-llama/llama-3.3-70b-instruct:free' -> 'llama-3.3-70b-instruct'."""
+    return model_id.split(":")[0].rsplit("/", 1)[-1]
+
+
+def canonical_key(model_id: str) -> str:
+    """Key under which the same model on different gateways collapses together.
+    'openai/gpt-oss-120b:free' == 'gpt-oss-120b';  'llama3.1-8b' == 'meta/llama-3.1-8b-instruct' == 'llama-3.1-8b-instant';
+    'qwen-3-32b' == 'qwen/qwen3-32b'.  'flash' and 'flash-lite' stay different."""
+    s = model_id.lower().split(":")[0].rsplit("/", 1)[-1]
+    parts = [p for p in re.split(r"[-_]", s) if p and p not in _DROP_WORDS]
+    return "".join(re.sub(r"[^a-z0-9]", "", p) for p in parts)
+
+
+def _compact(text: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", text.lower())
+
+
+def _version_score(toks: set) -> float:
+    """Highest plain version-like number among tokens ('3', '2.5' ...): used to prefer the newer model on ties."""
+    best = 0.0
+    for t in toks:
+        if re.fullmatch(r"\d+(\.\d+)*", t):
+            try:
+                best = max(best, float(t))
+            except ValueError:
+                pass
+    return best
+
+
+def name_match(query: str, model_id: str) -> Optional[tuple]:
+    """How well `query` names `model_id`. None = no match. Otherwise (extra_words, version_of_extras):
+    lower extra_words = closer match.  'gemini flash' -> gemini-2.5-flash (1 extra word) beats gemini-2.5-flash-lite (2)."""
+    q = tokens(query)
+    name_toks = tokens(clean_name(model_id)) - _DROP_WORDS
+    full_toks = tokens(model_id.split(":")[0])
+    if q and q <= (full_toks | name_toks):
+        extra = name_toks - q
+        return (len(extra), _version_score(extra))
+    cq = _compact(query)
+    if len(cq) >= 4 and cq in _compact(clean_name(model_id)):          # 'gemini25flash', 'gemini 2-5 flash'
+        return (len(name_toks), 0.0)
+    return None
 
 
 def parse_size_b(text: str) -> Optional[float]:
@@ -196,7 +331,7 @@ def normalize_row(gateway: str, cfg: dict, row: dict) -> Optional[dict]:
         return None
     model_id = raw_id[len("models/"):] if raw_id.startswith("models/") else raw_id
     low = model_id.lower()
-    if any(w in low for w in NON_CHAT):
+    if any(w in low for w in NON_CHAT) or not is_text_model(model_id):
         return None
     rtype = str(row.get("type") or "").lower()
     if rtype in ("embedding", "embeddings", "image", "rerank", "audio", "moderation",
@@ -283,7 +418,7 @@ def normalize_row(gateway: str, cfg: dict, row: dict) -> Optional[dict]:
     q += 5 if reasoning else 0
     sp = float(cfg.get("speed_base", 50)) - 8 * math.log2(max(size_b or 20, 1) / 8)
 
-    return {
+    return apply_overrides({
         "uid": f"{gateway}/{model_id}",
         "gateway": gateway,
         "model_id": model_id,
@@ -309,7 +444,7 @@ def normalize_row(gateway: str, cfg: dict, row: dict) -> Optional[dict]:
         "speed_hint": round(max(5.0, min(100.0, sp))),
         "status": "active",
         "available": True,
-    }
+    })
 
 
 # Starter list: used as the built-in fallback and to create the seed registry.
@@ -453,6 +588,32 @@ def tool(fn: Optional[Callable] = None, *, name: Optional[str] = None, descripti
     return wrap(fn) if fn else wrap
 
 
+def extract_code(text: str, lang: Optional[str] = None) -> str:
+    """The code inside ``` fences (the longest block if several). No fences -> the text itself."""
+    blocks = re.findall(r"```([a-zA-Z0-9_+-]*)[ \t]*\n(.*?)```", text, flags=re.S)
+    if lang:
+        same = [b for tag, b in blocks if tag.lower() in (lang.lower(), {"python": "py", "javascript": "js"}.get(lang.lower(), ""))]
+        blocks = [("", b) for b in same] or blocks
+    if not blocks:
+        m = re.search(r"```[a-zA-Z0-9_+-]*[ \t]*\n(.*)$", text, flags=re.S)      # unterminated fence (cut-off reply)
+        return (m.group(1) if m else text).strip()
+    return max((b for _, b in blocks), key=len).strip()
+
+
+@dataclass
+class BuildResult:
+    code: str
+    ok: bool
+    rounds: int
+    feedback: str = ""                                  # last problem report ("" when ok)
+    history: list = field(default_factory=list)        # [{"round", "model", "ok", "feedback"}]
+    plan: Any = None                                    # animation_kit.Plan used to write the code (if any)
+
+    @property
+    def models(self) -> list:
+        return [h["model"] for h in self.history]
+
+
 # --------------------------------------------------------------------------- #
 # 5. Results / errors
 # --------------------------------------------------------------------------- #
@@ -482,6 +643,17 @@ class AllModelsFailed(RuntimeError):
                          "No usable free model (check API keys / registry / today's quotas)")
 
 
+class ModelNotFound(AllModelsFailed):
+    """model="..." matched nothing in the registry (carries close-name suggestions)."""
+
+    def __init__(self, name: str, suggestions: list):
+        self.name, self.suggestions = name, suggestions
+        self.attempts = [("(router)", "no model with that name")]
+        RuntimeError.__init__(self, f"No free model matches {name!r}." + (
+            f" Did you mean: {', '.join(suggestions)}?" if suggestions else
+            " Run `python freellm.py find <word>` to list the models in your registry."))
+
+
 class _CallFailed(Exception):
     pass
 
@@ -498,6 +670,8 @@ TASKS: dict[str, dict] = {
     "vision":     dict(cat="vision", need_vision=True),
     "long_doc":   dict(cat="long_doc", min_context=64_000),
     "agent":      dict(cat="agent", need_tools=True, prefer="quality"),
+    "planning":   dict(cat="reasoning", prefer="quality"),   # turn a short topic into detailed, fact-checked steps
+    "animation":  dict(cat="coding", prefer="quality"),   # long, detailed, visual code (models that cannot hold it just fail over)
 }
 _WEIGHTS = {"balanced": (0.5, 0.5), "quality": (0.9, 0.1), "speed": (0.1, 0.9)}
 AUTO_CONTEXT_MIN_TOKENS = 6_000   # above this, chat() filters out models with too small a context window
@@ -509,7 +683,12 @@ class FreeLLM:
                  cache_ttl: int = 1800, state_path: Optional[str] = None, allow_paid: bool = False,
                  timeout: float = 60.0, clock: Callable[[], float] = time.time,
                  transport: Optional[httpx.BaseTransport] = None, max_attempts: int = 6,
-                 strict_local_limits: bool = False, verbose: bool = False):
+                 strict_local_limits: bool = False, verbose: bool = False,
+                 overrides: Optional[list] = None, task_order: Optional[dict] = None):
+        """overrides=[(regex, {"quality": 90, "coding": True})] adjusts how models are rated;
+        task_order={"animation": ["kimi", "gemini pro"]} = models to try first for that task (see DEFAULT_TASK_ORDER)."""
+        self.overrides = list(overrides or [])
+        self.task_order = {**DEFAULT_TASK_ORDER, **(task_order or {})}
         self._given = registry
         self.registry_url = registry_url or os.getenv("FREELLM_REGISTRY_URL")
         self.registry_path = registry_path or os.getenv("FREELLM_REGISTRY_PATH")
@@ -559,7 +738,11 @@ class FreeLLM:
     def registry(self) -> dict:
         with self._lock:
             if not self._reg or self.now() - self._reg_loaded > self.cache_ttl:
-                self._reg = self._load_registry()
+                reg = self._load_registry()
+                # re-apply today's ratings and drop non-text models, so an OLD registry file benefits at once
+                models = [apply_overrides(m, self.overrides) for m in reg.get("models", [])
+                          if is_text_model(m.get("model_id", ""))]
+                self._reg = {**reg, "models": models}
                 self._reg_loaded = self.now()
             return self._reg
 
@@ -639,8 +822,10 @@ class FreeLLM:
                    min_context: Optional[int] = None, context: Optional[str] = None,
                    min_size_b: Optional[float] = None, max_size_b: Optional[float] = None,
                    min_intelligence: Optional[int] = None, prefer: Optional[str] = None, gateways: Optional[list] = None,
-                   exclude: Optional[list] = None, explain: bool = False) -> list[dict]:
-        """Ranked list of usable models for a task. Skips exhausted/cooling gateways and models."""
+                   exclude: Optional[list] = None, explain: bool = False,
+                   model: Optional[str] = None, prefer_models: Optional[list] = None) -> list[dict]:
+        """Ranked list of usable models for a task. Skips exhausted/cooling gateways and models.
+        model="gemini flash" restricts the list to the best-matching model (every gateway that serves it)."""
         with self._lock:
             self._roll_day()
             spec = TASKS.get(task, TASKS["chat"])
@@ -652,6 +837,7 @@ class FreeLLM:
             if context == "long":
                 min_context = max(min_context or 0, 64_000)
             wq, ws = _WEIGHTS[prefer or spec.get("prefer", "balanced")]
+            order = prefer_models if prefer_models is not None else self.task_order.get(task, [])
             out = []
             for m in self.registry.get("models", []):
                 if m.get("kind", "chat") != "chat" or m.get("status", "active") != "active":
@@ -665,10 +851,10 @@ class FreeLLM:
                     continue
                 if not self._key(g):
                     continue
-                if self._gateway_blocked(g) or self._model_blocked(uid):
-                    continue
-                if self.strict_local_limits and self._remaining_fraction(g, uid) <= 0:
-                    continue
+                blocked = bool(self._gateway_blocked(g) or self._model_blocked(uid)
+                               or (self.strict_local_limits and self._remaining_fraction(g, uid) <= 0))
+                if blocked and not model:
+                    continue          # (with model= we keep it until the named model is resolved, see below)
                 caps = m.get("capabilities", {})
                 if (need_tools and not caps.get("tools")) or (need_json and not caps.get("json")) \
                         or (need_vision and not caps.get("vision")):
@@ -689,11 +875,98 @@ class FreeLLM:
                 score += 30 * self._remaining_fraction(g, uid)          # spread load across free quotas
                 score -= 15 * min(self._m(uid)["fails"], 3)             # recent trouble
                 score += min((ctx or 0) / 100_000, 5)
+                for i, want in enumerate(order or []):                  # your preferred models come first
+                    mm = name_match(want, m["model_id"])
+                    if mm:
+                        score += 1000 - 40 * i - 3 * min(mm[0], 5)     # closer name wins ties
+                        break
                 row = dict(m)
                 row["score"] = round(score, 1)
+                row["_blocked"] = blocked
                 out.append(row)
+            if model:
+                out = self._pick_named(model, out)
+            for r in out:
+                r.pop("_blocked", None)
             out.sort(key=lambda r: r["score"], reverse=True)
             return out
+
+    # ---- choosing a model by name -----------------------------------------
+    @staticmethod
+    def _match_groups(name: str, rows: list[dict]) -> list[tuple]:
+        """[(rank, display, rows)] best match first. A group = the same model on one or more gateways."""
+        q = name.strip()
+        exact_uid = [r for r in rows if r["uid"].lower() == q.lower()]
+        if exact_uid:                                               # 'groq/llama-3.3-70b-versatile' pins one gateway
+            return [((0, 0, 0.0, 0.0), clean_name(exact_uid[0]["model_id"]), exact_uid)]
+        qkey = canonical_key(q)
+        groups: dict[str, list] = {}
+        for r in rows:
+            groups.setdefault(canonical_key(r["model_id"]), []).append(r)
+        out = []
+        for key, rs in groups.items():
+            matches = [mm for mm in (name_match(q, r["model_id"]) for r in rs) if mm]
+            if not matches and not (qkey and qkey == key):
+                continue
+            best = min(matches) if matches else (0, 0.0)
+            names = [clean_name(r["model_id"]) for r in rs]
+            display = sorted(set(names), key=lambda n: (-names.count(n), len(n), n))[0]
+            quality = max(r.get("quality_hint", 0) for r in rs)
+            rank = (0 if qkey == key else 1, best[0], -best[1], -quality)
+            out.append((rank, display, rs))
+        out.sort(key=lambda t: (t[0], t[1]))
+        return out
+
+    def _pick_named(self, name: str, rows: list[dict]) -> list[dict]:
+        groups = self._match_groups(name, rows)
+        if not groups:
+            return []
+        return [r for r in groups[0][2] if not r.get("_blocked")]
+
+    def find_models(self, name: str, include_paid: Optional[bool] = None) -> list[dict]:
+        """Registry rows whose name matches `name`, best match first. Adds `match_rank` and `model_group`.
+        Ignores API keys and quotas: it answers 'what does the registry call it?'."""
+        paid_ok = self.allow_paid if include_paid is None else include_paid
+        rows = [dict(m) for m in self.registry.get("models", [])
+                if m.get("kind", "chat") == "chat" and m.get("status", "active") == "active"
+                and (m.get("is_free") or paid_ok)]
+        out = []
+        for i, (_, display, rs) in enumerate(self._match_groups(name, rows), 1):
+            for r in sorted(rs, key=lambda x: (-(x.get("context_length") or 0), -x.get("speed_hint", 0))):
+                r["match_rank"], r["model_group"] = i, display
+                out.append(r)
+        return out
+
+    def _no_named_model(self, name: str, need: str = "") -> Exception:
+        """A precise reason why model=<name> cannot be used right now."""
+        found = self.find_models(name)
+        if not found:
+            import difflib
+            known = sorted({clean_name(m["model_id"]) for m in self.registry.get("models", [])
+                            if m.get("is_free") or self.allow_paid})
+            sug = difflib.get_close_matches(clean_name(name).lower(), known, n=5, cutoff=0.4)
+            return ModelNotFound(name, sug)
+        top = [r for r in found if r["match_rank"] == 1]
+        title = top[0]["model_group"]
+        gws = sorted({r["gateway"] for r in top})
+        keyed = [r for r in top if self._key(r["gateway"])]
+        if not keyed:
+            envs = ", ".join(sorted({self._gw(r["gateway"]).get("key_env", "?") for r in top}))
+            return AllModelsFailed([("(router)", f"{title!r} is offered by {', '.join(gws)} but no API key is set "
+                                                  f"(set {envs})")])
+        why = []
+        for r in keyed:
+            reason = self._gateway_blocked(r["gateway"]) or self._model_blocked(r["uid"])
+            if reason:
+                until = max(self._g(r["gateway"])["exhausted_until"], self._m(r["uid"])["exhausted_until"],
+                            self._m(r["uid"])["cooldown_until"])
+                why.append(f"{r['gateway']}: {reason}" + (f" until {_iso(until)}Z" if until > self.now() else ""))
+        if why and len(why) == len(keyed):
+            return AllModelsFailed([("(router)", f"{title!r} is rate-limited/unavailable on every gateway you can "
+                                                  f"use ({'; '.join(why)}). Pass fallback=True to use another model")])
+        return AllModelsFailed([("(router)", f"{title!r} does not meet this call's requirements"
+                                              f"{(' (' + need + ')') if need else ''}: tools / JSON / vision / context "
+                                              f"size / intelligence filter. Shorten the prompt or relax the filter")])
 
     # ---- calling ----------------------------------------------------------
     @staticmethod
@@ -715,7 +988,11 @@ class FreeLLM:
     def chat(self, messages: list | str, *, task: str = "chat", tools: Optional[list] = None,
              tool_choice: Any = None, response_format: Optional[dict] = None,
              temperature: Optional[float] = None, max_tokens: Optional[int] = None,
-             extra: Optional[dict] = None, auto_context: bool = True, **filters) -> LLMResult:
+             extra: Optional[dict] = None, auto_context: bool = True, model: Optional[str] = None,
+             fallback: bool = False, **filters) -> LLMResult:
+        """model="gemini flash" (or "gemini-2.5-flash", or "groq/llama-3.3-70b-versatile" to pin a gateway) uses that
+        model on whichever gateway has quota left. If it cannot be used: raises, or with fallback=True continues
+        with the best other free model for `task`."""
         if isinstance(messages, str):
             messages = [{"role": "user", "content": messages}]
         if tools:
@@ -728,7 +1005,15 @@ class FreeLLM:
             # big prompt: only consider models whose context window can hold it (+15% margin)
             filters["min_context"] = int(need * 1.15)
             auto_set = True
-        cands = self.candidates(task, **filters)
+        if model:
+            cands = self.candidates(task, model=model, **filters)
+            if fallback:
+                seen = {c["uid"] for c in cands}
+                cands += [c for c in self.candidates(task, **filters) if c["uid"] not in seen]
+            elif not cands:
+                raise self._no_named_model(model, "prompt ~%s tokens" % f"{need:,}")
+        else:
+            cands = self.candidates(task, **filters)
         if not cands and auto_set:
             raise AllModelsFailed([("(router)", f"prompt needs ~{need:,} tokens of context but no usable free model "
                                                 f"has {filters['min_context']:,}+ (models with unknown context are "
@@ -896,6 +1181,81 @@ class FreeLLM:
         res.text = res.text or "(stopped: max tool steps reached)"
         return res
 
+    # ---- compare models side by side ---------------------------------------
+    def compare(self, prompt: str | list, models: list, *, system: Optional[str] = None, task: str = "coding",
+                out_dir: Optional[str] = None, lang: Optional[str] = None, **kw) -> list[dict]:
+        """Run ONE prompt on several named models (same names as model="...") and return one row per model:
+        {"model", "ok", "uid", "seconds", "text", "code", "error", "file"}. With out_dir the replies are saved as files
+        (code files when `lang`/fences are found) so you can render each one and pick the winner."""
+        msgs = [{"role": "user", "content": prompt}] if isinstance(prompt, str) else list(prompt)
+        if system:
+            msgs = [{"role": "system", "content": system}] + msgs
+        rows = []
+        folder = Path(out_dir) if out_dir else None
+        if folder:
+            folder.mkdir(parents=True, exist_ok=True)
+        for i, name in enumerate(models, 1):
+            t0 = time.time()
+            row = {"model": name, "ok": False, "uid": "", "seconds": 0.0, "text": "", "code": "", "error": "", "file": ""}
+            try:
+                res = self.chat(msgs, task=task, model=name, fallback=False, **kw)
+                row.update(ok=True, uid=f"{res.gateway}/{res.model_id}", text=res.text, code=extract_code(res.text, lang))
+            except AllModelsFailed as e:
+                row["error"] = str(e)
+            row["seconds"] = round(time.time() - t0, 1)
+            if folder and row["ok"]:
+                ext = {"python": "py", "javascript": "js", "html": "html", "svg": "svg", "tsx": "tsx"}.get((lang or "").lower(), "txt")
+                safe = re.sub(r"[^a-z0-9.]+", "_", name.lower()).strip("_")
+                f = folder / f"{i:02d}_{safe}.{ext if row['code'] else 'txt'}"
+                f.write_text(row["code"] or row["text"], "utf-8")
+                (folder / f"{i:02d}_{safe}.reply.txt").write_text(row["text"], "utf-8")
+                row["file"] = str(f)
+            rows.append(row)
+        return rows
+
+    # ---- generate -> check -> repair loop ----------------------------------
+    def build(self, prompt: str, check: Callable[[str], Any], *, system: Optional[str] = None, task: str = "coding",
+              model: Optional[str] = None, lang: Optional[str] = None, max_rounds: int = 4,
+              switch_after: int = 2, extra_context: Optional[list] = None, **kw) -> BuildResult:
+        """Ask for code, run `check(code)`, send the problems back, repeat (up to max_rounds).
+        check returns True | (ok: bool, feedback: str) | a feedback string (= problem) | None/"" (= fine).
+        If the same model fails `switch_after` times in a row the next round uses a different one."""
+        msgs: list = ([{"role": "system", "content": system}] if system else []) + list(extra_context or []) \
+            + [{"role": "user", "content": prompt}]
+        history: list = []
+        skip: list = []
+        code, fb, ok = "", "", False
+        streak: dict = {}
+        for rnd in range(1, max_rounds + 1):
+            filt = dict(kw)
+            if skip:
+                filt["exclude"] = list(filt.get("exclude") or []) + skip
+            res = self.chat(msgs, task=task, model=None if skip else model, fallback=bool(model), **filt)
+            uid = f"{res.gateway}/{res.model_id}"
+            code = extract_code(res.text, lang)
+            try:
+                out = check(code)
+            except Exception as e:                                   # a crashing checker = a problem to report
+                out = (False, f"{type(e).__name__}: {e}")
+            if isinstance(out, tuple):
+                ok, fb = bool(out[0]), str(out[1] or "")
+            elif isinstance(out, str):
+                ok, fb = (not out.strip()), out
+            else:
+                ok, fb = (out is None or bool(out)), ""
+            history.append({"round": rnd, "model": uid, "ok": ok, "feedback": fb})
+            self._log(f"build round {rnd} {uid}: {'OK' if ok else 'problems'}")
+            if ok:
+                return BuildResult(code, True, rnd, "", history)
+            streak[uid] = streak.get(uid, 0) + 1
+            if streak[uid] >= switch_after:
+                skip.append(uid)
+            msgs.append({"role": "assistant", "content": res.text})
+            msgs.append({"role": "user", "content":
+                         "Your code has these problems. Fix ALL of them and return the COMPLETE corrected file "
+                         "in one code block (no explanations, no placeholders, nothing omitted):\n\n" + fb[-4000:]})
+        return BuildResult(code, False, max_rounds, fb, history)
+
     async def achat(self, *a, **kw) -> LLMResult:
         return await asyncio.to_thread(self.chat, *a, **kw)
 
@@ -972,8 +1332,56 @@ def _cli(argv: list[str]) -> None:
         task = argv[argv.index("--task") + 1] if "--task" in argv else "chat"
         for r in llm.candidates(task)[:10]:
             print(f"{r['score']:6} {r['uid']:55} {r['size_label']:>6} {r['context_class']:8} {r['categories']}")
+    elif cmd == "find":
+        rows = llm.find_models(" ".join(argv[1:]))
+        if not rows:
+            print("no match")
+        for r in rows:
+            print(f"#{r['match_rank']} {r['model_group']:32} {r['uid']:50} {r['size_label']:>6} {r['context_class']:8} "
+                  f"key={'yes' if llm._key(r['gateway']) else 'NO '} free={r['is_free']}")
     elif cmd == "ask":
-        print(ask(" ".join(argv[1:]) or "Say hello in five words."))
+        rest = argv[1:]
+        model = None
+        if "--model" in rest:
+            i = rest.index("--model")
+            model = rest[i + 1]
+            rest = rest[:i] + rest[i + 2:]
+        print(ask(" ".join(rest) or "Say hello in five words.", model=model))
+    elif cmd == "compare":
+        # python freellm.py compare --models "gemini 3.1 pro, kimi, mistral medium" [--out out_dir] [--animation "topic" [--lib manim]] [prompt]
+        rest = argv[1:]
+
+        def opt(flag, default=None):
+            if flag in rest:
+                i = rest.index(flag)
+                v = rest[i + 1]
+                del rest[i:i + 2]
+                return v
+            return default
+        models = [x.strip() for x in (opt("--models", "") or "").split(",") if x.strip()]
+        out_dir = opt("--out", "compare_out")
+        topic, lib = opt("--animation"), opt("--lib", "manim")
+        system = None
+        if topic:
+            from animation_kit import build_animation_prompt, SYSTEM_PROMPT, LANG
+            prompt, system = build_animation_prompt(topic, lib), SYSTEM_PROMPT
+            lang = LANG[lib]
+        else:
+            prompt, lang = " ".join(rest) or "Write a Python function that checks a GSTIN.", "python"
+        if not models:
+            models = [m["model_id"] for m in llm.candidates("animation" if topic else "coding")[:4]]
+            print("no --models given, using the top 4 for this task:", models)
+        for r in llm.compare(prompt, models, system=system, task="animation" if topic else "coding",
+                             out_dir=out_dir, lang=lang, max_tokens=16000 if topic else None):
+            print(f"{'OK ' if r['ok'] else 'ERR'} {r['model']:28} {r['uid']:50} {r['seconds']:>6}s  "
+                  f"{len(r['code']):>6} chars  {r['file'] or r['error'][:80]}")
+        print(f"replies saved in {out_dir}/ : render each one and pick the winner")
+    elif cmd == "animate":
+        # python freellm.py animate "How a transistor works" [manim|canvas|moviepy|svg]
+        from animation_kit import make_animation
+        r = make_animation(llm, argv[1], argv[2] if len(argv) > 2 else "manim", out_dir="animation_out",
+                           render=os.getenv("ANIM_RENDER"))
+        print("OK" if r.ok else "NOT FULLY CLEAN", f"after {r.rounds} round(s) using {r.models}; files in animation_out/")
     else:
         print(__doc__)
 

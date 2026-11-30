@@ -42,6 +42,28 @@ so check `Context (tokens)` per row: a gateway may serve a context-limited varia
 
 `models.json` stays the machine-readable source for your apps.
 
+## Using a specific model by name
+
+```python
+llm.chat("hello", model="gemini flash")                 # loose name: the closest model
+llm.chat("hello", model="gemini-2.5-flash")             # exact name
+llm.chat("hello", model="llama 3.3 70b")                # same model, any gateway that serves it
+llm.chat("hello", model="groq/llama-3.3-70b-versatile") # gateway/model id: pin ONE gateway
+llm.chat("hello", model="gemini flash", fallback=True)  # if it is unusable today, use the best other free model
+llm.run("...", [my_tool], model="gemini flash")         # works with function calling too
+```
+
+* Spaces, case, dots and dashes do not matter: `Gemini 2.5 Flash` = `gemini-2.5-flash`. Every word you type must appear in the model name.
+* Several models match? The closest wins (fewest extra words), then the newer version. `gemini flash` picks `gemini-flash-latest` (Google's own
+  alias for the newest Flash) if your registry has it, otherwise `gemini-2.5-flash`; `gemini flash lite` picks a Lite model.
+  Type the full id when you need a specific version.
+* The same model is sent to every gateway that serves it (each with its own id), skipping gateways that are rate-limited today.
+* A named model is never silently swapped for a different one: if it is unusable you get a clear error (no API key / rate-limited on every gateway /
+  needs tools or more context than it has / no such model, with "did you mean" suggestions), unless you pass `fallback=True`.
+* See what a name matches: `python freellm.py find gemini flash`, or `llm.find_models("gemini flash")` (best match first, `match_rank` 1 is the one used).
+  Try it from the CLI: `python freellm.py ask --model "gemini flash" "hello"`.
+* Only free models are considered. To allow paid ones create `FreeLLM(allow_paid=True)`.
+
 ## Intelligence rating
 
 Each model gets `intelligence_tier` (1-5) and `intelligence_label` from its size: Basic (~1-3B), Fair (~4-12B), Good (~13-30B),
@@ -124,6 +146,8 @@ The job prints a warning if no gateway returned any free models.
 python freellm.py status            # yes/no per gateway
 python freellm.py pick --task coding
 python freellm.py ask "hello"
+python freellm.py find gemini flash      # what does this name match?
+python freellm.py ask --model "gemini flash" "hello"
 ```
 
 ## Troubleshooting: the bot cannot push (403) / "Read and write permissions" is greyed out
@@ -147,3 +171,76 @@ Simplest alternative: create the repo under your personal account instead of the
 * Free routes may log or train on prompts. Do not send confidential data (GST/departmental material) to them without reading each gateway's terms.
 * Not included: streaming, async tools, cross-machine shared ledger (swap `_load_state/_save` for Redis or a DB if you need one).
 * GitHub disables scheduled workflows on public repos after 60 days without repo activity; the bot commit each run counts as activity.
+
+
+## Better results for animations (and any code-heavy job)
+
+Why the router used to pick `gpt-oss-120b` for everything: ratings came from model size only, and only
+Codestral-type names counted as "coding". Now:
+
+| Change | What it does |
+|---|---|
+| `MODEL_OVERRIDES` (in `freellm.py`) | Hand-written ratings for models that have no size in the name (Kimi, GLM, MiniMax, Gemini Pro/Flash, Mistral Medium/Large). Edit the list, pass `FreeLLM(overrides=[...])`, or set `FREELLM_OVERRIDES=overrides.json`. They are judgement calls, not benchmarks. |
+| Non-text filter | Music, image/video generation, speech, safety classifiers, PII, realtime-audio and agent models are dropped from the registry and from old registry files on load. |
+| `task="animation"` + `DEFAULT_TASK_ORDER` | Your preferred models are tried first (when usable today), then the normal ranking. Change with `FreeLLM(task_order={"animation": ["kimi", "gemini pro"]})` or per call `chat(..., prefer_models=[...])`. |
+| `llm.compare(prompt, ["gemini 3.1 pro", "kimi", ...], out_dir=...)` | Runs one prompt on several named models, saves each reply/code file. CLI: `python freellm.py compare --models "..." --animation "topic"`. |
+| `llm.build(prompt, check)` | Generate, run your checker, send the errors back, repeat. Switches model after 2 failures in a row. |
+| `animation_kit.py` | The long professional animation brief, a bland-output detector, `make_animation()` (storyboard -> code -> check -> repair) for Manim, HTML canvas, moviepy and SVG. |
+
+```python
+from freellm import FreeLLM
+from animation_kit import make_animation
+res = make_animation(FreeLLM(), "How a transistor works", "manim", render="manim -ql {file}", out_dir="animation_out")
+```
+
+See `examples/animation_example.py`. Run `python freellm.py pick --task animation` to see the current order.
+Commands: `python freellm.py compare ...`, `python freellm.py animate "topic" manim`.
+
+
+### Remotion (React + SVG) apps
+
+`make_animation(llm, topic, "remotion", duration_s=6, components=[...])` writes a Remotion prompt: `DynamicScene` component,
+1280x720, frames = seconds x 30, 3 acts, 4+ SVG gradients, detailed bezier `<path>` art, constant micro-motion, deterministic
+(no `Math.random`), imports limited to react / remotion / `./Illustrations`. `quality_report` rejects drafts that miss these.
+`examples/remotion/Illustrations.tsx` is a starter art library (Germ, Bubble, Faucet, Water, CheckBadge, Sparkle: rendered and checked);
+copy it to your project's `src/`. Add unDraw / Storyset / OpenMoji hands and people in the same pattern and list their names in `components=`.
+
+`examples/remotion/People.tsx` is a poseable human rig (boy, girl, man, woman: face, hair, clothes, blinking, breathing, walking,
+arm poses). LLMs cannot draw convincing people from scratch, so the prompt tells them to import `<Person>` and pose it
+(`components="all"` documents every component to the model automatically). Both files type-check under `tsc --strict`.
+
+### 6-30 second cartoon stories (Remotion)
+
+New in `examples/remotion/` (copy all of it into your Remotion project; `Root.tsx`, `index.ts`, `People.tsx`, `World.tsx`, `Illustrations.tsx`):
+
+| File | What it is |
+|---|---|
+| `People.tsx` | `<Person kind="boy\|girl\|man\|woman\|elder">` poseable characters; the elder has white hair, glasses, moustache and a walking stick, and a real walking cycle. |
+| `World.tsx` | `<VillageWorld frame scroll>`: sky, sun, clouds, birds, hills, huts, trees, milestone, lamp post, road, in parallax layers (far = slow, near = fast). `<BanyanTree>` for a shady resting spot. |
+| `Root.tsx` | The video length is a prop (`seconds`), so one project renders 6, 15 or 30 s. `useVideoConfig().durationInFrames` inside the scene is always the true length, so the 3 acts (0-33 %, 33-66 %, 66-100 %) land correctly. (Rendering a fixed 900-frame composition with `--frames=0-449` would NOT: the scene would still think it is 900 frames long.) |
+| `SampleScene.tsx` | A hand-written reference answer: old man walks, slows down, rests under the banyan; captions per act. Copy to `src/DynamicScene.tsx` to test your setup. |
+| `streamlit_snippet.py` | Duration slider (6-30 s), one-click generate + render + `st.video`. |
+
+`make_animation(llm, topic, "remotion", duration_s=15, components="all", remotion_project="remotion-project")` also type-checks and renders still frames
+(start / middle / end) of every draft inside your project, and sends real TypeScript / render errors back to the model.
+Render the final video with `render_remotion_video(project, "out/video.mp4", seconds=15)`
+(= `npx remotion render src/index.ts EducationalScene out/video.mp4 --props='{"seconds":15}'`).
+Checked here: all `.tsx` files compile with `tsc --strict` against Remotion 4.0.547; the artwork was rendered with a separate SVG renderer.
+NOT checked here: a render inside Remotion's own headless browser (this sandbox cannot download it), so run the sample scene once on your machine.
+
+### From a short topic to a detailed, fact-checked step-by-step animation (the planner)
+
+A one-line topic ("photosynthesis of a plant") gives a thin animation. `make_animation` now runs a small pipeline of LLM roles first:
+
+1. **SCRIPTWRITER** (`task="planning"`, best reasoning model today) expands the topic into 4-10 *beats*: an ordered cause -> effect chain with
+   concrete drawable visuals, motion, a caption, and the exact equation/label that must pop up in that beat.
+2. **FACT-CHECKER** (a *different* model when one is available) corrects science/maths, order, timing gaps and vague visuals, and lists what it fixed
+   (`plan.corrections`). Example it catches: "water + sunlight = food + carbon dioxide" -> "CO2 + H2O + light -> glucose + O2".
+3. **Code writer** receives the beats with frame ranges, as a storyboard to implement.
+4. **Coverage check**: every planned on-screen text must appear in the code; if a step was quietly dropped, the model is told which one and repairs it.
+
+Your control points: `plan_animation(...)` returns a `Plan` you can print or edit (`plan.to_text()`), save (`plan.to_json()`), reload (`Plan.from_json`) and pass back
+with `make_animation(plan=...)`, or pass your own text with `storyboard="..."`. `two_step=False` skips planning. `python animation_kit.py plan "photosynthesis" remotion 30`
+prints just the plan. `examples/photosynthesis_plan.json` is a hand-written reference of what a good plan looks like.
+This is a fixed pipeline of role-prompted calls (not an autonomous agent with tools), which keeps it predictable on free-tier quotas: 2 planning calls + the code rounds.
+`examples/remotion/streamlit_snippet.py` shows the review-before-render screen.
