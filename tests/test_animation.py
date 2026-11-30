@@ -189,8 +189,8 @@ class TestTaskOrder(unittest.TestCase):
     def test_animation_prefers_listed_models_first(self):
         llm = Env().llm(registry=reg(ROWS))
         c = llm.candidates("animation")
-        self.assertEqual(c[0]["model_id"], "gemini-3.8-flash")                          # Kimi is listed later (slow on NVIDIA)
-        self.assertIn("moonshotai/kimi-k3.1-pro", [x["model_id"] for x in c][:6])
+        self.assertEqual(c[0]["model_id"], "openai/gpt-oss-120b")                       # Qwen Coder / Nemotron absent here -> GPT-OSS next
+        self.assertIn("moonshotai/kimi-k3.1-pro", [x["model_id"] for x in c][:8])      # Kimi is listed later (slow on NVIDIA)
         self.assertNotIn("gemini-3.1-pro-preview", [x["model_id"] for x in c])        # paid-only on Google's free tier
         self.assertIn("gemini-3.8-flash", [x["model_id"] for x in c][:4])
         paid = Env().llm(registry=reg(ROWS), allow_paid=True).candidates("animation")
@@ -251,7 +251,7 @@ class TestCompareAndBuild(unittest.TestCase):
         rows = ROWS + [("fastrouter", {"id": "google/gemini-3.1-pro-preview", "pricing": {"prompt": "0.000002", "completion": "0.00001"}}),
                        ("fastrouter", {"id": "google/gemini-2.5-flash", "pricing": {"prompt": "0.0000003", "completion": "0.0000025"}})]
         env = Env()
-        llm = env.llm(registry=reg(rows))
+        llm = env.llm(registry=reg(rows), task_order={"animation": ["gemini 3.1 pro", "gemini 2.5 pro"]})
         top = llm.candidates("animation")
         self.assertEqual(top[0]["uid"], "fastrouter/google/gemini-3.1-pro-preview")
         self.assertFalse([c for c in llm.candidates("planning") if c["gateway"] == "fastrouter"])     # script-writer: no credits spent
@@ -286,7 +286,7 @@ class TestCompareAndBuild(unittest.TestCase):
             calls.append(str(req.url))
             return httpx.Response(402, json={"error": {"message": "user credit limit exceeded"}})
         env.script = {"fastrouter": [broke] * 5, "gemini": [ok("fine")] * 5, "nvidia": [ok("fine")] * 5, "groq": [ok("fine")] * 5, "mistral": [ok("fine")] * 5}
-        llm = env.llm(registry=reg(rows))
+        llm = env.llm(registry=reg(rows), task_order={"animation": ["gemini 3.1 pro", "gemini 2.5 pro"]})
         res = llm.chat("hi", task="animation")
         self.assertEqual(len([c for c in calls if "fastrouter" in c]), 1)           # one try, not three
         self.assertNotEqual(res.gateway, "fastrouter")
@@ -343,6 +343,30 @@ class TestCompareAndBuild(unittest.TestCase):
         self.assertLessEqual(len(b["caption"].split()), 12)
         self.assertEqual(len(b["visuals"]), 3)
         self.assertEqual(b["on_screen_text"], "6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂")      # equations are never cut
+
+    def test_factcheck_uses_a_fast_midsize_model_not_the_planner(self):
+        order = freellm.DEFAULT_TASK_ORDER["factcheck"]
+        self.assertEqual(order[0], "gpt oss 120b")
+        plan = open(Path(__file__).parent.parent / "examples" / "photosynthesis_plan.json", encoding="utf-8").read()
+        env = Env()
+        env.script = {g: [ok(plan)] * 6 for g in ("gemini", "nvidia", "groq", "mistral")}
+        llm = env.llm(registry=reg(ROWS + [("groq", {"id": "qwen/qwen3-32b", "context_window": 131072})]))
+        p = ak.plan_animation(llm, "photosynthesis", "remotion")
+        self.assertEqual(len(p.models), 2)
+        self.assertIn("qwen3-32b", p.models[1])                          # the verifier is a fast mid-size model (the planner was gpt-oss-120b)
+        self.assertNotEqual(p.models[0], p.models[1])
+
+    def test_remotion_api_problems_catches_spring_without_frame(self):
+        bad = "const s = spring({ fps, config: { damping: 12 } }); const u = spring({ frame: frame - 5, config: {} });"
+        probs = ak.remotion_api_problems(bad + " useVideoConfig")
+        self.assertEqual(len(probs), 2)
+        self.assertIn("`frame`", probs[0])
+        self.assertIn("`fps`", probs[1])
+        good = "const { fps } = useVideoConfig(); const s = spring({ frame, fps, config: { damping: 12 } }); const t = spring({ frame: frame - 3, fps });"
+        self.assertEqual(ak.remotion_api_problems(good), [])
+        self.assertTrue(ak.remotion_api_problems("spring({ frame, fps })"))                 # no useVideoConfig
+        sample = (Path(__file__).resolve().parent.parent / "examples" / "remotion" / "SampleScene.tsx").read_text()
+        self.assertEqual(ak.remotion_api_problems(sample), [])
 
     def test_extract_code(self):
         t = "intro\n```python\nprint(1)\n```\ntext\n```python\nprint('longer one')\nx=2\n```"
@@ -613,7 +637,7 @@ class TestAnimationKit(unittest.TestCase):
         env = self._env()
         seen = []
         self._plan_handler(env, seen, ["x"])
-        llm = env.llm(registry=reg(ROWS))
+        llm = env.llm(registry=reg(ROWS + [("groq", {"id": "qwen/qwen3-32b", "context_window": 131072})]))
         plan = ak.plan_animation(llm, "photosynthesis of a plant", "remotion", duration_s=15, components="all")
         self.assertEqual(len(plan.beats), 2)
         self.assertIn("6CO₂ + 6H₂O", plan.on_screen_texts[0])          # the checker's version won
@@ -711,3 +735,25 @@ class TestAnimationKit(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestCodeWriterOrder(unittest.TestCase):
+    def setUp(self):
+        import os
+        for k in ("GEMINI_API_KEY", "GROQ_API_KEY", "NVIDIA_API_KEY", "MISTRAL_API_KEY", "OPENROUTER_API_KEY", "CEREBRAS_API_KEY"):
+            os.environ[k] = "x"
+
+    def test_qwen_coder_then_nemotron_then_gptoss_then_llama_then_gemma(self):
+        rows = [("openrouter", {"id": "qwen/qwen3-coder:free", "context_length": 262144, "pricing": {"prompt": "0", "completion": "0"}}),
+                ("nvidia", {"id": "nvidia/nemotron-3-ultra-550b-a55b"}),
+                ("groq", {"id": "openai/gpt-oss-120b", "context_window": 131072}),
+                ("groq", {"id": "llama-3.3-70b-versatile", "context_window": 131072}),
+                ("openrouter", {"id": "google/gemma-4-31b-it:free", "context_length": 262144, "pricing": {"prompt": "0", "completion": "0"}}),
+                ("gemini", {"id": "models/gemini-3.8-flash"})]
+        llm = Env().llm(registry=reg(rows))
+        for task in ("animation", "coding"):
+            ids = [m["model_id"] for m in llm.candidates(task)]
+            order = [ids.index(x) for x in ("qwen/qwen3-coder:free", "nvidia/nemotron-3-ultra-550b-a55b", "openai/gpt-oss-120b",
+                                            "llama-3.3-70b-versatile", "google/gemma-4-31b-it:free")]
+            self.assertEqual(order, sorted(order), task)
+            self.assertEqual(ids[0], "qwen/qwen3-coder:free", task)

@@ -207,11 +207,16 @@ DEFAULT_TASK_ORDER: dict[str, list[str]] = {
     # The script-writer and fact-checker ("planning") start with other models, so no credits are spent there.
     # Mistral Medium/Large are not on the free plan (402 "You need a subscription"), so they are not listed.
     # Kimi is listed late: on NVIDIA's free endpoint it often takes longer than the timeout (it is then skipped for 3 h).
+    # The fact-checker reads a SHORT plan: a fast 27-120B model (Groq / Cerebras / OpenRouter) is enough and saves minutes.
+    "factcheck": ["gpt oss 120b", "qwen3.8 27b", "gemma 4 31b", "qwen3 32b", "llama 3.3 70b", "nemotron 3 nano omni"],
     "planning": ["nemotron ultra", "gpt oss 120b", "gemma 4 31b", "qwen3.8 27b", "kimi k3", "nemotron 3 nano omni", "openrouter free"],
-    "animation": ["gemini 3.1 pro", "gemini 2.5 pro", "nemotron ultra", "gemini 3.8 flash", "gemini 3.7 flash",
-                  "qwen3.8 27b", "gemma 4 31b", "kimi k3", "nemotron 3 nano omni", "gemini 2.5 flash", "openrouter free"],
-    "coding": ["qwen3 coder", "gemini 3.1 pro", "gemini 2.5 pro", "gemini 3.8 flash", "codestral",
-               "qwen3.8 27b", "kimi k3", "gemma 4 31b", "openrouter free"],
+    # CODE-WRITER order (teacher's choice): Qwen Coder, Nemotron Ultra, GPT-OSS 120B, Llama 70B, Gemma 31B first; then Gemini Pro
+    # (FastRouter credits, see paid_gateways), the free Gemini Flash models and the rest.
+    "animation": ["qwen coder", "nemotron ultra", "gpt oss 120b", "llama 3.3 70b", "gemma 4 31b", "gemini 3.1 pro", "gemini 2.5 pro",
+                  "gemini 3.8 flash", "gemini 3.7 flash", "qwen3.8 27b", "kimi k3", "nemotron 3 nano omni", "gemini 2.5 flash",
+                  "openrouter free"],
+    "coding": ["qwen coder", "nemotron ultra", "gpt oss 120b", "llama 3.3 70b", "gemma 4 31b", "gemini 3.1 pro", "gemini 2.5 pro",
+               "gemini 3.8 flash", "codestral", "qwen3.8 27b", "kimi k3", "openrouter free"],
 }
 
 
@@ -712,6 +717,7 @@ TASKS: dict[str, dict] = {
     "vision":     dict(cat="vision", need_vision=True),
     "long_doc":   dict(cat="long_doc", min_context=64_000),
     "agent":      dict(cat="agent", need_tools=True, prefer="quality"),
+    "factcheck":  dict(cat="reasoning", prefer="balanced", timeout=90),     # second opinion on a short plan: fast mid-size models
     "planning":   dict(cat="reasoning", prefer="quality", timeout=180),   # turn a short topic into detailed, fact-checked steps
     "animation":  dict(cat="coding", prefer="quality", timeout=300),   # long, detailed, visual code (models that cannot hold it just fail over)
 }

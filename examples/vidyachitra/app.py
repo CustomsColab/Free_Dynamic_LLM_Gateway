@@ -174,7 +174,7 @@ class VidyaLLM(FreeLLM):
         return reg
 
 
-APP_BUILD = "2026-11-30-g"           # shown in the sidebar: tells you which app.py is really running
+APP_BUILD = "2026-11-30-h"           # shown in the sidebar: tells you which app.py is really running
 
 
 @st.cache_resource(show_spinner=False)
@@ -328,7 +328,11 @@ def inspect_code(code: str, plan, seconds: int) -> tuple[str | None, str, list]:
     """The inspector. Returns (hard_error, quality_feedback, checklist) - the checklist is what the pipeline panel shows.
     hard_error: unusable code (bad import, cut off). quality_feedback: renders, but too plain / a planned text is missing."""
     hard = validate_code(code)
-    items = [(hard is None, "Imports allowed and code complete" if hard is None else hard)]
+    if hard is None:
+        api = ak.remotion_api_problems(code)          # mistakes that would only show up as a render crash minutes later
+        if api:
+            hard = "Remotion API problems (found before rendering):\n- " + "\n- ".join(api)
+    items = [(hard is None, "Imports allowed, code complete, Remotion calls valid" if hard is None else hard.splitlines()[-1][:170])]
     if hard is not None:
         return hard, "", items
     problems = ak.quality_report(code, "remotion", duration_s=seconds)
@@ -352,7 +356,18 @@ def summarize_render_error(raw: str) -> str:
     lines = [l for l in raw.splitlines() if l.strip() and not l.startswith(("Rendered ", "Stitched ", "Bundling"))]
     key = [l for l in lines if re.search(r"error|Error|ERROR|Unexpected|expected|not defined|Cannot", l)]
     picked = "\n".join((key[:12] or lines[-25:]))
-    return picked[-2000:]
+    hints = []
+    if re.search(r'Argument missing for parameter "(frame|fps)"', raw):
+        hints.append("HINT: every spring() call must be spring({ frame, fps, config: { damping: 12 } }) with `frame` from useCurrentFrame() "
+                     "and `fps` from useVideoConfig(). Check EVERY spring() call, and that nothing passed as `frame` is undefined "
+                     "(for example a property that does not exist on an object).")
+    if re.search(r"frame must be an integer|Argument for frame", raw):
+        hints.append("HINT: spring() needs an INTEGER frame: wrap it, e.g. spring({ frame: Math.round(frame - delay), fps }).")
+    if "is not defined" in raw:
+        hints.append("HINT: a variable or component is used but never declared/imported: declare it or remove it.")
+    if re.search(r"inputRange|must be strictly monotonically", raw):
+        hints.append("HINT: interpolate() input ranges must be strictly increasing, e.g. [0, 30], never [30, 30] or [60, 30].")
+    return (picked[-1700:] + ("\n" + "\n".join(hints) if hints else ""))
 
 
 def call_llm_for_tsx(user_prompt: str, previous_code: str = "", feedback: str = "",

@@ -321,6 +321,37 @@ _MANIM_FX = ("LaggedStart", "LaggedStartMap", "Succession", "AnimationGroup", "I
              "ReplacementTransform", "GrowFromCenter", "FadeIn", "Create")
 
 
+def remotion_api_problems(code: str) -> list[str]:
+    """Remotion API mistakes that only show up as a crash while rendering (and cost minutes): spring() called without
+    `frame` / `fps` ("TypeError: Argument missing for parameter \"frame\""), or spring used without useVideoConfig."""
+    problems: list[str] = []
+    n = 0
+    for m in re.finditer(r"\bspring\s*\(", code):
+        n += 1
+        i = m.end()
+        while i < len(code) and code[i].isspace():
+            i += 1
+        if i >= len(code) or code[i] != "{":
+            problems.append(f"spring() call #{n} must receive ONE object: spring({{ frame, fps, config: {{ damping: 12 }} }}).")
+            continue
+        depth, j = 0, i
+        while j < len(code):
+            depth += code[j] == "{"
+            depth -= code[j] == "}"
+            j += 1
+            if depth == 0:
+                break
+        body = code[i:j]
+        missing = [k for k in ("frame", "fps") if not re.search(rf"(^|[{{,\s]){k}\s*(:|,|}})", body)]
+        if missing:
+            problems.append(f"spring() call #{n} is missing {' and '.join('`' + k + '`' for k in missing)}: every call must be "
+                            f"spring({{ frame, fps, config: {{ damping: 12 }} }}) (frame from useCurrentFrame(), fps from useVideoConfig()). "
+                            f"Remotion throws 'Argument missing for parameter \"frame\"' otherwise.")
+    if n and "useVideoConfig" not in code:
+        problems.append("spring() needs `fps`: add `const { fps, durationInFrames } = useVideoConfig();` and import useVideoConfig from 'remotion'.")
+    return problems[:4]
+
+
 def quality_report(code: str, library: str = "manim", *, duration_s: float = 90) -> list[str]:
     """Plain-language list of what makes the animation bland. Empty list = looks rich enough.
     It is a static heuristic (counts things in the code), not a judge of how it looks."""
@@ -678,10 +709,15 @@ def plan_animation(llm: FreeLLM, topic: str, library: str = "manim", *, audience
         vprompt = build_verify_prompt(plan.to_json(), topic, audience=audience)
         stage("factchecker", "start")
         try:
+            # a second opinion from a FAST model (task "factcheck"); falls back to the planning models if none is usable
+            vkw = dict(max_tokens=3500, min_size_b=20)
             try:
-                vres = llm.chat(vprompt, task="planning", max_tokens=6000, exclude=[models[0]])         # a second opinion
+                vres = llm.chat(vprompt, task="factcheck", exclude=[models[0]], **vkw)
             except AllModelsFailed:
-                vres = llm.chat(vprompt, task="planning", max_tokens=6000)                                # same model reviews itself
+                try:
+                    vres = llm.chat(vprompt, task="factcheck", **vkw)                                    # same model reviews itself
+                except AllModelsFailed:
+                    vres = llm.chat(vprompt, task="planning", max_tokens=3500)
             fixed = _parse_json(vres.text)
             plan.models.append(f"{vres.gateway}/{vres.model_id}")
             if fixed and isinstance(fixed.get("beats"), list) and fixed["beats"]:
