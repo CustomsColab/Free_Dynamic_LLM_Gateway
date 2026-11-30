@@ -209,13 +209,14 @@ DEFAULT_TASK_ORDER: dict[str, list[str]] = {
     # Kimi is listed late: on NVIDIA's free endpoint it often takes longer than the timeout (it is then skipped for 3 h).
     # The fact-checker reads a SHORT plan: a fast 27-120B model (Groq / Cerebras / OpenRouter) is enough and saves minutes.
     "factcheck": ["gpt oss 120b", "qwen3.8 27b", "gemma 4 31b", "qwen3 32b", "llama 3.3 70b", "nemotron 3 nano omni"],
-    "planning": ["nemotron ultra", "gpt oss 120b", "gemma 4 31b", "qwen3.8 27b", "kimi k3", "nemotron 3 nano omni", "openrouter free"],
-    # CODE-WRITER order (teacher's choice): Qwen Coder, Nemotron Ultra, GPT-OSS 120B, Llama 70B, Gemma 31B first; then Gemini Pro
+    "planning": ["gpt oss 120b", "gemma 4 31b", "gemma 4 26b", "qwen3.8 27b", "nemotron ultra", "kimi k3", "nemotron 3 nano omni", "openrouter free"],
+    # CODE-WRITER order (teacher's choice): GLM 5.3 Flash, Nemotron Nano 30B, Gemma 26B, Nemotron 3.5 Lightning, then Qwen Coder
+    # (if a gateway lists it again), Nemotron Ultra, GPT-OSS 120B, Llama 70B, Gemma 31B; then Gemini Pro
     # (FastRouter credits, see paid_gateways), the free Gemini Flash models and the rest.
-    "animation": ["qwen coder", "nemotron ultra", "gpt oss 120b", "llama 3.3 70b", "gemma 4 31b", "gemini 3.1 pro", "gemini 2.5 pro",
+    "animation": ["glm 5.3 flash", "nemotron 3 nano 30b", "gemma 4 26b", "nemotron 3.5 lightning", "qwen coder", "nemotron ultra", "gpt oss 120b", "llama 3.3 70b", "gemma 4 31b", "gemini 3.1 pro", "gemini 2.5 pro",
                   "gemini 3.8 flash", "gemini 3.7 flash", "qwen3.8 27b", "kimi k3", "nemotron 3 nano omni", "gemini 2.5 flash",
                   "openrouter free"],
-    "coding": ["qwen coder", "nemotron ultra", "gpt oss 120b", "llama 3.3 70b", "gemma 4 31b", "gemini 3.1 pro", "gemini 2.5 pro",
+    "coding": ["glm 5.3 flash", "nemotron 3 nano 30b", "gemma 4 26b", "nemotron 3.5 lightning", "qwen coder", "nemotron ultra", "gpt oss 120b", "llama 3.3 70b", "gemma 4 31b", "gemini 3.1 pro", "gemini 2.5 pro",
                "gemini 3.8 flash", "codestral", "qwen3.8 27b", "kimi k3", "openrouter free"],
 }
 
@@ -957,7 +958,7 @@ class FreeLLM:
                 for i, want in enumerate(order or []):                  # your preferred models come first
                     mm = name_match(want, m["model_id"])
                     if mm:
-                        score += 1000 - 40 * i - 3 * min(mm[0], 5)     # closer name wins ties
+                        score += 3000 - 150 * i - 3 * min(mm[0], 5)     # closer name wins ties
                         preferred = True
                         break
                 if not m.get("is_free") and not self.allow_paid and not model:
@@ -1118,6 +1119,10 @@ class FreeLLM:
             with self._lock:
                 if self._gateway_blocked(m["gateway"]) or self._model_blocked(m["uid"]):
                     continue  # got blocked by an earlier failure in this very loop
+                lim = self._m(m["uid"]).get("req_limit")
+                if lim and need > lim:
+                    self._log(f"skip {m['uid']}: this request (~{need:,} tokens) is above its limit of {lim:,}")
+                    continue  # known from an earlier 413: too big for this model, do not even ask
             total += 1
             body: dict = {"model": m["model_id"], "messages": messages}
             if tools:
@@ -1256,6 +1261,16 @@ class FreeLLM:
                              if k.startswith(g + "/") and v["exhausted_until"] > t and "payment" in (v.get("reason") or "")]
                 if len(paid_only) >= 3:            # several models need payment -> the whole key has no credit
                     self._g(g).update(exhausted_until=next_utc_midnight(t), reason="credits/payment required")
+            elif status == 413:
+                # "Request too large ... tokens per minute (TPM): Limit 8000, Requested 15000": this model can never take
+                # a request of that size on this key. Remember the limit; smaller requests may still use the model.
+                lim = re.search(r"limit\s*:?\s*(\d{3,})", text, re.I)
+                ms["fails"] = max(0, ms["fails"] - 1)
+                if lim:
+                    ms["req_limit"] = int(lim.group(1))
+                    ms["reason"] = f"requests above ~{int(lim.group(1)):,} tokens are too large for this model"
+                else:
+                    ms.update(cooldown_until=t + 600, reason=f"request too large: {snippet}")
             elif status == 404:
                 ms.update(cooldown_until=t + 86400, reason="model not found (removed?)")
             elif status == 598:

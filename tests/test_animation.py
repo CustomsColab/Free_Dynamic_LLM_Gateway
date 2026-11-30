@@ -301,6 +301,23 @@ class TestCompareAndBuild(unittest.TestCase):
         gw_blocked = [b for b in llm.blocked() if b.get("what") == "mistral"]
         self.assertFalse(gw_blocked)
 
+    def test_413_too_large_is_remembered_and_small_requests_still_work(self):
+        env = Env()
+        calls = []
+
+        def too_big(req):
+            calls.append("groq")
+            return httpx.Response(413, json={"error": {"message": "Request too large for model `openai/gpt-oss-120b` on tokens per minute (TPM): Limit 8000, Requested 15000"}})
+        rows = [("groq", {"id": "openai/gpt-oss-120b", "context_window": 131072}), ("groq", {"id": "llama-3.3-70b-versatile", "context_window": 131072})]
+        env.script = {"groq": [too_big] + [ok("fallback")] * 8}
+        llm = env.llm(registry=reg(rows), task_order={"animation": ["gpt oss 120b"]})
+        big = "x" * 40000                                   # ~10k tokens + reply budget > 8000
+        self.assertEqual(llm.chat(big, task="animation", max_tokens=4000).text, "fallback")
+        self.assertEqual(len(calls), 1)
+        llm.chat(big, task="animation", max_tokens=4000)    # known now: not even asked again
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(llm.chat("short", task="animation", max_tokens=500).model_id, "openai/gpt-oss-120b")   # small request is fine
+
     def test_instant_failures_do_not_use_up_the_attempt_limit(self):
         """8 models that fail at once (402/401...) must not stop the router from reaching a working one."""
         env = Env()
@@ -740,11 +757,14 @@ if __name__ == "__main__":
 class TestCodeWriterOrder(unittest.TestCase):
     def setUp(self):
         import os
-        for k in ("GEMINI_API_KEY", "GROQ_API_KEY", "NVIDIA_API_KEY", "MISTRAL_API_KEY", "OPENROUTER_API_KEY", "CEREBRAS_API_KEY"):
+        for k in ("GEMINI_API_KEY", "GROQ_API_KEY", "NVIDIA_API_KEY", "MISTRAL_API_KEY", "OPENROUTER_API_KEY", "CEREBRAS_API_KEY", "FASTROUTER_API_KEY"):
             os.environ[k] = "x"
 
-    def test_qwen_coder_then_nemotron_then_gptoss_then_llama_then_gemma(self):
-        rows = [("openrouter", {"id": "qwen/qwen3-coder:free", "context_length": 262144, "pricing": {"prompt": "0", "completion": "0"}}),
+    def test_teachers_code_writer_order(self):
+        rows = [("nvidia", {"id": "z-ai/glm-5.3-flash"}), ("fastrouter", {"id": "nvidia/nemotron-3-nano-30b:free", "context_length": 1048576, "pricing": {"prompt": "0", "completion": "0"}}),
+                ("openrouter", {"id": "google/gemma-4-26b-a4b-it:free", "context_length": 262144, "pricing": {"prompt": "0", "completion": "0"}}),
+                ("nvidia", {"id": "nvidia/nemotron-3.5-lightning-30b-a3b"}),
+                ("openrouter", {"id": "qwen/qwen3-coder:free", "context_length": 262144, "pricing": {"prompt": "0", "completion": "0"}}),
                 ("nvidia", {"id": "nvidia/nemotron-3-ultra-550b-a55b"}),
                 ("groq", {"id": "openai/gpt-oss-120b", "context_window": 131072}),
                 ("groq", {"id": "llama-3.3-70b-versatile", "context_window": 131072}),
@@ -753,7 +773,8 @@ class TestCodeWriterOrder(unittest.TestCase):
         llm = Env().llm(registry=reg(rows))
         for task in ("animation", "coding"):
             ids = [m["model_id"] for m in llm.candidates(task)]
-            order = [ids.index(x) for x in ("qwen/qwen3-coder:free", "nvidia/nemotron-3-ultra-550b-a55b", "openai/gpt-oss-120b",
+            order = [ids.index(x) for x in ("z-ai/glm-5.3-flash", "nvidia/nemotron-3-nano-30b:free", "google/gemma-4-26b-a4b-it:free",
+                                            "nvidia/nemotron-3.5-lightning-30b-a3b", "qwen/qwen3-coder:free", "nvidia/nemotron-3-ultra-550b-a55b", "openai/gpt-oss-120b",
                                             "llama-3.3-70b-versatile", "google/gemma-4-31b-it:free")]
             self.assertEqual(order, sorted(order), task)
-            self.assertEqual(ids[0], "qwen/qwen3-coder:free", task)
+            self.assertEqual(ids[0], "z-ai/glm-5.3-flash", task)

@@ -174,7 +174,7 @@ class VidyaLLM(FreeLLM):
         return reg
 
 
-APP_BUILD = "2026-11-30-h"           # shown in the sidebar: tells you which app.py is really running
+APP_BUILD = "2026-12-01-a"           # shown in the sidebar: tells you which app.py is really running
 
 
 @st.cache_resource(show_spinner=False)
@@ -573,7 +573,7 @@ st.session_state.setdefault("last_plan", None)       # the script-writer's plan,
 st.session_state.setdefault("job", None)             # work requested by a button; it runs at the BOTTOM of the page, under the pipeline panel
 
 MODEL_PRESETS = ["Auto (best available)", "kimi k3", "nemotron ultra", "mistral medium 3.5", "gemini 3.8 flash",
-                 "gemini 2.5 flash", "qwen3 coder", "qwen3.8 27b", "gpt oss 120b", "codestral", "Type a model name..."]
+                 "gemini 2.5 flash", "glm 5.3 flash", "nemotron 3 nano 30b", "gemma 4 26b", "nemotron 3.5 lightning", "qwen3.8 27b", "gpt oss 120b", "codestral", "Type a model name..."]
 
 
 def model_picker(label: str, key: str, help_text: str) -> str | None:
