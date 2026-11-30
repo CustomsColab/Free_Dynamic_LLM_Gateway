@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "source": "live",
-  "updated_at": "2026-11-30T08:30:36Z",
+  "updated_at": "2026-11-30T11:50:16Z",
   "gateways": {
     "openrouter": {
       "base_url": "https://openrouter.ai/api/v1",
@@ -416,10 +416,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 39,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "fastrouter/alibaba/happyhorse-1.1",
@@ -455,10 +455,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 39,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "fastrouter/anthropic/claude-4.5-sonnet",
@@ -1610,10 +1610,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 39,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "fastrouter/bytedance/seedream-4.5",
@@ -1648,10 +1648,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 39,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "fastrouter/bytedance/seedream-5-lite",
@@ -1688,10 +1688,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 39,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "fastrouter/deepgram/nova-3",
@@ -1727,10 +1727,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 39,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "fastrouter/deepinfra/intfloat-e5-base-v2",
@@ -1804,9 +1804,9 @@
         "agent",
         "long_doc"
       ],
-      "quality_hint": 40,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 93,
+      "intelligence_tier": 5,
+      "intelligence_label": "Top",
       "speed_hint": 39,
       "status": "active",
       "available": true,
@@ -1847,9 +1847,9 @@
         "agent",
         "long_doc"
       ],
-      "quality_hint": 40,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 93,
+      "intelligence_tier": 5,
+      "intelligence_label": "Top",
       "speed_hint": 39,
       "status": "active",
       "available": true,
@@ -1889,9 +1889,9 @@
         "agent",
         "long_doc"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 88,
+      "intelligence_tier": 5,
+      "intelligence_label": "Top",
       "speed_hint": 39,
       "status": "active",
       "available": true,
@@ -1931,9 +1931,9 @@
         "agent",
         "long_doc"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 88,
+      "intelligence_tier": 5,
+      "intelligence_label": "Top",
       "speed_hint": 39,
       "status": "active",
       "available": true,
@@ -1973,9 +1973,9 @@
         "agent",
         "long_doc"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 88,
+      "intelligence_tier": 5,
+      "intelligence_label": "Top",
       "speed_hint": 39,
       "status": "active",
       "available": true,
@@ -2389,7 +2389,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": true
       },
       "capability_source": "declared",
@@ -2400,9 +2400,10 @@
         "extraction",
         "agent",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 80,
+      "quality_hint": 85,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 39,
@@ -2433,7 +2434,7 @@
         "json": true,
         "tools": false,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": true
       },
       "capability_source": "declared",
@@ -2442,9 +2443,10 @@
         "reasoning",
         "vision",
         "extraction",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 80,
+      "quality_hint": 85,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 39,
@@ -2475,7 +2477,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": true
       },
       "capability_source": "declared",
@@ -2485,9 +2487,10 @@
         "vision",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 95,
+      "quality_hint": 99,
       "intelligence_tier": 5,
       "intelligence_label": "Top",
       "speed_hint": 39,
@@ -2518,7 +2521,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -2528,9 +2531,10 @@
         "extraction",
         "agent",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 75,
+      "quality_hint": 80,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 39,
@@ -2561,7 +2565,7 @@
         "json": true,
         "tools": false,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -2570,9 +2574,10 @@
         "vision",
         "extraction",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 90,
+      "quality_hint": 94,
       "intelligence_tier": 5,
       "intelligence_label": "Top",
       "speed_hint": 39,
@@ -2603,7 +2608,7 @@
         "json": true,
         "tools": false,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -2612,9 +2617,10 @@
         "vision",
         "extraction",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 75,
+      "quality_hint": 80,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 39,
@@ -2729,7 +2735,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -2738,9 +2744,10 @@
         "vision",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 90,
+      "quality_hint": 94,
       "intelligence_tier": 5,
       "intelligence_label": "Top",
       "speed_hint": 39,
@@ -2771,7 +2778,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -2781,9 +2788,10 @@
         "extraction",
         "agent",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 75,
+      "quality_hint": 80,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 39,
@@ -2856,7 +2864,7 @@
         "json": false,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -2865,9 +2873,10 @@
         "vision",
         "agent",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 75,
+      "quality_hint": 80,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 39,
@@ -2898,7 +2907,7 @@
         "json": false,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -2907,9 +2916,10 @@
         "vision",
         "agent",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 75,
+      "quality_hint": 80,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 39,
@@ -2940,7 +2950,7 @@
         "json": false,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -2949,9 +2959,10 @@
         "vision",
         "agent",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 75,
+      "quality_hint": 80,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 39,
@@ -3201,10 +3212,10 @@
       "intelligence_tier": 3,
       "intelligence_label": "Good",
       "speed_hint": 39,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-09T13:24:43Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "fastrouter/google/gemini-omni-1.1-flash",
@@ -4186,10 +4197,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 39,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "fastrouter/leonardo-ai/lucid-realism",
@@ -4224,10 +4235,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 39,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "fastrouter/leonardo-ai/phoenix",
@@ -4262,10 +4273,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 39,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "fastrouter/meta-llama/llama-3.1-8b-instant",
@@ -4817,7 +4828,7 @@
         "json": true,
         "tools": true,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -4825,11 +4836,12 @@
         "general",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 39,
       "status": "active",
       "available": true,
@@ -4858,7 +4870,7 @@
         "json": true,
         "tools": true,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -4866,11 +4878,12 @@
         "general",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 39,
       "status": "active",
       "available": true,
@@ -4899,7 +4912,7 @@
         "json": true,
         "tools": true,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -4907,11 +4920,12 @@
         "general",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 39,
       "status": "active",
       "available": true,
@@ -4940,7 +4954,7 @@
         "json": true,
         "tools": true,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -4948,11 +4962,12 @@
         "general",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 39,
       "status": "active",
       "available": true,
@@ -4981,7 +4996,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -4990,11 +5005,12 @@
         "vision",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 39,
       "status": "active",
       "available": true,
@@ -5023,7 +5039,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -5033,11 +5049,12 @@
         "extraction",
         "agent",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 39,
       "status": "active",
       "available": true,
@@ -5190,7 +5207,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -5199,11 +5216,12 @@
         "vision",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 88,
+      "intelligence_tier": 5,
+      "intelligence_label": "Top",
       "speed_hint": 39,
       "status": "active",
       "available": true,
@@ -5244,9 +5262,9 @@
         "agent",
         "long_doc"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 88,
+      "intelligence_tier": 5,
+      "intelligence_label": "Top",
       "speed_hint": 39,
       "status": "active",
       "available": true,
@@ -5275,7 +5293,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -5284,11 +5302,12 @@
         "vision",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 88,
+      "intelligence_tier": 5,
+      "intelligence_label": "Top",
       "speed_hint": 39,
       "status": "active",
       "available": true,
@@ -5317,7 +5336,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -5326,11 +5345,12 @@
         "vision",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 88,
+      "intelligence_tier": 5,
+      "intelligence_label": "Top",
       "speed_hint": 39,
       "status": "active",
       "available": true,
@@ -5627,10 +5647,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 39,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-11-04T06:30:19Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "fastrouter/openai/gpt-3.5-turbo",
@@ -7587,10 +7607,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 39,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "fastrouter/openai/gpt-oss-120b",
@@ -8446,10 +8466,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 39,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "fastrouter/perplexity/sonar-pro",
@@ -8922,7 +8942,7 @@
         "long_doc",
         "fast"
       ],
-      "quality_hint": 100,
+      "quality_hint": 93,
       "intelligence_tier": 5,
       "intelligence_label": "Top",
       "speed_hint": 5,
@@ -10292,10 +10312,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 39,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "fastrouter/wanx/wan-v2-7",
@@ -10331,10 +10351,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 39,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "fastrouter/wanx/wan-v3-0",
@@ -10370,10 +10390,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 39,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "fastrouter/x-ai/grok-3-beta",
@@ -11009,7 +11029,7 @@
         "json": true,
         "tools": true,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -11017,11 +11037,12 @@
         "general",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 39,
       "status": "active",
       "available": true,
@@ -11050,7 +11071,7 @@
         "json": true,
         "tools": true,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -11058,11 +11079,12 @@
         "general",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 39,
       "status": "active",
       "available": true,
@@ -11091,7 +11113,7 @@
         "json": true,
         "tools": true,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -11099,11 +11121,12 @@
         "general",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 39,
       "status": "active",
       "available": true,
@@ -11132,7 +11155,7 @@
         "json": true,
         "tools": true,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -11140,11 +11163,12 @@
         "general",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 39,
       "status": "active",
       "available": true,
@@ -11173,7 +11197,7 @@
         "json": true,
         "tools": true,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -11181,11 +11205,12 @@
         "general",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 39,
       "status": "active",
       "available": true,
@@ -11214,7 +11239,7 @@
         "json": true,
         "tools": true,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -11222,11 +11247,12 @@
         "general",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 39,
       "status": "active",
       "available": true,
@@ -11255,7 +11281,7 @@
         "json": true,
         "tools": true,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -11263,11 +11289,12 @@
         "general",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 39,
       "status": "active",
       "available": true,
@@ -11296,7 +11323,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -11306,11 +11333,12 @@
         "extraction",
         "agent",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 39,
       "status": "active",
       "available": true,
@@ -11339,7 +11367,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -11349,11 +11377,12 @@
         "extraction",
         "agent",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 39,
       "status": "active",
       "available": true,
@@ -11382,7 +11411,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -11391,11 +11420,12 @@
         "vision",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 39,
       "status": "active",
       "available": true,
@@ -11552,10 +11582,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 49,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "gemini/antigravity-preview-09-2026",
@@ -11592,10 +11622,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 49,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "gemini/antigravity-preview-latest",
@@ -11632,10 +11662,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 49,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "gemini/deep-research-max-preview-04-2026",
@@ -11672,10 +11702,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 49,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "gemini/deep-research-preview-04-2026",
@@ -11712,10 +11742,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 49,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "gemini/gemini-2.5-computer-use-preview-10-2025",
@@ -11755,10 +11785,10 @@
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 49,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "gemini/gemini-2.5-flash",
@@ -11782,7 +11812,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": true
       },
       "capability_source": "inferred",
@@ -11793,9 +11823,10 @@
         "extraction",
         "agent",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 80,
+      "quality_hint": 85,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 49,
@@ -11826,7 +11857,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": true
       },
       "capability_source": "inferred",
@@ -11837,9 +11868,10 @@
         "extraction",
         "agent",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 80,
+      "quality_hint": 85,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 49,
@@ -11931,10 +11963,10 @@
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 49,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "gemini/gemini-2.5-flash-native-audio-preview-09-2025",
@@ -11975,10 +12007,10 @@
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 49,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "gemini/gemini-2.5-flash-native-audio-preview-12-2025",
@@ -12019,10 +12051,10 @@
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 49,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "gemini/gemini-2.5-pro",
@@ -12046,7 +12078,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": true
       },
       "capability_source": "inferred",
@@ -12056,9 +12088,10 @@
         "vision",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 95,
+      "quality_hint": 99,
       "intelligence_tier": 5,
       "intelligence_label": "Top",
       "speed_hint": 49,
@@ -12089,7 +12122,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "inferred",
@@ -12099,9 +12132,10 @@
         "extraction",
         "agent",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 75,
+      "quality_hint": 80,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 49,
@@ -12132,7 +12166,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "inferred",
@@ -12142,9 +12176,10 @@
         "extraction",
         "agent",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 90,
+      "quality_hint": 94,
       "intelligence_tier": 5,
       "intelligence_label": "Top",
       "speed_hint": 49,
@@ -12175,7 +12210,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "inferred",
@@ -12185,9 +12220,10 @@
         "extraction",
         "agent",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 90,
+      "quality_hint": 94,
       "intelligence_tier": 5,
       "intelligence_label": "Top",
       "speed_hint": 49,
@@ -12218,7 +12254,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "inferred",
@@ -12228,9 +12264,10 @@
         "extraction",
         "agent",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 75,
+      "quality_hint": 80,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 49,
@@ -12261,7 +12298,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "inferred",
@@ -12271,9 +12308,10 @@
         "extraction",
         "agent",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 75,
+      "quality_hint": 80,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 49,
@@ -12449,10 +12487,10 @@
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 49,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "gemini/gemini-3.1-pro-preview",
@@ -12476,7 +12514,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "inferred",
@@ -12485,9 +12523,10 @@
         "vision",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 90,
+      "quality_hint": 94,
       "intelligence_tier": 5,
       "intelligence_label": "Top",
       "speed_hint": 49,
@@ -12518,7 +12557,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "inferred",
@@ -12527,9 +12566,10 @@
         "vision",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 90,
+      "quality_hint": 94,
       "intelligence_tier": 5,
       "intelligence_label": "Top",
       "speed_hint": 49,
@@ -12560,7 +12600,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "inferred",
@@ -12570,9 +12610,10 @@
         "extraction",
         "agent",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 75,
+      "quality_hint": 80,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 49,
@@ -12661,10 +12702,10 @@
       "intelligence_tier": 3,
       "intelligence_label": "Good",
       "speed_hint": 49,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "gemini/gemini-3.6-flash",
@@ -12688,7 +12729,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "inferred",
@@ -12698,9 +12739,10 @@
         "extraction",
         "agent",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 75,
+      "quality_hint": 80,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 49,
@@ -12731,7 +12773,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "inferred",
@@ -12741,9 +12783,10 @@
         "extraction",
         "agent",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 75,
+      "quality_hint": 80,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 49,
@@ -12774,7 +12817,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "inferred",
@@ -12784,9 +12827,10 @@
         "extraction",
         "agent",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 75,
+      "quality_hint": 80,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 49,
@@ -12832,10 +12876,10 @@
       "intelligence_tier": 3,
       "intelligence_label": "Good",
       "speed_hint": 49,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "gemini/gemini-3.8-live-extended-thinking",
@@ -12875,10 +12919,10 @@
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 49,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "gemini/gemini-4-argon",
@@ -13112,7 +13156,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "inferred",
@@ -13122,9 +13166,10 @@
         "extraction",
         "agent",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 75,
+      "quality_hint": 80,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 49,
@@ -13214,10 +13259,10 @@
       "intelligence_tier": 3,
       "intelligence_label": "Good",
       "speed_hint": 49,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "gemini/gemini-omni-1.1-flash",
@@ -13370,7 +13415,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "inferred",
@@ -13379,9 +13424,10 @@
         "vision",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 90,
+      "quality_hint": 94,
       "intelligence_tier": 5,
       "intelligence_label": "Top",
       "speed_hint": 49,
@@ -13427,10 +13473,10 @@
       "intelligence_tier": 3,
       "intelligence_label": "Good",
       "speed_hint": 49,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "gemini/gemini-robotics-er-2-streaming-preview",
@@ -13469,10 +13515,10 @@
       "intelligence_tier": 3,
       "intelligence_label": "Good",
       "speed_hint": 49,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "gemini/gemma-4-26b-a4b-it",
@@ -13589,10 +13635,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 49,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-11-19T20:41:22Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "gemini/lyria-3-clip-preview",
@@ -13629,10 +13675,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 49,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "gemini/lyria-3-pro-preview",
@@ -13669,10 +13715,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 49,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "gemini/lyria-3.5",
@@ -13709,10 +13755,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 49,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "gemini/lyria-realtime-exp",
@@ -13749,10 +13795,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 49,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "gemini/nano-banana-pro-preview",
@@ -13790,10 +13836,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 49,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "groq/allam-2-7b",
@@ -14420,9 +14466,9 @@
         "agent",
         "long_doc"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 58,
+      "intelligence_tier": 2,
+      "intelligence_label": "Fair",
       "speed_hint": 44,
       "status": "active",
       "available": true,
@@ -14462,9 +14508,9 @@
         "agent",
         "long_doc"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 58,
+      "intelligence_tier": 2,
+      "intelligence_label": "Fair",
       "speed_hint": 44,
       "status": "active",
       "available": true,
@@ -14493,7 +14539,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -14502,9 +14548,10 @@
         "vision",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 82,
+      "quality_hint": 84,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 44,
@@ -14535,7 +14582,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -14544,9 +14591,10 @@
         "vision",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 82,
+      "quality_hint": 84,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 44,
@@ -14577,7 +14625,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -14586,9 +14634,10 @@
         "vision",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 82,
+      "quality_hint": 84,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 44,
@@ -14619,7 +14668,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -14628,9 +14677,10 @@
         "vision",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 82,
+      "quality_hint": 84,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 44,
@@ -14661,7 +14711,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -14670,9 +14720,10 @@
         "vision",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 82,
+      "quality_hint": 84,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 44,
@@ -14703,7 +14754,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -14712,9 +14763,10 @@
         "vision",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 82,
+      "quality_hint": 84,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 44,
@@ -14843,9 +14895,9 @@
         "long_doc",
         "fast"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 58,
+      "intelligence_tier": 2,
+      "intelligence_label": "Fair",
       "speed_hint": 44,
       "status": "active",
       "available": true,
@@ -14885,9 +14937,9 @@
         "agent",
         "long_doc"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 58,
+      "intelligence_tier": 2,
+      "intelligence_label": "Fair",
       "speed_hint": 44,
       "status": "active",
       "available": true,
@@ -14927,9 +14979,9 @@
         "agent",
         "long_doc"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 58,
+      "intelligence_tier": 2,
+      "intelligence_label": "Fair",
       "speed_hint": 44,
       "status": "active",
       "available": true,
@@ -15040,14 +15092,15 @@
         "json": true,
         "tools": true,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "inferred",
       "categories": [
         "general",
         "extraction",
-        "agent"
+        "agent",
+        "coding"
       ],
       "quality_hint": 64,
       "intelligence_tier": 3,
@@ -15093,10 +15146,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 34,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-11-20T07:22:01Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "nvidia/google/gemma-3-12b-it",
@@ -15202,7 +15255,7 @@
         "json": true,
         "tools": true,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "inferred",
@@ -15210,11 +15263,12 @@
         "general",
         "extraction",
         "agent",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 34,
       "status": "active",
       "available": true,
@@ -15243,16 +15297,17 @@
         "json": true,
         "tools": true,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "inferred",
       "categories": [
         "general",
         "extraction",
-        "agent"
+        "agent",
+        "coding"
       ],
-      "quality_hint": 82,
+      "quality_hint": 84,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 34,
@@ -15283,7 +15338,7 @@
         "json": true,
         "tools": true,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -15291,11 +15346,12 @@
         "general",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 88,
+      "intelligence_tier": 5,
+      "intelligence_label": "Top",
       "speed_hint": 34,
       "status": "active",
       "available": true,
@@ -15337,10 +15393,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 34,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "nvidia/nvidia/cosmos-reason2-8b",
@@ -15378,10 +15434,10 @@
       "intelligence_tier": 2,
       "intelligence_label": "Fair",
       "speed_hint": 45,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "nvidia/nvidia/ising-calibration-1.5-31b",
@@ -15418,10 +15474,10 @@
       "intelligence_tier": 3,
       "intelligence_label": "Good",
       "speed_hint": 29,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
@@ -15583,10 +15639,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 34,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
@@ -15706,10 +15762,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 34,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "nvidia/nvidia/riva-translate-4b-instruct-v2",
@@ -15745,10 +15801,10 @@
       "intelligence_tier": 2,
       "intelligence_label": "Fair",
       "speed_hint": 53,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "nvidia/poolside/laguna-xs-2.1",
@@ -15772,18 +15828,19 @@
         "json": true,
         "tools": true,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "inferred",
       "categories": [
         "general",
         "extraction",
-        "agent"
+        "agent",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 70,
+      "intelligence_tier": 3,
+      "intelligence_label": "Good",
       "speed_hint": 34,
       "status": "active",
       "available": true,
@@ -15821,9 +15878,9 @@
         "extraction",
         "agent"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 80,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 34,
       "status": "active",
       "available": true,
@@ -15852,7 +15909,7 @@
         "json": true,
         "tools": true,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "inferred",
@@ -15860,11 +15917,12 @@
         "general",
         "extraction",
         "agent",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 34,
       "status": "active",
       "available": true,
@@ -17863,9 +17921,9 @@
         "agent",
         "long_doc"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 88,
+      "intelligence_tier": 5,
+      "intelligence_label": "Top",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -17905,9 +17963,9 @@
         "agent",
         "long_doc"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 88,
+      "intelligence_tier": 5,
+      "intelligence_label": "Top",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -17948,9 +18006,9 @@
         "agent",
         "long_doc"
       ],
-      "quality_hint": 40,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 93,
+      "intelligence_tier": 5,
+      "intelligence_label": "Top",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -17990,9 +18048,9 @@
         "agent",
         "long_doc"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 88,
+      "intelligence_tier": 5,
+      "intelligence_label": "Top",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -18032,9 +18090,9 @@
         "agent",
         "long_doc"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 88,
+      "intelligence_tier": 5,
+      "intelligence_label": "Top",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -18074,9 +18132,9 @@
         "agent",
         "long_doc"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 88,
+      "intelligence_tier": 5,
+      "intelligence_label": "Top",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -18622,7 +18680,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": true
       },
       "capability_source": "declared",
@@ -18633,9 +18691,10 @@
         "extraction",
         "agent",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 80,
+      "quality_hint": 85,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 29,
@@ -18666,7 +18725,7 @@
         "json": true,
         "tools": false,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": true
       },
       "capability_source": "declared",
@@ -18675,9 +18734,10 @@
         "reasoning",
         "vision",
         "extraction",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 80,
+      "quality_hint": 85,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 29,
@@ -18752,7 +18812,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": true
       },
       "capability_source": "declared",
@@ -18762,9 +18822,10 @@
         "vision",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 95,
+      "quality_hint": 99,
       "intelligence_tier": 5,
       "intelligence_label": "Top",
       "speed_hint": 29,
@@ -18795,7 +18856,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": true
       },
       "capability_source": "declared",
@@ -18805,9 +18866,10 @@
         "vision",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 95,
+      "quality_hint": 99,
       "intelligence_tier": 5,
       "intelligence_label": "Top",
       "speed_hint": 29,
@@ -18838,7 +18900,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -18848,9 +18910,10 @@
         "extraction",
         "agent",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 75,
+      "quality_hint": 80,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 29,
@@ -18881,7 +18944,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -18891,9 +18954,10 @@
         "extraction",
         "agent",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 75,
+      "quality_hint": 80,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 29,
@@ -18924,7 +18988,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -18934,9 +18998,10 @@
         "extraction",
         "agent",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 90,
+      "quality_hint": 94,
       "intelligence_tier": 5,
       "intelligence_label": "Top",
       "speed_hint": 29,
@@ -18967,7 +19032,7 @@
         "json": true,
         "tools": false,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -18976,9 +19041,10 @@
         "vision",
         "extraction",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 90,
+      "quality_hint": 94,
       "intelligence_tier": 5,
       "intelligence_label": "Top",
       "speed_hint": 29,
@@ -19009,7 +19075,7 @@
         "json": true,
         "tools": false,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -19018,9 +19084,10 @@
         "vision",
         "extraction",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 75,
+      "quality_hint": 80,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 29,
@@ -19051,7 +19118,7 @@
         "json": true,
         "tools": false,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -19060,9 +19127,10 @@
         "vision",
         "extraction",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 75,
+      "quality_hint": 80,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 29,
@@ -19264,7 +19332,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -19273,9 +19341,10 @@
         "vision",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 90,
+      "quality_hint": 94,
       "intelligence_tier": 5,
       "intelligence_label": "Top",
       "speed_hint": 29,
@@ -19306,7 +19375,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -19315,9 +19384,10 @@
         "vision",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 90,
+      "quality_hint": 94,
       "intelligence_tier": 5,
       "intelligence_label": "Top",
       "speed_hint": 29,
@@ -19348,7 +19418,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -19357,9 +19427,10 @@
         "vision",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 90,
+      "quality_hint": 94,
       "intelligence_tier": 5,
       "intelligence_label": "Top",
       "speed_hint": 29,
@@ -19390,7 +19461,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -19400,9 +19471,10 @@
         "extraction",
         "agent",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 75,
+      "quality_hint": 80,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 29,
@@ -19519,7 +19591,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -19529,9 +19601,10 @@
         "extraction",
         "agent",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 75,
+      "quality_hint": 80,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 29,
@@ -19562,7 +19635,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -19572,9 +19645,10 @@
         "extraction",
         "agent",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 75,
+      "quality_hint": 80,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 29,
@@ -19605,7 +19679,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -19615,9 +19689,10 @@
         "extraction",
         "agent",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 75,
+      "quality_hint": 80,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 29,
@@ -19648,7 +19723,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -19658,9 +19733,10 @@
         "extraction",
         "agent",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 75,
+      "quality_hint": 80,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 29,
@@ -19691,7 +19767,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -19701,9 +19777,10 @@
         "extraction",
         "agent",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 75,
+      "quality_hint": 80,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 29,
@@ -19734,7 +19811,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -19744,9 +19821,10 @@
         "extraction",
         "agent",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 75,
+      "quality_hint": 80,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 29,
@@ -19777,7 +19855,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -19787,9 +19865,10 @@
         "extraction",
         "agent",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 75,
+      "quality_hint": 80,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 29,
@@ -20172,10 +20251,10 @@
       "intelligence_tier": 3,
       "intelligence_label": "Good",
       "speed_hint": 29,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "openrouter/google/gemini-omni-1.1-flash",
@@ -20628,10 +20707,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 29,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "openrouter/google/lyria-3-pro-preview",
@@ -20669,10 +20748,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 29,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "openrouter/gryphe/mythomax-l2-13b",
@@ -21979,7 +22058,7 @@
         "json": true,
         "tools": true,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -21987,11 +22066,12 @@
         "general",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -22020,18 +22100,19 @@
         "json": false,
         "tools": true,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
       "categories": [
         "general",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -22060,7 +22141,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -22069,11 +22150,12 @@
         "vision",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -22102,7 +22184,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -22112,11 +22194,12 @@
         "extraction",
         "agent",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -22145,7 +22228,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -22154,11 +22237,12 @@
         "vision",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -22483,7 +22567,7 @@
         "json": true,
         "tools": true,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -22491,9 +22575,10 @@
         "general",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 82,
+      "quality_hint": 84,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 29,
@@ -22524,7 +22609,7 @@
         "json": true,
         "tools": true,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -22532,9 +22617,10 @@
         "general",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 82,
+      "quality_hint": 84,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 29,
@@ -22565,7 +22651,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -22574,9 +22660,10 @@
         "vision",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 82,
+      "quality_hint": 84,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 29,
@@ -22607,7 +22694,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -22616,9 +22703,10 @@
         "vision",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 82,
+      "quality_hint": 84,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 29,
@@ -22649,7 +22737,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -22658,9 +22746,10 @@
         "vision",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 82,
+      "quality_hint": 84,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 29,
@@ -22691,7 +22780,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -22700,9 +22789,10 @@
         "vision",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 82,
+      "quality_hint": 84,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 29,
@@ -22733,7 +22823,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -22742,9 +22832,10 @@
         "vision",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 82,
+      "quality_hint": 84,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 29,
@@ -23309,7 +23400,7 @@
         "json": true,
         "tools": true,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -23317,11 +23408,12 @@
         "general",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 88,
+      "intelligence_tier": 5,
+      "intelligence_label": "Top",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -23350,7 +23442,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -23359,11 +23451,12 @@
         "vision",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 88,
+      "intelligence_tier": 5,
+      "intelligence_label": "Top",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -23392,7 +23485,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -23401,11 +23494,12 @@
         "vision",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 88,
+      "intelligence_tier": 5,
+      "intelligence_label": "Top",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -23446,9 +23540,9 @@
         "agent",
         "long_doc"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 88,
+      "intelligence_tier": 5,
+      "intelligence_label": "Top",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -23477,7 +23571,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -23486,11 +23580,12 @@
         "vision",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 88,
+      "intelligence_tier": 5,
+      "intelligence_label": "Top",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -23519,7 +23614,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -23528,11 +23623,12 @@
         "vision",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 88,
+      "intelligence_tier": 5,
+      "intelligence_label": "Top",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -23561,7 +23657,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -23570,11 +23666,12 @@
         "vision",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 88,
+      "intelligence_tier": 5,
+      "intelligence_label": "Top",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -23603,7 +23700,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -23612,11 +23709,12 @@
         "vision",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 88,
+      "intelligence_tier": 5,
+      "intelligence_label": "Top",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -28468,10 +28566,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 29,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-11-30T11:50:16Z"
     },
     {
       "uid": "openrouter/perplexity/sonar-pro",
@@ -28751,9 +28849,9 @@
         "coding",
         "extraction"
       ],
-      "quality_hint": 75,
-      "intelligence_tier": 4,
-      "intelligence_label": "Strong",
+      "quality_hint": 88,
+      "intelligence_tier": 5,
+      "intelligence_label": "Top",
       "speed_hint": 24,
       "status": "active",
       "available": true,
@@ -29126,7 +29224,7 @@
         "agent",
         "long_doc"
       ],
-      "quality_hint": 100,
+      "quality_hint": 93,
       "intelligence_tier": 5,
       "intelligence_label": "Top",
       "speed_hint": 5,
@@ -29169,9 +29267,9 @@
         "agent",
         "long_doc"
       ],
-      "quality_hint": 79,
-      "intelligence_tier": 4,
-      "intelligence_label": "Strong",
+      "quality_hint": 93,
+      "intelligence_tier": 5,
+      "intelligence_label": "Top",
       "speed_hint": 25,
       "status": "active",
       "available": true,
@@ -29213,7 +29311,7 @@
         "long_doc",
         "fast"
       ],
-      "quality_hint": 90,
+      "quality_hint": 93,
       "intelligence_tier": 5,
       "intelligence_label": "Top",
       "speed_hint": 29,
@@ -29256,7 +29354,7 @@
         "agent",
         "long_doc"
       ],
-      "quality_hint": 90,
+      "quality_hint": 93,
       "intelligence_tier": 5,
       "intelligence_label": "Top",
       "speed_hint": 29,
@@ -29624,8 +29722,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 7.4e-08,
-      "output_price": 1.08e-07,
+      "input_price": 8.2e-08,
+      "output_price": 1.21e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -31162,9 +31260,9 @@
         "long_doc",
         "fast"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 80,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -31204,9 +31302,9 @@
         "agent",
         "long_doc"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 80,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -31866,9 +31964,9 @@
         "extraction",
         "long_doc"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 88,
+      "intelligence_tier": 5,
+      "intelligence_label": "Top",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -32731,7 +32829,7 @@
         "json": true,
         "tools": true,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -32739,11 +32837,12 @@
         "general",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -32772,18 +32871,19 @@
         "json": false,
         "tools": true,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
       "categories": [
         "general",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -32812,7 +32912,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -32821,11 +32921,12 @@
         "vision",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -32854,7 +32955,7 @@
         "json": true,
         "tools": true,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -32862,11 +32963,12 @@
         "general",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -32895,7 +32997,7 @@
         "json": false,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -32903,11 +33005,12 @@
         "general",
         "vision",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -32936,7 +33039,7 @@
         "json": true,
         "tools": true,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -32944,11 +33047,12 @@
         "general",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -32977,7 +33081,7 @@
         "json": true,
         "tools": true,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -32986,11 +33090,12 @@
         "extraction",
         "agent",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -33019,7 +33124,7 @@
         "json": true,
         "tools": true,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -33027,11 +33132,12 @@
         "general",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -33060,7 +33166,7 @@
         "json": true,
         "tools": true,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -33069,11 +33175,12 @@
         "extraction",
         "agent",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -33102,7 +33209,7 @@
         "json": true,
         "tools": true,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -33110,11 +33217,12 @@
         "general",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -33143,7 +33251,7 @@
         "json": true,
         "tools": true,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -33151,11 +33259,12 @@
         "general",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -33225,7 +33334,7 @@
         "json": true,
         "tools": true,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -33233,11 +33342,12 @@
         "general",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -33266,7 +33376,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -33276,11 +33386,12 @@
         "extraction",
         "agent",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -33309,7 +33420,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -33319,11 +33430,12 @@
         "extraction",
         "agent",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -33352,7 +33464,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -33361,11 +33473,12 @@
         "vision",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -33394,7 +33507,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -33403,11 +33516,12 @@
         "vision",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -33436,7 +33550,7 @@
         "json": true,
         "tools": true,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -33444,11 +33558,12 @@
         "general",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -33477,7 +33592,7 @@
         "json": true,
         "tools": true,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -33485,11 +33600,12 @@
         "general",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -33518,7 +33634,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -33528,11 +33644,12 @@
         "extraction",
         "agent",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -33859,7 +33976,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -33869,9 +33986,10 @@
         "extraction",
         "agent",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 75,
+      "quality_hint": 80,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 29,
@@ -33902,7 +34020,7 @@
         "json": true,
         "tools": true,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "declared",
@@ -33911,9 +34029,10 @@
         "vision",
         "extraction",
         "agent",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 90,
+      "quality_hint": 94,
       "intelligence_tier": 5,
       "intelligence_label": "Top",
       "speed_hint": 29,
@@ -34842,9 +34961,9 @@
         "reasoning",
         "long_doc"
       ],
-      "quality_hint": 40,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 93,
+      "intelligence_tier": 5,
+      "intelligence_label": "Top",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -34882,9 +35001,9 @@
         "coding",
         "long_doc"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 88,
+      "intelligence_tier": 5,
+      "intelligence_label": "Top",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -35239,7 +35358,7 @@
         "json": false,
         "tools": false,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "inferred",
@@ -35247,9 +35366,10 @@
         "general",
         "vision",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 75,
+      "quality_hint": 80,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 29,
@@ -35280,7 +35400,7 @@
         "json": false,
         "tools": false,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "inferred",
@@ -35288,9 +35408,10 @@
         "general",
         "vision",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 75,
+      "quality_hint": 80,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 29,
@@ -35321,7 +35442,7 @@
         "json": false,
         "tools": false,
         "vision": true,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "inferred",
@@ -35329,9 +35450,10 @@
         "general",
         "vision",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 75,
+      "quality_hint": 80,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 29,
@@ -35563,16 +35685,17 @@
         "json": false,
         "tools": false,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "inferred",
       "categories": [
-        "general"
+        "general",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -35601,17 +35724,18 @@
         "json": false,
         "tools": false,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "inferred",
       "categories": [
         "general",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -35640,17 +35764,18 @@
         "json": false,
         "tools": false,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "inferred",
       "categories": [
         "general",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -35679,18 +35804,19 @@
         "json": false,
         "tools": false,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "inferred",
       "categories": [
         "general",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -35719,18 +35845,19 @@
         "json": false,
         "tools": false,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "inferred",
       "categories": [
         "general",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -35759,17 +35886,18 @@
         "json": false,
         "tools": false,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "inferred",
       "categories": [
         "general",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -35798,17 +35926,18 @@
         "json": false,
         "tools": false,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "inferred",
       "categories": [
         "general",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -36784,17 +36913,18 @@
         "json": false,
         "tools": false,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "inferred",
       "categories": [
         "general",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 88,
+      "intelligence_tier": 5,
+      "intelligence_label": "Top",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -36823,17 +36953,18 @@
         "json": false,
         "tools": false,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "inferred",
       "categories": [
         "general",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 88,
+      "intelligence_tier": 5,
+      "intelligence_label": "Top",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -36862,18 +36993,19 @@
         "json": false,
         "tools": false,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "inferred",
       "categories": [
         "general",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 88,
+      "intelligence_tier": 5,
+      "intelligence_label": "Top",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -36902,17 +37034,18 @@
         "json": false,
         "tools": false,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "inferred",
       "categories": [
         "general",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 88,
+      "intelligence_tier": 5,
+      "intelligence_label": "Top",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -37257,18 +37390,19 @@
         "json": false,
         "tools": false,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "inferred",
       "categories": [
         "general",
         "long_doc",
-        "fast"
+        "fast",
+        "coding"
       ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
       "speed_hint": 29,
       "status": "active",
       "available": true,
@@ -37297,15 +37431,16 @@
         "json": false,
         "tools": false,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "inferred",
       "categories": [
         "general",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 82,
+      "quality_hint": 84,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 29,
@@ -37336,15 +37471,16 @@
         "json": false,
         "tools": false,
         "vision": false,
-        "coding": false,
+        "coding": true,
         "reasoning": false
       },
       "capability_source": "inferred",
       "categories": [
         "general",
-        "long_doc"
+        "long_doc",
+        "coding"
       ],
-      "quality_hint": 82,
+      "quality_hint": 84,
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 29,
@@ -37921,29 +38057,30 @@
     }
   ],
   "last_refresh": {
-    "time": "2026-11-30T08:30:36Z",
+    "time": "2026-11-30T11:50:16Z",
     "gateways": {
       "openrouter": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 516,
+        "latency_ms": 545,
         "models_listed": 436,
-        "chat_models": 434,
-        "free_models": 13,
+        "chat_models": 430,
+        "free_models": 11,
         "error": null,
         "added_count": 0,
-        "removed_count": 3,
+        "removed_count": 4,
         "added": [],
         "removed": [
-          "openrouter/inclusionai/ling-3.0-tiny",
-          "openrouter/nvidia/nemotron-3.5-content-safety",
-          "openrouter/z-ai/glm-5.2:batch"
+          "openrouter/google/gemini-nano-banana-2.1",
+          "openrouter/google/lyria-3-clip-preview",
+          "openrouter/google/lyria-3-pro-preview",
+          "openrouter/perplexity/sonar-deep-research"
         ]
       },
       "groq": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 144,
+        "latency_ms": 93,
         "models_listed": 11,
         "chat_models": 4,
         "free_models": 4,
@@ -37965,20 +38102,31 @@
       "gemini": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 155,
+        "latency_ms": 102,
         "models_listed": 65,
-        "chat_models": 54,
-        "free_models": 54,
+        "chat_models": 32,
+        "free_models": 32,
         "error": null,
         "added_count": 0,
-        "removed_count": 0,
+        "removed_count": 22,
         "added": [],
-        "removed": []
+        "removed": [
+          "gemini/antigravity-preview-05-2026",
+          "gemini/antigravity-preview-09-2026",
+          "gemini/antigravity-preview-latest",
+          "gemini/deep-research-max-preview-04-2026",
+          "gemini/deep-research-preview-04-2026",
+          "gemini/gemini-2.5-computer-use-preview-10-2025",
+          "gemini/gemini-2.5-flash-native-audio-latest",
+          "gemini/gemini-2.5-flash-native-audio-preview-09-2025",
+          "gemini/gemini-2.5-flash-native-audio-preview-12-2025",
+          "gemini/gemini-3.1-flash-live-preview"
+        ]
       },
       "mistral": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 420,
+        "latency_ms": 242,
         "models_listed": 51,
         "chat_models": 25,
         "free_models": 25,
@@ -37991,20 +38139,28 @@
       "nvidia": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 165,
+        "latency_ms": 80,
         "models_listed": 30,
-        "chat_models": 21,
-        "free_models": 21,
+        "chat_models": 14,
+        "free_models": 14,
         "error": null,
         "added_count": 0,
-        "removed_count": 0,
+        "removed_count": 7,
         "added": [],
-        "removed": []
+        "removed": [
+          "nvidia/fastino/gliner2-pii",
+          "nvidia/nvidia/ai-synthetic-video-detector",
+          "nvidia/nvidia/cosmos-reason2-8b",
+          "nvidia/nvidia/ising-calibration-1.5-31b",
+          "nvidia/nvidia/nemotron-3.5-content-safety",
+          "nvidia/nvidia/nvclip",
+          "nvidia/nvidia/riva-translate-4b-instruct-v2"
+        ]
       },
       "together": {
         "status": "error",
         "http_status": 401,
-        "latency_ms": 151,
+        "latency_ms": 127,
         "models_listed": null,
         "chat_models": null,
         "free_models": null,
@@ -38022,7 +38178,7 @@
       "tokenharbor": {
         "status": "no_free_models",
         "http_status": 200,
-        "latency_ms": 1100,
+        "latency_ms": 4663,
         "models_listed": 91,
         "chat_models": 91,
         "free_models": 0,
@@ -38035,15 +38191,26 @@
       "fastrouter": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 350,
+        "latency_ms": 179,
         "models_listed": 294,
-        "chat_models": 273,
-        "free_models": 23,
+        "chat_models": 257,
+        "free_models": 11,
         "error": null,
         "added_count": 0,
-        "removed_count": 0,
+        "removed_count": 16,
         "added": [],
-        "removed": []
+        "removed": [
+          "fastrouter/ace-step/prompt-to-audio",
+          "fastrouter/alibaba/happyhorse-1.1",
+          "fastrouter/bytedance/seedream-4.0",
+          "fastrouter/bytedance/seedream-4.5",
+          "fastrouter/bytedance/seedream-5-lite",
+          "fastrouter/deepgram/nova-3",
+          "fastrouter/google/gemini-nano-banana-2.1",
+          "fastrouter/leonardo-ai/lucid-origin",
+          "fastrouter/leonardo-ai/lucid-realism",
+          "fastrouter/leonardo-ai/phoenix"
+        ]
       }
     },
     "ok": 6,
@@ -38052,15 +38219,15 @@
   },
   "summary": {
     "total": 911,
-    "free_active": 143,
+    "free_active": 100,
     "by_gateway": {
       "cerebras": 3,
-      "fastrouter": 23,
-      "gemini": 54,
+      "fastrouter": 11,
+      "gemini": 32,
       "groq": 4,
       "mistral": 25,
-      "nvidia": 21,
-      "openrouter": 13,
+      "nvidia": 14,
+      "openrouter": 11,
       "tokenharbor": 0
     }
   }
