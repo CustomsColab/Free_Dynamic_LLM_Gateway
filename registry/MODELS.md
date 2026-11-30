@@ -1,6 +1,6 @@
 # Free LLM models: decision tables
 
-Updated **2026-11-30T17:34:29Z** | source: **live** | table format v3 | **79** free models on **7** gateways
+Updated **2026-11-30T17:54:55Z** | source: **live** | table format v3 | **79** free models on **7** gateways
 
 > Generated file. Do not edit by hand: it is rebuilt after every registry refresh. Grouped, colour-coded decision table: [models.csv](models.csv) (view on GitHub) and [models.xlsx](models.xlsx) (download, real colours + filters).
 
@@ -52,6 +52,7 @@ Static ranking (quality, speed, capabilities). Live quota and rate-limit state i
 | **vision** | images and screenshots | `gemini/gemini-2.5-flash` (unknown, 1M≈, Strong) | `gemini/gemini-3-flash-preview` (unknown, 1M≈, Strong) | `gemini/gemini-3.5-flash` (unknown, 1M≈, Strong) |
 | **long_doc** | documents over ~50 pages (needs 64K+ context) | `cerebras/gpt-oss-120b` (120B, 128K≈, Top) | `groq/openai/gpt-oss-120b` (120B, 128K, Top) | `groq/qwen/qwen3.8-27b` (27B, 128K, Strong) |
 | **agent** | function calling / tools | `cerebras/gpt-oss-120b` (120B, 128K≈, Top) | `groq/openai/gpt-oss-120b` (120B, 128K, Top) | `fastrouter/nvidia/nemotron-3-super:free` (120B, 256K, Top) |
+| **factcheck** |  | `cerebras/gpt-oss-120b` (120B, 128K≈, Top) | `cerebras/qwen-3-32b` (32B, 32K≈, Strong) | `groq/openai/gpt-oss-120b` (120B, 128K, Top) |
 | **planning** | turn a short topic into detailed, fact-checked steps | `cerebras/gpt-oss-120b` (120B, 128K≈, Top) | `groq/openai/gpt-oss-120b` (120B, 128K, Top) | `fastrouter/nvidia/nemotron-3-super:free` (120B, 256K, Top) |
 | **animation** | long, detailed visual code (animations) | `nvidia/moonshotai/kimi-k3.1-pro` (unknown, 1M, Top) | `gemini/gemini-2.5-flash` (unknown, 1M≈, Strong) | `nvidia/minimaxai/minimax-m3.1-flash` (unknown, ?, Strong) |
 
@@ -167,16 +168,16 @@ Legend: ✅ declared by the gateway | ✅~ inferred from the name (not declared)
 
 | Gateway | Status | HTTP | Free models | Added | Removed | Error |
 |---|---|---:|---:|---:|---:|---|
-| openrouter | ok | 200 | 11 | 0 | 9 |  |
+| openrouter | ok | 200 | 11 | 0 | 0 |  |
 | groq | ok | 200 | 4 | 0 | 0 |  |
 | cerebras | skipped | – | – | – | – | API key not configured |
-| gemini | ok | 200 | 22 | 0 | 6 |  |
+| gemini | ok | 200 | 22 | 0 | 0 |  |
 | mistral | ok | 200 | 17 | 0 | 0 |  |
 | nvidia | ok | 200 | 14 | 0 | 0 |  |
 | together | error | 401 | – | – | – | Client error '401 Unauthorized' for url 'https://api.together.xyz/v1/m |
 | fireworks | skipped | – | – | – | – | API key not configured |
 | tokenharbor | no_free_models | 200 | 0 | 0 | 0 |  |
-| fastrouter | ok | 200 | 8 | 0 | 21 |  |
+| fastrouter | ok | 200 | 8 | 0 | 0 |  |
 
 Full history: [refresh_log.jsonl](refresh_log.jsonl).
 
