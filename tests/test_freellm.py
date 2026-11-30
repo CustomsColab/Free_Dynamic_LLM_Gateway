@@ -488,7 +488,7 @@ class TestDecisionTable(unittest.TestCase):
         self.assertEqual(rows[b + 1], self.rt.COLUMNS)
         above = [r[1] for r in rows[1:b - 1]]
         below = [r[1] for r in rows[b + 2:]]
-        self.assertIn("gemini-2.5-pro", above)                    # dual (text + vision) stays on top
+        self.assertIn("gemini-2.5-flash", above)                  # dual (text + vision) stays on top
         self.assertIn("gemma-3-27b-it", above)
         self.assertTrue(any(r[9] == "Text + Vision" for r in rows[1:b - 1]))
         self.assertEqual(set(below), {"qwen2.5-vl-72b-instruct", "llama-3.2-11b-vision-instruct"})
@@ -517,7 +517,7 @@ class TestDecisionTable(unittest.TestCase):
         self.assertEqual(fill(2, "Intelligence"), "D5B8EA")                   # Top = purple
         oss = next(r for r in range(2, n_main + 2) if ws.cell(r, col["Model"]).value == "gpt-oss-120b")
         self.assertEqual(fill(oss, "Context class"), "C6EFCE")                # Long = green
-        gem = next(r for r in range(2, n_main + 2) if ws.cell(r, col["Model"]).value == "gemini-2.5-pro")
+        gem = next(r for r in range(2, n_main + 2) if ws.cell(r, col["Model"]).value == "gemini-2.5-flash")
         self.assertEqual(fill(gem, "Context class"), "A9D6F5")                # Ultra = blue
         unk = next(r for r in range(2, n_main + 2) if ws.cell(r, col["Gateway"]).value == "cerebras")
         self.assertEqual(fill(unk, "Context class"), "D9D9D9")                # Unknown = grey
@@ -577,7 +577,7 @@ class TestModelByName(unittest.TestCase):
         self.assertEqual(self.uids("gemini-2.5-flash"), ["gemini/gemini-2.5-flash"])
         self.assertEqual(self.uids("gemini flash lite"), ["gemini/gemini-2.5-flash-lite"])
         self.assertEqual(self.uids("gemini-2.5-flash-lite"), ["gemini/gemini-2.5-flash-lite"])
-        self.assertEqual(self.uids("gemini pro"), ["gemini/gemini-2.5-pro"])
+        self.assertEqual(self.uids("gemini pro"), [])                                        # Pro is paid-only on Google's free tier
         self.assertEqual(self.uids("gemini25flash"), ["gemini/gemini-2.5-flash"])           # compact spelling
 
     def test_same_model_on_every_gateway_that_serves_it(self):

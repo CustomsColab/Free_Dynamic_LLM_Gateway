@@ -16,7 +16,7 @@ export const RemotionRoot: React.FC = () => {
       fps={30}
       width={1280}
       height={720}
-      defaultProps={{ seconds: 15 } satisfies SceneProps}
+      defaultProps={{ seconds: 15 }}
       calculateMetadata={({ props }) => ({ durationInFrames: Math.max(30, Math.round((props as SceneProps).seconds * 30)) })}
     />
   );

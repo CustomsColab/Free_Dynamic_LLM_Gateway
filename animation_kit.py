@@ -610,10 +610,19 @@ def build_verify_prompt(plan_json: str, topic: str, *, audience: str) -> str:
 
 def plan_animation(llm: FreeLLM, topic: str, library: str = "manim", *, audience: str = "school students (grades 8-12)",
                    duration_s: float = 15, language: str = "English", components: Optional[list | str] = None,
-                   model: Optional[str] = None, verify: bool = True, **kw) -> Plan:
+                   model: Optional[str] = None, verify: bool = True,
+                   on_stage: Optional[Callable[..., None]] = None, **kw) -> Plan:
     """SCRIPTWRITER -> (optional) FACT-CHECKER. The checker is a different model when one is available.
     Never raises because of parsing: if the model will not return JSON you get Plan.raw (free text) instead of beats."""
+    def stage(name: str, state: str, **info) -> None:        # live progress for a UI: ("scriptwriter"|"factchecker", "start"|"end"|"skip")
+        if on_stage:
+            try:
+                on_stage(name, state, **info)
+            except Exception:
+                pass
+
     prompt = build_plan_prompt(topic, library, audience=audience, duration_s=duration_s, language=language, components=components)
+    stage("scriptwriter", "start")
     res = llm.chat(prompt, task="planning", model=model, fallback=bool(model), max_tokens=kw.pop("max_tokens", 6000), **kw)
     models = [f"{res.gateway}/{res.model_id}"]
     data = _parse_json(res.text)
@@ -627,11 +636,17 @@ def plan_animation(llm: FreeLLM, topic: str, library: str = "manim", *, audience
         except AllModelsFailed:
             pass
     if data is None or not isinstance(data.get("beats"), list) or not data["beats"]:
+        stage("scriptwriter", "end", ok=False, raw=res.text)
+        stage("factchecker", "skip")
         return Plan(topic=topic, raw=res.text, models=models)
     plan = Plan(topic=topic, beats=[b for b in data["beats"] if isinstance(b, dict)], title=str(data.get("title", "")),
                 lesson=str(data.get("lesson", "")), facts=[str(f) for f in data.get("facts", [])], models=models)
+    stage("scriptwriter", "end", ok=True, plan=plan)
+    if not verify:
+        stage("factchecker", "skip")
     if verify:
         vprompt = build_verify_prompt(plan.to_json(), topic, audience=audience)
+        stage("factchecker", "start")
         try:
             try:
                 vres = llm.chat(vprompt, task="planning", max_tokens=6000, exclude=[models[0]])         # a second opinion
@@ -647,11 +662,20 @@ def plan_animation(llm: FreeLLM, topic: str, library: str = "manim", *, audience
                 plan.corrections = [str(c) for c in fixed.get("corrections", [])]
         except Exception as e:                                      # the check is a bonus: keep the first plan
             llm._log(f"plan verification skipped: {e}")
+            stage("factchecker", "end", ok=False, error=str(e))
+        else:
+            stage("factchecker", "end", ok=True, plan=plan)
     return plan
 
 
 def _compact(text: str) -> str:
     return re.sub(r"[^a-z0-9]", "", text.translate(_SUB).lower())
+
+
+def missing_texts(plan: Plan, code: str) -> list:
+    """The planned on-screen texts (equations, labels) that do NOT appear in the code (same matching as coverage_check)."""
+    flat = _compact(re.sub(r"<[^>]+>|\{[^{}]*\}", "", code.translate(_SUB)) + " " + code)
+    return [t for t in plan.on_screen_texts if _compact(t) and _compact(t) not in flat]
 
 
 def coverage_check(plan: Plan) -> Callable[[str], tuple[bool, str]]:

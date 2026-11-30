@@ -244,3 +244,25 @@ with `make_animation(plan=...)`, or pass your own text with `storyboard="..."`. 
 prints just the plan. `examples/photosynthesis_plan.json` is a hand-written reference of what a good plan looks like.
 This is a fixed pipeline of role-prompted calls (not an autonomous agent with tools), which keeps it predictable on free-tier quotas: 2 planning calls + the code rounds.
 `examples/remotion/streamlit_snippet.py` shows the review-before-render screen.
+
+### Gemini Pro and the free tier
+
+Google's free tier does not include the Pro models (`gemini-3.1-pro-preview`: free tier "not available"; `gemini-2.5-pro` free limits were withdrawn),
+yet `/models` lists them for every key. They therefore returned 429 (no quota, "limit: 0") or 404. Now: Gemini `-pro-` models are marked **not free**
+(also fixed on old registry files at load time), the default model orders no longer start with them, and a 429 containing `limit: 0` blocks that model until the
+next UTC midnight. Failure logs now include the gateway's own message, e.g. `failed gemini/x: HTTP 429: ...limit: 0...`.
+Have billing enabled on your Google project? Use `FreeLLM(allow_paid=True)` and the Pro models come back (they sit last in the default order).
+
+### "Why was model X never tried?" and slow models
+
+- `python freellm.py blocked` (or `llm.blocked()`) lists every model/gateway the router is skipping right now, why, and until when (the ledger `.freellm_state.json` remembers earlier failures, e.g. a slow model that timed out an hour ago).
+- Long code replies need more than 60 s: tasks `coding`, `planning` and `animation` now wait 180-300 s per model (override per call: `chat(..., timeout=400)`). A timeout is logged as `timed out after 300s ... model too slow`.
+- HTTP 402 (payment required) now blocks only that model until midnight UTC, not the whole gateway (one paid-only Mistral model used to disable every Mistral model for the day).
+
+## Live agent pipeline panel (VidyaChitra app)
+`examples/vidyachitra/pipeline_ui.py` draws a mission-control panel at the bottom of the page: stages (Brief → Scriptwriter → Fact-checker → Teacher → Code-writer → Inspector → Render → Delivery), the active one glowing, per-model cards (shortlist, running with live timer, failed with the reason, selected), and a timeline of where the time went.
+It is fed by `FreeLLM.listen(callback)` (thread-local events: `shortlist`, `try`, `ok`, `fail`) and by `plan_animation(..., on_stage=cb)`.
+The script-writer output, fact-check, the storyboard the code-writer received (with a per-text coverage check) and code stats are shown in a "Mission report" under the panel.
+
+## FastRouter credits (paid_gateways)
+`FreeLLM(paid_gateways=["fastrouter"])` (default; env `FREELLM_PAID_GATEWAYS="a,b"`, empty = none) lets models of that gateway be used even though they are priced, because you hold free starting credits there. Credits are spent ONLY on models you list in the task order (`DEFAULT_TASK_ORDER` starts with Gemini 3.1 Pro / 2.5 Pro) or name with `model="..."`. Google's own free tier still skips its Pro models. When credits run out the gateway answers 402 and that model is skipped for the day.

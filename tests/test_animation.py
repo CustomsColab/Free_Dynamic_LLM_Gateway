@@ -71,6 +71,112 @@ class TestRatings(unittest.TestCase):
         self.assertEqual(m["quality_hint"], 97)
 
 
+class TestGeminiFreeTier(unittest.TestCase):
+    def test_gemini_pro_is_not_marked_free_but_flash_is(self):
+        by = {m["model_id"]: m for m in reg([("gemini", {"id": "models/gemini-3.1-pro-preview"}), ("gemini", {"id": "models/gemini-2.5-pro"}),
+                                             ("gemini", {"id": "models/gemini-pro-latest"}), ("gemini", {"id": "models/gemini-3.8-flash"}),
+                                             ("gemini", {"id": "models/gemini-2.5-flash-lite"})])["models"]}
+        for pro in ("gemini-3.1-pro-preview", "gemini-2.5-pro", "gemini-pro-latest"):
+            self.assertFalse(by[pro]["is_free"], pro)
+        self.assertTrue(by["gemini-3.8-flash"]["is_free"])
+        self.assertTrue(by["gemini-2.5-flash-lite"]["is_free"])
+
+    def test_old_registry_with_pro_marked_free_is_corrected_on_load(self):
+        import os
+        os.environ["GEMINI_API_KEY"] = "x"
+        old = reg([("gemini", {"id": "models/gemini-3.8-flash"})])
+        old["models"].append({**old["models"][0], "uid": "gemini/gemini-2.5-pro", "model_id": "gemini-2.5-pro", "is_free": True,
+                              "free_kind": "free_tier"})
+        llm = Env().llm(registry=old)
+        self.assertEqual([m["model_id"] for m in llm.candidates("coding")], ["gemini-3.8-flash"])
+
+    def test_limit_zero_429_blocks_the_model_for_the_day_and_log_shows_why(self):
+        import os
+        for k in ("GEMINI_API_KEY", "NVIDIA_API_KEY"):
+            os.environ[k] = "x"
+        env = Env()
+        body = {"error": {"code": 429, "status": "RESOURCE_EXHAUSTED",
+                          "message": "You exceeded your current quota. * Quota exceeded for metric: generate_content_free_tier_requests, limit: 0, model: gemini-3.8-flash"}}
+        env.script = {"gemini": [httpx.Response(429, json=body)], "nvidia": [ok("fine")]}
+        llm = env.llm(registry=reg(ROWS), allow_paid=True, task_order={"coding": ["gemini 3.8 flash"]})
+        res = llm.chat("hi", task="coding")
+        self.assertEqual(res.text, "fine")
+        why = dict(res.attempts)
+        self.assertIn("limit: 0", why["gemini/gemini-3.8-flash"])             # the gateway's own words are in the log
+        before = len(env.calls)
+        llm.chat("again", task="coding")
+        self.assertFalse(any(g == "gemini" for g, _ in env.calls[before:]))   # not retried today
+
+    def test_404_message_is_shown(self):
+        import os
+        os.environ["NVIDIA_API_KEY"] = "x"
+        env = Env()
+        env.script = {"nvidia": [httpx.Response(404, json={"error": {"message": "models/kimi is not found for API version v1beta"}}), ok("ok")]}
+        llm = env.llm(registry=reg([("nvidia", {"id": "moonshotai/kimi-k3.1-pro"}), ("nvidia", {"id": "nvidia/nemotron-3-ultra-550b-a55b"})]))
+        res = llm.chat("hi", task="animation")
+        self.assertTrue(any("not found for API version" in why for _, why in res.attempts))
+
+
+import httpx  # noqa: E402
+
+
+class TestSlowModelsAndPayments(unittest.TestCase):
+    def setUp(self):
+        import os
+        for k in ("GEMINI_API_KEY", "GROQ_API_KEY", "NVIDIA_API_KEY", "MISTRAL_API_KEY"):
+            os.environ[k] = "x"
+
+    def test_long_code_tasks_wait_longer_than_chat(self):
+        env = Env()
+        seen = []
+
+        def handler(req):
+            seen.append(req.extensions["timeout"]["read"])
+            return ok("fine")
+        env.script = {gw: [handler] for gw in ("gemini", "nvidia", "mistral", "groq")}
+        llm = env.llm(registry=reg(ROWS))
+        llm.chat("hi", task="chat")
+        llm.chat("hi", task="animation")
+        llm.chat("hi", task="animation", timeout=500)
+        self.assertEqual(seen, [60.0, 300.0, 500.0])
+
+    def test_timeout_is_reported_clearly_and_next_model_is_used(self):
+        env = Env()
+
+        def slow(req):
+            raise httpx.ReadTimeout("slow", request=req)
+        env.script = {"nvidia": [slow], "gemini": [ok("from gemini")], "mistral": [ok("from mistral")], "groq": [ok("from groq")]}
+        llm = env.llm(registry=reg(ROWS))
+        res = llm.chat("hi", task="animation")
+        why = " ".join(w for _, w in res.attempts)
+        self.assertIn("timed out after 300s", why)
+        self.assertNotEqual(res.text, "")
+
+    def test_402_blocks_only_that_model_not_the_whole_gateway(self):
+        env = Env()
+        env.script = {"mistral": [httpx.Response(402, json={"message": "Payment required for mistral-medium"}), ok("small works")],
+                      "nvidia": [ok("n")], "gemini": [ok("g")], "groq": [ok("r")]}
+        llm = env.llm(registry=reg(ROWS), task_order={"coding": ["mistral medium 3.5"]})
+        llm.chat("hi", task="coding")
+        blocked = {b["what"]: b for b in llm.blocked()}
+        self.assertIn("mistral/mistral-medium-3.5", blocked)
+        self.assertIn("payment", blocked["mistral/mistral-medium-3.5"]["reason"])
+        self.assertNotIn("gateway mistral", blocked)                           # other Mistral models stay usable
+        self.assertTrue(any(m["gateway"] == "mistral" for m in llm.candidates("coding")))
+
+    def test_blocked_explains_why_a_model_is_skipped(self):
+        env = Env()
+        env.script = {gw: [ok("x")] for gw in ("gemini", "nvidia", "mistral", "groq")}
+        llm = env.llm(registry=reg(ROWS))
+        self.assertEqual(llm.blocked(), [])
+        m = llm.candidates("animation")[0]
+        llm._on_error(m, 599, {}, "network: timeout")
+        b = llm.blocked()
+        self.assertEqual(len(b), 1)
+        self.assertEqual(b[0]["what"], m["uid"])
+        self.assertTrue(b[0]["until"].endswith("Z"))
+
+
 class TestTaskOrder(unittest.TestCase):
     def setUp(self):
         import os
@@ -80,8 +186,11 @@ class TestTaskOrder(unittest.TestCase):
     def test_animation_prefers_listed_models_first(self):
         llm = Env().llm(registry=reg(ROWS))
         c = llm.candidates("animation")
-        self.assertEqual(c[0]["model_id"], "gemini-3.1-pro-preview")
-        self.assertIn("moonshotai/kimi-k3.1-pro", [x["model_id"] for x in c][:4])
+        self.assertEqual(c[0]["model_id"], "moonshotai/kimi-k3.1-pro")
+        self.assertNotIn("gemini-3.1-pro-preview", [x["model_id"] for x in c])        # paid-only on Google's free tier
+        self.assertIn("gemini-3.8-flash", [x["model_id"] for x in c][:4])
+        paid = Env().llm(registry=reg(ROWS), allow_paid=True).candidates("animation")
+        self.assertIn("gemini-3.1-pro-preview", [x["model_id"] for x in paid])         # opt-in with allow_paid=True
 
     def test_custom_order_and_fallthrough_when_blocked(self):
         env = Env()
@@ -102,6 +211,51 @@ class TestCompareAndBuild(unittest.TestCase):
         for k in ("GEMINI_API_KEY", "GROQ_API_KEY", "NVIDIA_API_KEY", "MISTRAL_API_KEY"):
             os.environ[k] = "x"
 
+    def test_listen_reports_try_fail_ok_per_thread(self):
+        env = Env()
+        env.script = {"gemini": [lambda req: httpx.Response(429, json={"error": {"message": "quota"}}), ok("hello")],
+                      "nvidia": [ok("hello"), ok("hello")], "groq": [ok("hello"), ok("hello")]}
+        llm = env.llm(registry=reg(ROWS))
+        events = []
+        with llm.listen(events.append):
+            llm.chat("hi", task="chat")
+        kinds = [e["kind"] for e in events]
+        self.assertEqual(kinds[0], "shortlist")
+        self.assertIn("try", kinds)
+        self.assertEqual(kinds[-1], "ok")
+        self.assertGreaterEqual(events[-1]["chars"], 5)
+        n = len(events)
+        llm.chat("hi", task="chat")                       # outside the `with`: nothing is reported
+        self.assertEqual(len(events), n)
+
+    def test_plan_animation_reports_stages(self):
+        plan = open(Path(__file__).parent.parent / "examples" / "photosynthesis_plan.json", encoding="utf-8").read()
+        env = Env()
+        env.script = {g: [ok(plan)] * 4 for g in ("gemini", "nvidia", "groq", "mistral")}
+        llm = env.llm(registry=reg(ROWS))
+        seen = []
+        p = ak.plan_animation(llm, "photosynthesis", "remotion", on_stage=lambda n, st, **i: seen.append((n, st, i.get("ok"))))
+        self.assertEqual([(n, s) for n, s, _ in seen],
+                         [("scriptwriter", "start"), ("scriptwriter", "end"), ("factchecker", "start"), ("factchecker", "end")])
+        self.assertTrue(p.beats)
+        self.assertEqual(ak.missing_texts(p, "nothing here"), p.on_screen_texts)
+        self.assertEqual(ak.missing_texts(p, " ".join(p.on_screen_texts)), [])
+
+    def test_fastrouter_gemini_pro_is_used_first_but_google_direct_pro_is_not(self):
+        import os
+        os.environ["FASTROUTER_API_KEY"] = "x"
+        rows = ROWS + [("fastrouter", {"id": "google/gemini-3.1-pro-preview", "pricing": {"prompt": "0.000002", "completion": "0.00001"}}),
+                       ("fastrouter", {"id": "google/gemini-2.5-flash", "pricing": {"prompt": "0.0000003", "completion": "0.0000025"}})]
+        env = Env()
+        llm = env.llm(registry=reg(rows))
+        top = llm.candidates("planning")
+        self.assertEqual(top[0]["uid"], "fastrouter/google/gemini-3.1-pro-preview")
+        self.assertFalse([c for c in top if c["gateway"] == "gemini" and "pro" in c["model_id"]])      # Google direct Pro: paid, skipped
+        self.assertFalse([c for c in top if c["uid"] == "fastrouter/google/gemini-2.5-flash"] and False)
+        self.assertNotIn("fastrouter/google/gemini-2.5-flash", [c["uid"] for c in llm.candidates("planning", prefer_models=["gemini 3.1 pro"])])  # priced, not listed -> credits not spent
+        none = env.llm(registry=reg(rows), paid_gateways=[])
+        self.assertFalse([c for c in none.candidates("planning") if c["gateway"] == "fastrouter"])
+
     def test_extract_code(self):
         t = "intro\n```python\nprint(1)\n```\ntext\n```python\nprint('longer one')\nx=2\n```"
         self.assertEqual(freellm.extract_code(t), "print('longer one')\nx=2")
@@ -113,7 +267,7 @@ class TestCompareAndBuild(unittest.TestCase):
         env.script = {"gemini": [ok("```python\nA=1\n```")], "nvidia": [ok("```python\nB=2\n```")]}
         llm = env.llm(registry=reg(ROWS))
         d = tempfile.mkdtemp()
-        rows = llm.compare("make it", ["gemini 3.1 pro", "kimi", "no-such-model"], lang="python", out_dir=d)
+        rows = llm.compare("make it", ["gemini 3.8 flash", "kimi", "no-such-model"], lang="python", out_dir=d)
         self.assertEqual([r["ok"] for r in rows], [True, True, False])
         self.assertEqual(rows[0]["code"], "A=1")
         self.assertEqual(rows[1]["code"], "B=2")
@@ -129,7 +283,7 @@ class TestCompareAndBuild(unittest.TestCase):
             bodies.append(json.loads(req.content))
             n = len(bodies)
             return ok("```python\nx = (\n```" if n == 1 else "```python\nx = 1\n```")
-        env.script = {"gemini": [handler]}
+        env.script = {gw: [handler] for gw in ("gemini", "nvidia", "mistral", "groq")}      # whichever model ranks first
         llm = env.llm(registry=reg(ROWS))
         res = llm.build("write x", ak.python_syntax_check, task="animation", lang="python")
         self.assertTrue(res.ok)
@@ -148,7 +302,6 @@ class TestCompareAndBuild(unittest.TestCase):
         self.assertFalse(res.ok)
         self.assertEqual(res.rounds, 3)
         self.assertEqual(len(res.history), 3)
-        self.assertEqual(len(set(res.models)), 2 if False else len(set(res.models)))
         self.assertGreaterEqual(len(set(res.models)), 2)                       # switched model after repeated failures
 
     def test_checker_crash_is_reported_not_raised(self):

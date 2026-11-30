@@ -152,7 +152,7 @@ def render_markdown(registry: dict) -> str:
                  f"{freellm.INTELLIGENCE_LABELS[tier_of(m)]})"
                  for m in rows]
         cells += ["–"] * (3 - len(cells))
-        a(f"| **{task}** | {TASK_USE[task]} | " + " | ".join(cells) + " |")
+        a(f"| **{task}** | {TASK_USE.get(task, '')} | " + " | ".join(cells) + " |")
     a("")
     a("## 4. All free models, grouped by context class")
     a("")
