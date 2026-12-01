@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "source": "live",
-  "updated_at": "2026-11-30T17:54:55Z",
+  "updated_at": "2026-12-01T02:16:11Z",
   "gateways": {
     "openrouter": {
       "base_url": "https://openrouter.ai/api/v1",
@@ -18329,8 +18329,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 7.6909e-07,
-      "output_price": 1.5851e-06,
+      "input_price": 8.88188e-07,
+      "output_price": 1.5082e-06,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -18371,8 +18371,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 9.99e-08,
-      "output_price": 5e-06,
+      "input_price": 1.11e-07,
+      "output_price": 4.3e-06,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -18457,8 +18457,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 3.6e-08,
-      "output_price": 5e-07,
+      "input_price": 2e-08,
+      "output_price": 2e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -20436,7 +20436,7 @@
       "is_free": false,
       "free_kind": "paid",
       "input_price": 8e-08,
-      "output_price": 1.6e-07,
+      "output_price": 4.5e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -20518,8 +20518,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 9e-08,
-      "output_price": 3e-07,
+      "input_price": 7.65e-08,
+      "output_price": 2.55e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -21004,6 +21004,47 @@
       "missing_since": null
     },
     {
+      "uid": "openrouter/inclusionai/ling-3.2-air",
+      "gateway": "openrouter",
+      "model_id": "inclusionai/ling-3.2-air",
+      "display_name": "inclusionAI: Ling 3.2 Air",
+      "kind": "chat",
+      "size_b": null,
+      "size_label": "unknown",
+      "size_class": "unknown",
+      "context_length": 262144,
+      "context_class": "ultra",
+      "long_context": true,
+      "context_source": "api",
+      "is_free": false,
+      "free_kind": "paid",
+      "input_price": 5e-07,
+      "output_price": 1e-06,
+      "capabilities": {
+        "chat": true,
+        "json": false,
+        "tools": true,
+        "vision": true,
+        "coding": false,
+        "reasoning": false
+      },
+      "capability_source": "declared",
+      "categories": [
+        "general",
+        "vision",
+        "agent",
+        "long_doc"
+      ],
+      "quality_hint": 35,
+      "intelligence_tier": 1,
+      "intelligence_label": "Basic",
+      "speed_hint": 29,
+      "status": "active",
+      "available": true,
+      "first_seen": "2026-12-01T02:16:11Z",
+      "missing_since": null
+    },
+    {
       "uid": "openrouter/inclusionai/ling-3.2-flash",
       "gateway": "openrouter",
       "model_id": "inclusionai/ling-3.2-flash",
@@ -21045,49 +21086,6 @@
       "available": true,
       "first_seen": "2026-11-27T21:21:20Z",
       "missing_since": null
-    },
-    {
-      "uid": "openrouter/inclusionai/ling-3.2-flash:free",
-      "gateway": "openrouter",
-      "model_id": "inclusionai/ling-3.2-flash:free",
-      "display_name": "inclusionAI: Ling 3.2 Flash (free)",
-      "kind": "chat",
-      "size_b": null,
-      "size_label": "unknown",
-      "size_class": "unknown",
-      "context_length": 1048576,
-      "context_class": "ultra",
-      "long_context": true,
-      "context_source": "api",
-      "is_free": true,
-      "free_kind": "zero_price",
-      "input_price": 0.0,
-      "output_price": 0.0,
-      "capabilities": {
-        "chat": true,
-        "json": true,
-        "tools": true,
-        "vision": true,
-        "coding": false,
-        "reasoning": false
-      },
-      "capability_source": "declared",
-      "categories": [
-        "general",
-        "vision",
-        "extraction",
-        "agent",
-        "long_doc",
-        "fast"
-      ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
-      "speed_hint": 29,
-      "status": "missing",
-      "available": false,
-      "first_seen": "2026-11-13T19:46:25Z",
-      "missing_since": "2026-11-27T21:21:20Z"
     },
     {
       "uid": "openrouter/inclusionai/lingsante-3.1-air-vl",
@@ -24440,7 +24438,7 @@
       "is_free": false,
       "free_kind": "paid",
       "input_price": 1.5e-07,
-      "output_price": 4.5e-07,
+      "output_price": 4.7e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -30711,7 +30709,7 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 3e-07,
+      "input_price": 2.5e-07,
       "output_price": 1e-06,
       "capabilities": {
         "chat": true,
@@ -31486,8 +31484,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 8.25e-08,
-      "output_price": 3.3e-07,
+      "input_price": 1.32e-07,
+      "output_price": 5.28e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -31612,8 +31610,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 7.506e-07,
-      "output_price": 2.2509e-06,
+      "input_price": 8.34e-07,
+      "output_price": 2.501e-06,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -33287,7 +33285,7 @@
       "is_free": false,
       "free_kind": "paid",
       "input_price": 7e-09,
-      "output_price": 6.8e-06,
+      "output_price": 5.8e-06,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -33882,8 +33880,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 3.6e-08,
-      "output_price": 5e-07,
+      "input_price": 2e-08,
+      "output_price": 2e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -33968,8 +33966,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 4.532e-08,
-      "output_price": 1.3596e-07,
+      "input_price": 4.56e-08,
+      "output_price": 2.7e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -33994,6 +33992,48 @@
       "status": "active",
       "available": true,
       "first_seen": "2026-10-08T17:59:10Z",
+      "missing_since": null
+    },
+    {
+      "uid": "openrouter/~google/gemini-carbon-latest",
+      "gateway": "openrouter",
+      "model_id": "~google/gemini-carbon-latest",
+      "display_name": "Google: Gemini Carbon Latest",
+      "kind": "chat",
+      "size_b": null,
+      "size_label": "unknown",
+      "size_class": "unknown",
+      "context_length": 1048576,
+      "context_class": "ultra",
+      "long_context": true,
+      "context_source": "api",
+      "is_free": false,
+      "free_kind": "paid",
+      "input_price": 2e-06,
+      "output_price": 1e-05,
+      "capabilities": {
+        "chat": true,
+        "json": true,
+        "tools": true,
+        "vision": true,
+        "coding": false,
+        "reasoning": false
+      },
+      "capability_source": "declared",
+      "categories": [
+        "general",
+        "vision",
+        "extraction",
+        "agent",
+        "long_doc"
+      ],
+      "quality_hint": 70,
+      "intelligence_tier": 3,
+      "intelligence_label": "Good",
+      "speed_hint": 29,
+      "status": "active",
+      "available": true,
+      "first_seen": "2026-12-01T02:16:11Z",
       "missing_since": null
     },
     {
@@ -34038,6 +34078,90 @@
       "status": "active",
       "available": true,
       "first_seen": "2026-10-08T17:59:10Z",
+      "missing_since": null
+    },
+    {
+      "uid": "openrouter/~google/gemini-hydrogen-latest",
+      "gateway": "openrouter",
+      "model_id": "~google/gemini-hydrogen-latest",
+      "display_name": "Google: Gemini Hydrogen Latest",
+      "kind": "chat",
+      "size_b": null,
+      "size_label": "unknown",
+      "size_class": "unknown",
+      "context_length": 1048576,
+      "context_class": "ultra",
+      "long_context": true,
+      "context_source": "api",
+      "is_free": false,
+      "free_kind": "paid",
+      "input_price": 1.5e-06,
+      "output_price": 7.5e-06,
+      "capabilities": {
+        "chat": true,
+        "json": true,
+        "tools": true,
+        "vision": true,
+        "coding": false,
+        "reasoning": false
+      },
+      "capability_source": "declared",
+      "categories": [
+        "general",
+        "vision",
+        "extraction",
+        "agent",
+        "long_doc"
+      ],
+      "quality_hint": 70,
+      "intelligence_tier": 3,
+      "intelligence_label": "Good",
+      "speed_hint": 29,
+      "status": "active",
+      "available": true,
+      "first_seen": "2026-12-01T02:16:11Z",
+      "missing_since": null
+    },
+    {
+      "uid": "openrouter/~google/gemini-neon-latest",
+      "gateway": "openrouter",
+      "model_id": "~google/gemini-neon-latest",
+      "display_name": "Google: Gemini Neon Latest",
+      "kind": "chat",
+      "size_b": null,
+      "size_label": "unknown",
+      "size_class": "unknown",
+      "context_length": 1048576,
+      "context_class": "ultra",
+      "long_context": true,
+      "context_source": "api",
+      "is_free": false,
+      "free_kind": "paid",
+      "input_price": 3e-06,
+      "output_price": 1.5e-05,
+      "capabilities": {
+        "chat": true,
+        "json": true,
+        "tools": true,
+        "vision": true,
+        "coding": false,
+        "reasoning": false
+      },
+      "capability_source": "declared",
+      "categories": [
+        "general",
+        "vision",
+        "extraction",
+        "agent",
+        "long_doc"
+      ],
+      "quality_hint": 70,
+      "intelligence_tier": 3,
+      "intelligence_label": "Good",
+      "speed_hint": 29,
+      "status": "active",
+      "available": true,
+      "first_seen": "2026-12-01T02:16:11Z",
       "missing_since": null
     },
     {
@@ -38124,6 +38248,45 @@
       "available": true,
       "first_seen": "2026-11-14T06:29:59Z",
       "missing_since": null
+    },
+    {
+      "uid": "tokenharbor/step-5",
+      "gateway": "tokenharbor",
+      "model_id": "step-5",
+      "display_name": "step-5",
+      "kind": "chat",
+      "size_b": null,
+      "size_label": "unknown",
+      "size_class": "unknown",
+      "context_length": 1000000,
+      "context_class": "ultra",
+      "long_context": true,
+      "context_source": "api",
+      "is_free": false,
+      "free_kind": "paid",
+      "input_price": null,
+      "output_price": null,
+      "capabilities": {
+        "chat": true,
+        "json": false,
+        "tools": false,
+        "vision": false,
+        "coding": false,
+        "reasoning": false
+      },
+      "capability_source": "inferred",
+      "categories": [
+        "general",
+        "long_doc"
+      ],
+      "quality_hint": 80,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
+      "speed_hint": 29,
+      "status": "active",
+      "available": true,
+      "first_seen": "2026-12-01T02:16:11Z",
+      "missing_since": null
     }
   ],
   "errors": [
@@ -38141,25 +38304,30 @@
     }
   ],
   "last_refresh": {
-    "time": "2026-11-30T17:54:55Z",
+    "time": "2026-12-01T02:16:11Z",
     "gateways": {
       "openrouter": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 374,
-        "models_listed": 433,
-        "chat_models": 418,
+        "latency_ms": 564,
+        "models_listed": 437,
+        "chat_models": 422,
         "free_models": 11,
         "error": null,
-        "added_count": 0,
+        "added_count": 4,
         "removed_count": 0,
-        "added": [],
+        "added": [
+          "openrouter/inclusionai/ling-3.2-air",
+          "openrouter/~google/gemini-carbon-latest",
+          "openrouter/~google/gemini-hydrogen-latest",
+          "openrouter/~google/gemini-neon-latest"
+        ],
         "removed": []
       },
       "groq": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 151,
+        "latency_ms": 51,
         "models_listed": 11,
         "chat_models": 4,
         "free_models": 4,
@@ -38181,7 +38349,7 @@
       "gemini": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 226,
+        "latency_ms": 102,
         "models_listed": 65,
         "chat_models": 26,
         "free_models": 22,
@@ -38194,7 +38362,7 @@
       "mistral": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 339,
+        "latency_ms": 285,
         "models_listed": 51,
         "chat_models": 25,
         "free_models": 17,
@@ -38207,7 +38375,7 @@
       "nvidia": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 133,
+        "latency_ms": 32,
         "models_listed": 30,
         "chat_models": 14,
         "free_models": 14,
@@ -38220,7 +38388,7 @@
       "together": {
         "status": "error",
         "http_status": 401,
-        "latency_ms": 154,
+        "latency_ms": 80,
         "models_listed": null,
         "chat_models": null,
         "free_models": null,
@@ -38238,20 +38406,22 @@
       "tokenharbor": {
         "status": "no_free_models",
         "http_status": 200,
-        "latency_ms": 845,
-        "models_listed": 91,
-        "chat_models": 91,
+        "latency_ms": 624,
+        "models_listed": 92,
+        "chat_models": 92,
         "free_models": 0,
         "error": null,
-        "added_count": 0,
+        "added_count": 1,
         "removed_count": 0,
-        "added": [],
+        "added": [
+          "tokenharbor/step-5"
+        ],
         "removed": []
       },
       "fastrouter": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 357,
+        "latency_ms": 195,
         "models_listed": 294,
         "chat_models": 236,
         "free_models": 8,
@@ -38267,7 +38437,7 @@
     "skipped": 2
   },
   "summary": {
-    "total": 913,
+    "total": 917,
     "free_active": 79,
     "by_gateway": {
       "cerebras": 3,
