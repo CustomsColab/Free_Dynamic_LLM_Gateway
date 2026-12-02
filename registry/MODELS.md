@@ -1,6 +1,6 @@
 # Free LLM models: decision tables
 
-Updated **2026-12-01T02:16:11Z** | source: **live** | table format v3 | **79** free models on **7** gateways
+Updated **2026-12-02T02:43:01Z** | source: **live** | table format v3 | **79** free models on **7** gateways
 
 > Generated file. Do not edit by hand: it is rebuilt after every registry refresh. Grouped, colour-coded decision table: [models.csv](models.csv) (view on GitHub) and [models.xlsx](models.xlsx) (download, real colours + filters).
 
@@ -109,8 +109,8 @@ Legend: ✅ declared by the gateway | ✅~ inferred from the name (not declared)
 | openrouter | `nvidia/nemotron-3.5-super-vl:free` | unknown | 1.0M | ✅ | ✅ | ✅ | – | ✅ | ★☆☆☆☆ Basic (40) | 29 | price 0 | reasoning, vision, extraction, agent, long_doc |
 | fastrouter | `fastrouter/auto` | unknown | 1.0M | – | – | ✅ | – | – | ★☆☆☆☆ Basic (35) | 39 | price 0 | vision, long_doc |
 | openrouter | `baidu/ernie-5.5-flash-preview:free` | unknown | 1M | ✅ | ✅ | – | – | – | ★☆☆☆☆ Basic (35) | 29 | price 0 | extraction, agent, long_doc, fast |
-| openrouter | `particle-ai/particle-1:free` | unknown | 1M | ✅ | ✅ | ✅ | – | – | ★☆☆☆☆ Basic (35) | 29 | price 0 | vision, extraction, agent, long_doc |
 | openrouter | `recursive/flint-v1.0:free` | unknown | 256K | ✅ | ✅ | – | – | – | ★☆☆☆☆ Basic (35) | 29 | price 0 | extraction, agent, long_doc |
+| openrouter | `scaledown/toolcall:free` | unknown | 1.0M | ✅ | – | – | – | – | ★☆☆☆☆ Basic (35) | 29 | price 0 | agent, long_doc |
 | openrouter | `liquid/lfm-3-1.7b:free` | 1.7B | 256K | ✅ | ✅ | – | – | – | ★☆☆☆☆ Basic (33) | 58 | price 0 | long_doc, fast |
 
 ### Long context (32K - 200K), 12 models
@@ -168,7 +168,7 @@ Legend: ✅ declared by the gateway | ✅~ inferred from the name (not declared)
 
 | Gateway | Status | HTTP | Free models | Added | Removed | Error |
 |---|---|---:|---:|---:|---:|---|
-| openrouter | ok | 200 | 11 | 4 | 0 |  |
+| openrouter | ok | 200 | 11 | 2 | 6 |  |
 | groq | ok | 200 | 4 | 0 | 0 |  |
 | cerebras | skipped | – | – | – | – | API key not configured |
 | gemini | ok | 200 | 22 | 0 | 0 |  |
@@ -176,7 +176,7 @@ Legend: ✅ declared by the gateway | ✅~ inferred from the name (not declared)
 | nvidia | ok | 200 | 14 | 0 | 0 |  |
 | together | error | 401 | – | – | – | Client error '401 Unauthorized' for url 'https://api.together.xyz/v1/m |
 | fireworks | skipped | – | – | – | – | API key not configured |
-| tokenharbor | no_free_models | 200 | 0 | 1 | 0 |  |
+| tokenharbor | no_free_models | 200 | 0 | 0 | 0 |  |
 | fastrouter | ok | 200 | 8 | 0 | 0 |  |
 
 Full history: [refresh_log.jsonl](refresh_log.jsonl).
