@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "source": "live",
-  "updated_at": "2026-12-02T02:43:01Z",
+  "updated_at": "2026-12-03T07:31:56Z",
   "gateways": {
     "openrouter": {
       "base_url": "https://openrouter.ai/api/v1",
@@ -9953,6 +9953,91 @@
       "missing_since": null
     },
     {
+      "uid": "fastrouter/tencent/hy4",
+      "gateway": "fastrouter",
+      "model_id": "tencent/hy4",
+      "display_name": "Tencent: Hy4",
+      "kind": "chat",
+      "size_b": null,
+      "size_label": "unknown",
+      "size_class": "unknown",
+      "context_length": 1048576,
+      "context_class": "ultra",
+      "long_context": true,
+      "context_source": "api",
+      "is_free": false,
+      "free_kind": "paid",
+      "input_price": 8.34e-07,
+      "output_price": 2.501e-06,
+      "capabilities": {
+        "chat": true,
+        "json": true,
+        "tools": true,
+        "vision": true,
+        "coding": false,
+        "reasoning": false
+      },
+      "capability_source": "declared",
+      "categories": [
+        "general",
+        "vision",
+        "extraction",
+        "agent",
+        "long_doc"
+      ],
+      "quality_hint": 35,
+      "intelligence_tier": 1,
+      "intelligence_label": "Basic",
+      "speed_hint": 39,
+      "status": "active",
+      "available": true,
+      "first_seen": "2026-12-03T07:31:56Z",
+      "missing_since": null
+    },
+    {
+      "uid": "fastrouter/tencent/hy4-flash",
+      "gateway": "fastrouter",
+      "model_id": "tencent/hy4-flash",
+      "display_name": "Tencent: Hy4 Flash",
+      "kind": "chat",
+      "size_b": null,
+      "size_label": "unknown",
+      "size_class": "unknown",
+      "context_length": 1048576,
+      "context_class": "ultra",
+      "long_context": true,
+      "context_source": "api",
+      "is_free": false,
+      "free_kind": "paid",
+      "input_price": 7e-08,
+      "output_price": 2.81e-07,
+      "capabilities": {
+        "chat": true,
+        "json": true,
+        "tools": true,
+        "vision": true,
+        "coding": false,
+        "reasoning": false
+      },
+      "capability_source": "declared",
+      "categories": [
+        "general",
+        "vision",
+        "extraction",
+        "agent",
+        "long_doc",
+        "fast"
+      ],
+      "quality_hint": 35,
+      "intelligence_tier": 1,
+      "intelligence_label": "Basic",
+      "speed_hint": 39,
+      "status": "active",
+      "available": true,
+      "first_seen": "2026-12-03T07:31:56Z",
+      "missing_since": null
+    },
+    {
       "uid": "fastrouter/tencent/hy4-preview",
       "gateway": "fastrouter",
       "model_id": "tencent/hy4-preview",
@@ -11430,6 +11515,49 @@
       "status": "active",
       "available": true,
       "first_seen": "2026-10-08T17:59:10Z",
+      "missing_since": null
+    },
+    {
+      "uid": "fastrouter/z-ai/glm-5.4",
+      "gateway": "fastrouter",
+      "model_id": "z-ai/glm-5.4",
+      "display_name": "Z.ai: GLM-5.4",
+      "kind": "chat",
+      "size_b": null,
+      "size_label": "unknown",
+      "size_class": "unknown",
+      "context_length": 1048576,
+      "context_class": "ultra",
+      "long_context": true,
+      "context_source": "api",
+      "is_free": false,
+      "free_kind": "paid",
+      "input_price": 1.4e-06,
+      "output_price": 4.4e-06,
+      "capabilities": {
+        "chat": true,
+        "json": true,
+        "tools": true,
+        "vision": true,
+        "coding": true,
+        "reasoning": false
+      },
+      "capability_source": "declared",
+      "categories": [
+        "general",
+        "vision",
+        "extraction",
+        "agent",
+        "long_doc",
+        "coding"
+      ],
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
+      "speed_hint": 39,
+      "status": "active",
+      "available": true,
+      "first_seen": "2026-12-03T07:31:56Z",
       "missing_since": null
     },
     {
@@ -15888,6 +16016,47 @@
       "missing_since": null
     },
     {
+      "uid": "nvidia/thinkingmachines/inkling-2-small",
+      "gateway": "nvidia",
+      "model_id": "thinkingmachines/inkling-2-small",
+      "display_name": "thinkingmachines/inkling-2-small",
+      "kind": "chat",
+      "size_b": null,
+      "size_label": "unknown",
+      "size_class": "unknown",
+      "context_length": null,
+      "context_class": "unknown",
+      "long_context": false,
+      "context_source": "unknown",
+      "is_free": true,
+      "free_kind": "free_tier",
+      "input_price": null,
+      "output_price": null,
+      "capabilities": {
+        "chat": true,
+        "json": true,
+        "tools": true,
+        "vision": false,
+        "coding": false,
+        "reasoning": false
+      },
+      "capability_source": "inferred",
+      "categories": [
+        "general",
+        "extraction",
+        "agent",
+        "fast"
+      ],
+      "quality_hint": 35,
+      "intelligence_tier": 1,
+      "intelligence_label": "Basic",
+      "speed_hint": 34,
+      "status": "active",
+      "available": true,
+      "first_seen": "2026-12-03T07:31:56Z",
+      "missing_since": null
+    },
+    {
       "uid": "nvidia/z-ai/glm-5.3-flash",
       "gateway": "nvidia",
       "model_id": "z-ai/glm-5.3-flash",
@@ -18029,7 +18198,7 @@
       "is_free": false,
       "free_kind": "paid",
       "input_price": 5e-07,
-      "output_price": 2.18e-06,
+      "output_price": 2.15e-06,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -18197,8 +18366,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 1.2e-07,
-      "output_price": 1.7e-07,
+      "input_price": 9e-08,
+      "output_price": 1.8e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -18240,8 +18409,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 4.56e-08,
-      "output_price": 2.7e-07,
+      "input_price": 1.3e-07,
+      "output_price": 2.3e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -18412,8 +18581,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 1.11e-07,
-      "output_price": 4.3e-06,
+      "input_price": 2.475e-07,
+      "output_price": 4.4e-06,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -18455,7 +18624,7 @@
       "is_free": false,
       "free_kind": "paid",
       "input_price": 5.1e-08,
-      "output_price": 5.67e-07,
+      "output_price": 4.8e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -18569,6 +18738,50 @@
       "status": "active",
       "available": true,
       "first_seen": "2026-11-08T06:07:37Z",
+      "missing_since": null
+    },
+    {
+      "uid": "openrouter/deepseek/deepseek-v4.1-flash-1017:tee",
+      "gateway": "openrouter",
+      "model_id": "deepseek/deepseek-v4.1-flash-1017:tee",
+      "display_name": "DeepSeek: DeepSeek V4.1 Flash 1017 (TEE)",
+      "kind": "chat",
+      "size_b": null,
+      "size_label": "unknown",
+      "size_class": "unknown",
+      "context_length": 1048576,
+      "context_class": "ultra",
+      "long_context": true,
+      "context_source": "api",
+      "is_free": false,
+      "free_kind": "paid",
+      "input_price": 3e-07,
+      "output_price": 1.2e-06,
+      "capabilities": {
+        "chat": true,
+        "json": true,
+        "tools": true,
+        "vision": true,
+        "coding": true,
+        "reasoning": false
+      },
+      "capability_source": "declared",
+      "categories": [
+        "general",
+        "coding",
+        "vision",
+        "extraction",
+        "agent",
+        "long_doc",
+        "fast"
+      ],
+      "quality_hint": 35,
+      "intelligence_tier": 1,
+      "intelligence_label": "Basic",
+      "speed_hint": 29,
+      "status": "active",
+      "available": true,
+      "first_seen": "2026-12-03T07:31:56Z",
       "missing_since": null
     },
     {
@@ -20559,8 +20772,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 7.65e-08,
-      "output_price": 2.55e-07,
+      "input_price": 9e-08,
+      "output_price": 3e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -21757,8 +21970,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 3e-07,
-      "output_price": 1.2e-06,
+      "input_price": 2.5e-07,
+      "output_price": 1.1e-06,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -22173,8 +22386,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 2.3e-07,
-      "output_price": 9.6e-07,
+      "input_price": 3e-07,
+      "output_price": 1.2e-06,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -22216,8 +22429,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 7.5e-08,
-      "output_price": 3e-07,
+      "input_price": 1.5e-07,
+      "output_price": 6e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -23378,46 +23591,6 @@
       "missing_since": "2026-11-30T16:32:06Z"
     },
     {
-      "uid": "openrouter/moonshotai/kimi-k2",
-      "gateway": "openrouter",
-      "model_id": "moonshotai/kimi-k2",
-      "display_name": "MoonshotAI: Kimi K2 0711",
-      "kind": "chat",
-      "size_b": null,
-      "size_label": "unknown",
-      "size_class": "unknown",
-      "context_length": 131072,
-      "context_class": "long",
-      "long_context": true,
-      "context_source": "api",
-      "is_free": false,
-      "free_kind": "paid",
-      "input_price": 5.7e-07,
-      "output_price": 2.3e-06,
-      "capabilities": {
-        "chat": true,
-        "json": false,
-        "tools": true,
-        "vision": false,
-        "coding": false,
-        "reasoning": false
-      },
-      "capability_source": "declared",
-      "categories": [
-        "general",
-        "agent",
-        "long_doc"
-      ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
-      "speed_hint": 29,
-      "status": "missing",
-      "available": false,
-      "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": "2026-11-29T07:33:08Z"
-    },
-    {
       "uid": "openrouter/moonshotai/kimi-k2-0905",
       "gateway": "openrouter",
       "model_id": "moonshotai/kimi-k2-0905",
@@ -23454,10 +23627,10 @@
       "intelligence_tier": 5,
       "intelligence_label": "Top",
       "speed_hint": 29,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-12-03T07:31:56Z"
     },
     {
       "uid": "openrouter/moonshotai/kimi-k2.5",
@@ -23474,8 +23647,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 6e-07,
-      "output_price": 3e-06,
+      "input_price": 5e-07,
+      "output_price": 2.5e-06,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -28445,10 +28618,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 29,
-      "status": "missing",
-      "available": false,
+      "status": "active",
+      "available": true,
       "first_seen": "2026-11-13T06:50:22Z",
-      "missing_since": "2026-12-02T02:43:01Z"
+      "missing_since": null
     },
     {
       "uid": "openrouter/perceptron/perceptron-mk1",
@@ -29937,8 +30110,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 1e-07,
-      "output_price": 8.9e-07,
+      "input_price": 1.07e-07,
+      "output_price": 8.04e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -30689,9 +30862,50 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 29,
+      "status": "missing",
+      "available": false,
+      "first_seen": "2026-10-21T21:45:54Z",
+      "missing_since": "2026-12-03T07:31:56Z"
+    },
+    {
+      "uid": "openrouter/recursive/flint-v1.1:free",
+      "gateway": "openrouter",
+      "model_id": "recursive/flint-v1.1:free",
+      "display_name": "Recursive: Flint 1.1 (free)",
+      "kind": "chat",
+      "size_b": null,
+      "size_label": "unknown",
+      "size_class": "unknown",
+      "context_length": 262144,
+      "context_class": "ultra",
+      "long_context": true,
+      "context_source": "api",
+      "is_free": true,
+      "free_kind": "zero_price",
+      "input_price": 0.0,
+      "output_price": 0.0,
+      "capabilities": {
+        "chat": true,
+        "json": true,
+        "tools": true,
+        "vision": false,
+        "coding": false,
+        "reasoning": false
+      },
+      "capability_source": "declared",
+      "categories": [
+        "general",
+        "extraction",
+        "agent",
+        "long_doc"
+      ],
+      "quality_hint": 35,
+      "intelligence_tier": 1,
+      "intelligence_label": "Basic",
+      "speed_hint": 29,
       "status": "active",
       "available": true,
-      "first_seen": "2026-10-21T21:45:54Z",
+      "first_seen": "2026-12-03T07:31:56Z",
       "missing_since": null
     },
     {
@@ -31386,10 +31600,10 @@
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 29,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-12-03T07:31:56Z"
     },
     {
       "uid": "openrouter/tencent/hy-mt2-1.8b",
@@ -32031,7 +32245,7 @@
       "output_price": 2.625e-06,
       "capabilities": {
         "chat": true,
-        "json": true,
+        "json": false,
         "tools": false,
         "vision": false,
         "coding": true,
@@ -32041,7 +32255,6 @@
       "categories": [
         "general",
         "coding",
-        "extraction",
         "long_doc"
       ],
       "quality_hint": 88,
@@ -32139,7 +32352,7 @@
       "uid": "openrouter/upstage/solar-mini-4-5",
       "gateway": "openrouter",
       "model_id": "upstage/solar-mini-4-5",
-      "display_name": "Upstage: Solar Mini 4.5 (Preview)",
+      "display_name": "Upstage: Solar Mini 4.5",
       "kind": "chat",
       "size_b": null,
       "size_label": "unknown",
@@ -32214,10 +32427,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 29,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-12-03T07:31:56Z"
     },
     {
       "uid": "openrouter/upstage/solar-pro-4-contributor",
@@ -32775,11 +32988,11 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 5e-07,
-      "output_price": 1e-06,
+      "input_price": 2.5e-07,
+      "output_price": 5e-07,
       "capabilities": {
         "chat": true,
-        "json": true,
+        "json": false,
         "tools": true,
         "vision": true,
         "coding": false,
@@ -32789,7 +33002,6 @@
       "categories": [
         "general",
         "vision",
-        "extraction",
         "agent",
         "long_doc",
         "fast"
@@ -33106,7 +33318,7 @@
       "size_b": null,
       "size_label": "unknown",
       "size_class": "unknown",
-      "context_length": 204800,
+      "context_length": 202752,
       "context_class": "ultra",
       "long_context": true,
       "context_source": "api",
@@ -33407,7 +33619,7 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 6.99e-08,
+      "input_price": 6.97e-08,
       "output_price": 1.4e-06,
       "capabilities": {
         "chat": true,
@@ -33520,6 +33732,50 @@
       "status": "active",
       "available": true,
       "first_seen": "2026-10-08T17:59:10Z",
+      "missing_since": null
+    },
+    {
+      "uid": "openrouter/z-ai/glm-5.3-flash:tee",
+      "gateway": "openrouter",
+      "model_id": "z-ai/glm-5.3-flash:tee",
+      "display_name": "Z.ai: GLM 5.3 Flash (TEE)",
+      "kind": "chat",
+      "size_b": null,
+      "size_label": "unknown",
+      "size_class": "unknown",
+      "context_length": 1048576,
+      "context_class": "ultra",
+      "long_context": true,
+      "context_source": "api",
+      "is_free": false,
+      "free_kind": "paid",
+      "input_price": 8e-08,
+      "output_price": 5e-07,
+      "capabilities": {
+        "chat": true,
+        "json": true,
+        "tools": true,
+        "vision": true,
+        "coding": true,
+        "reasoning": false
+      },
+      "capability_source": "declared",
+      "categories": [
+        "general",
+        "vision",
+        "extraction",
+        "agent",
+        "long_doc",
+        "fast",
+        "coding"
+      ],
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
+      "speed_hint": 29,
+      "status": "active",
+      "available": true,
+      "first_seen": "2026-12-03T07:31:56Z",
       "missing_since": null
     },
     {
@@ -33690,6 +33946,49 @@
       "status": "active",
       "available": true,
       "first_seen": "2026-10-08T17:59:10Z",
+      "missing_since": null
+    },
+    {
+      "uid": "openrouter/z-ai/glm-5.4",
+      "gateway": "openrouter",
+      "model_id": "z-ai/glm-5.4",
+      "display_name": "Z.ai: GLM 5.4",
+      "kind": "chat",
+      "size_b": null,
+      "size_label": "unknown",
+      "size_class": "unknown",
+      "context_length": 1048576,
+      "context_class": "ultra",
+      "long_context": true,
+      "context_source": "api",
+      "is_free": false,
+      "free_kind": "paid",
+      "input_price": 1.4e-06,
+      "output_price": 4.4e-06,
+      "capabilities": {
+        "chat": true,
+        "json": true,
+        "tools": true,
+        "vision": true,
+        "coding": true,
+        "reasoning": false
+      },
+      "capability_source": "declared",
+      "categories": [
+        "general",
+        "vision",
+        "extraction",
+        "agent",
+        "long_doc",
+        "coding"
+      ],
+      "quality_hint": 84,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
+      "speed_hint": 29,
+      "status": "active",
+      "available": true,
+      "first_seen": "2026-12-03T07:31:56Z",
       "missing_since": null
     },
     {
@@ -33950,6 +34249,50 @@
       "missing_since": null
     },
     {
+      "uid": "openrouter/~deepseek/deepseek-flash-latest:tee",
+      "gateway": "openrouter",
+      "model_id": "~deepseek/deepseek-flash-latest:tee",
+      "display_name": "DeepSeek: DeepSeek Flash Latest (TEE)",
+      "kind": "chat",
+      "size_b": null,
+      "size_label": "unknown",
+      "size_class": "unknown",
+      "context_length": 1048576,
+      "context_class": "ultra",
+      "long_context": true,
+      "context_source": "api",
+      "is_free": false,
+      "free_kind": "paid",
+      "input_price": 3e-07,
+      "output_price": 1.2e-06,
+      "capabilities": {
+        "chat": true,
+        "json": true,
+        "tools": true,
+        "vision": true,
+        "coding": true,
+        "reasoning": false
+      },
+      "capability_source": "declared",
+      "categories": [
+        "general",
+        "coding",
+        "vision",
+        "extraction",
+        "agent",
+        "long_doc",
+        "fast"
+      ],
+      "quality_hint": 35,
+      "intelligence_tier": 1,
+      "intelligence_label": "Basic",
+      "speed_hint": 29,
+      "status": "active",
+      "available": true,
+      "first_seen": "2026-12-03T07:31:56Z",
+      "missing_since": null
+    },
+    {
       "uid": "openrouter/~deepseek/deepseek-pro-latest",
       "gateway": "openrouter",
       "model_id": "~deepseek/deepseek-pro-latest",
@@ -33964,7 +34307,7 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 9.99e-08,
+      "input_price": 2.475e-07,
       "output_price": 4.4e-06,
       "capabilities": {
         "chat": true,
@@ -34543,6 +34886,47 @@
       "missing_since": null
     },
     {
+      "uid": "openrouter/~recursive/flint-latest:free",
+      "gateway": "openrouter",
+      "model_id": "~recursive/flint-latest:free",
+      "display_name": "Recursive: Flint Latest (free)",
+      "kind": "chat",
+      "size_b": null,
+      "size_label": "unknown",
+      "size_class": "unknown",
+      "context_length": 262144,
+      "context_class": "ultra",
+      "long_context": true,
+      "context_source": "api",
+      "is_free": true,
+      "free_kind": "zero_price",
+      "input_price": 0.0,
+      "output_price": 0.0,
+      "capabilities": {
+        "chat": true,
+        "json": true,
+        "tools": true,
+        "vision": false,
+        "coding": false,
+        "reasoning": false
+      },
+      "capability_source": "declared",
+      "categories": [
+        "general",
+        "extraction",
+        "agent",
+        "long_doc"
+      ],
+      "quality_hint": 35,
+      "intelligence_tier": 1,
+      "intelligence_label": "Basic",
+      "speed_hint": 29,
+      "status": "active",
+      "available": true,
+      "first_seen": "2026-12-03T07:31:56Z",
+      "missing_since": null
+    },
+    {
       "uid": "openrouter/~x-ai/grok-latest",
       "gateway": "openrouter",
       "model_id": "~x-ai/grok-latest",
@@ -34628,6 +35012,49 @@
       "missing_since": null
     },
     {
+      "uid": "openrouter/~z-ai/glm-flash-latest:tee",
+      "gateway": "openrouter",
+      "model_id": "~z-ai/glm-flash-latest:tee",
+      "display_name": "Z.ai: GLM Flash Latest (TEE)",
+      "kind": "chat",
+      "size_b": null,
+      "size_label": "unknown",
+      "size_class": "unknown",
+      "context_length": 1048576,
+      "context_class": "ultra",
+      "long_context": true,
+      "context_source": "api",
+      "is_free": false,
+      "free_kind": "paid",
+      "input_price": 8e-08,
+      "output_price": 5e-07,
+      "capabilities": {
+        "chat": true,
+        "json": true,
+        "tools": true,
+        "vision": true,
+        "coding": false,
+        "reasoning": false
+      },
+      "capability_source": "declared",
+      "categories": [
+        "general",
+        "vision",
+        "extraction",
+        "agent",
+        "long_doc",
+        "fast"
+      ],
+      "quality_hint": 35,
+      "intelligence_tier": 1,
+      "intelligence_label": "Basic",
+      "speed_hint": 29,
+      "status": "active",
+      "available": true,
+      "first_seen": "2026-12-03T07:31:56Z",
+      "missing_since": null
+    },
+    {
       "uid": "openrouter/~z-ai/glm-latest",
       "gateway": "openrouter",
       "model_id": "~z-ai/glm-latest",
@@ -34642,19 +35069,20 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 6.98e-08,
-      "output_price": 1.32e-06,
+      "input_price": 1.2e-06,
+      "output_price": 4e-06,
       "capabilities": {
         "chat": true,
         "json": true,
         "tools": true,
-        "vision": false,
+        "vision": true,
         "coding": false,
         "reasoning": false
       },
       "capability_source": "declared",
       "categories": [
         "general",
+        "vision",
         "extraction",
         "agent",
         "long_doc"
@@ -38344,35 +38772,39 @@
     }
   ],
   "last_refresh": {
-    "time": "2026-12-02T02:43:01Z",
+    "time": "2026-12-03T07:31:56Z",
     "gateways": {
       "openrouter": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 465,
-        "models_listed": 432,
-        "chat_models": 418,
-        "free_models": 11,
+        "latency_ms": 498,
+        "models_listed": 436,
+        "chat_models": 422,
+        "free_models": 13,
         "error": null,
-        "added_count": 2,
-        "removed_count": 6,
+        "added_count": 8,
+        "removed_count": 4,
         "added": [
-          "openrouter/amazon/ergo-1.0",
-          "openrouter/scaledown/toolcall:free"
+          "openrouter/deepseek/deepseek-v4.1-flash-1017:tee",
+          "openrouter/particle-ai/particle-1:free",
+          "openrouter/recursive/flint-v1.1:free",
+          "openrouter/z-ai/glm-5.3-flash:tee",
+          "openrouter/z-ai/glm-5.4",
+          "openrouter/~deepseek/deepseek-flash-latest:tee",
+          "openrouter/~recursive/flint-latest:free",
+          "openrouter/~z-ai/glm-flash-latest:tee"
         ],
         "removed": [
-          "openrouter/google/gemini-2.5-flash",
-          "openrouter/google/gemini-2.5-pro",
-          "openrouter/inclusionai/ling-3.2-flash",
-          "openrouter/openrouter/bodybuilder",
-          "openrouter/particle-ai/particle-1:free",
-          "openrouter/sao10k/l3.1-euryale-70b"
+          "openrouter/moonshotai/kimi-k2-0905",
+          "openrouter/recursive/flint-v1.0:free",
+          "openrouter/stepfun/step-5-preview",
+          "openrouter/upstage/solar-mini4"
         ]
       },
       "groq": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 68,
+        "latency_ms": 134,
         "models_listed": 11,
         "chat_models": 4,
         "free_models": 4,
@@ -38394,8 +38826,8 @@
       "gemini": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 105,
-        "models_listed": 65,
+        "latency_ms": 106,
+        "models_listed": 67,
         "chat_models": 26,
         "free_models": 22,
         "error": null,
@@ -38407,7 +38839,7 @@
       "mistral": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 754,
+        "latency_ms": 356,
         "models_listed": 51,
         "chat_models": 25,
         "free_models": 17,
@@ -38420,20 +38852,22 @@
       "nvidia": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 100,
-        "models_listed": 30,
-        "chat_models": 14,
-        "free_models": 14,
+        "latency_ms": 93,
+        "models_listed": 31,
+        "chat_models": 15,
+        "free_models": 15,
         "error": null,
-        "added_count": 0,
+        "added_count": 1,
         "removed_count": 0,
-        "added": [],
+        "added": [
+          "nvidia/thinkingmachines/inkling-2-small"
+        ],
         "removed": []
       },
       "together": {
         "status": "error",
         "http_status": 401,
-        "latency_ms": 53,
+        "latency_ms": 136,
         "models_listed": null,
         "chat_models": null,
         "free_models": null,
@@ -38451,7 +38885,7 @@
       "tokenharbor": {
         "status": "no_free_models",
         "http_status": 200,
-        "latency_ms": 949,
+        "latency_ms": 368,
         "models_listed": 92,
         "chat_models": 92,
         "free_models": 0,
@@ -38464,14 +38898,18 @@
       "fastrouter": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 319,
-        "models_listed": 294,
-        "chat_models": 236,
+        "latency_ms": 113,
+        "models_listed": 297,
+        "chat_models": 239,
         "free_models": 8,
         "error": null,
-        "added_count": 0,
+        "added_count": 3,
         "removed_count": 0,
-        "added": [],
+        "added": [
+          "fastrouter/tencent/hy4",
+          "fastrouter/tencent/hy4-flash",
+          "fastrouter/z-ai/glm-5.4"
+        ],
         "removed": []
       }
     },
@@ -38480,16 +38918,16 @@
     "skipped": 2
   },
   "summary": {
-    "total": 918,
-    "free_active": 79,
+    "total": 928,
+    "free_active": 82,
     "by_gateway": {
       "cerebras": 3,
       "fastrouter": 8,
       "gemini": 22,
       "groq": 4,
       "mistral": 17,
-      "nvidia": 14,
-      "openrouter": 11,
+      "nvidia": 15,
+      "openrouter": 13,
       "tokenharbor": 0
     }
   }
