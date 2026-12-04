@@ -1,6 +1,6 @@
 # Free LLM models: decision tables
 
-Updated **2026-12-03T07:31:56Z** | source: **live** | table format v3 | **82** free models on **7** gateways
+Updated **2026-12-04T07:58:21Z** | source: **live** | table format v3 | **82** free models on **7** gateways
 
 > Generated file. Do not edit by hand: it is rebuilt after every registry refresh. Grouped, colour-coded decision table: [models.csv](models.csv) (view on GitHub) and [models.xlsx](models.xlsx) (download, real colours + filters).
 
@@ -171,16 +171,16 @@ Legend: ✅ declared by the gateway | ✅~ inferred from the name (not declared)
 
 | Gateway | Status | HTTP | Free models | Added | Removed | Error |
 |---|---|---:|---:|---:|---:|---|
-| openrouter | ok | 200 | 13 | 8 | 4 |  |
+| openrouter | ok | 200 | 13 | 1 | 1 |  |
 | groq | ok | 200 | 4 | 0 | 0 |  |
 | cerebras | skipped | – | – | – | – | API key not configured |
 | gemini | ok | 200 | 22 | 0 | 0 |  |
 | mistral | ok | 200 | 17 | 0 | 0 |  |
-| nvidia | ok | 200 | 15 | 1 | 0 |  |
+| nvidia | ok | 200 | 15 | 0 | 0 |  |
 | together | error | 401 | – | – | – | Client error '401 Unauthorized' for url 'https://api.together.xyz/v1/m |
 | fireworks | skipped | – | – | – | – | API key not configured |
-| tokenharbor | no_free_models | 200 | 0 | 0 | 0 |  |
-| fastrouter | ok | 200 | 8 | 3 | 0 |  |
+| tokenharbor | no_free_models | 200 | 0 | 2 | 0 |  |
+| fastrouter | ok | 200 | 8 | 0 | 0 |  |
 
 Full history: [refresh_log.jsonl](refresh_log.jsonl).
 
