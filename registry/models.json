@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "source": "live",
-  "updated_at": "2026-12-05T07:53:25Z",
+  "updated_at": "2026-12-05T20:33:58Z",
   "gateways": {
     "openrouter": {
       "base_url": "https://openrouter.ai/api/v1",
@@ -13013,6 +13013,46 @@
       "missing_since": null
     },
     {
+      "uid": "nvidia/perplexity-ai/pplx-decider-v1.3",
+      "gateway": "nvidia",
+      "model_id": "perplexity-ai/pplx-decider-v1.3",
+      "display_name": "perplexity-ai/pplx-decider-v1.3",
+      "kind": "chat",
+      "size_b": null,
+      "size_label": "unknown",
+      "size_class": "unknown",
+      "context_length": null,
+      "context_class": "unknown",
+      "long_context": false,
+      "context_source": "unknown",
+      "is_free": true,
+      "free_kind": "free_tier",
+      "input_price": null,
+      "output_price": null,
+      "capabilities": {
+        "chat": true,
+        "json": true,
+        "tools": true,
+        "vision": false,
+        "coding": false,
+        "reasoning": false
+      },
+      "capability_source": "inferred",
+      "categories": [
+        "general",
+        "extraction",
+        "agent"
+      ],
+      "quality_hint": 35,
+      "intelligence_tier": 1,
+      "intelligence_label": "Basic",
+      "speed_hint": 34,
+      "status": "active",
+      "available": true,
+      "first_seen": "2026-12-05T20:33:58Z",
+      "missing_since": null
+    },
+    {
       "uid": "nvidia/poolside/laguna-xs-2.1",
       "gateway": "nvidia",
       "model_id": "poolside/laguna-xs-2.1",
@@ -15360,8 +15400,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 2.59e-07,
-      "output_price": 8e-07,
+      "input_price": 2.8e-07,
+      "output_price": 4.2e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -15617,8 +15657,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 3.9222e-07,
-      "output_price": 1.5568e-06,
+      "input_price": 8.9e-07,
+      "output_price": 1.5069e-06,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -18951,8 +18991,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 1.5e-07,
-      "output_price": 6e-07,
+      "input_price": 7.5e-08,
+      "output_price": 3e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -19187,10 +19227,10 @@
       "intelligence_tier": 3,
       "intelligence_label": "Good",
       "speed_hint": 29,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-12-05T20:33:58Z"
     },
     {
       "uid": "openrouter/mistralai/ministral-14b-2512",
@@ -19399,10 +19439,10 @@
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 29,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-12-05T20:33:58Z"
     },
     {
       "uid": "openrouter/mistralai/mistral-large-2407",
@@ -19441,10 +19481,10 @@
       "intelligence_tier": 4,
       "intelligence_label": "Strong",
       "speed_hint": 29,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-12-05T20:33:58Z"
     },
     {
       "uid": "openrouter/mistralai/mistral-large-2512",
@@ -19737,10 +19777,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 29,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-12-05T20:33:58Z"
     },
     {
       "uid": "openrouter/mistralai/mistral-small-24b-instruct-2501",
@@ -19990,10 +20030,10 @@
       "intelligence_tier": 5,
       "intelligence_label": "Top",
       "speed_hint": 5,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-12-05T20:33:58Z"
     },
     {
       "uid": "openrouter/mistralai/pixtral-large-2502",
@@ -21116,10 +21156,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 29,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-12-05T20:33:58Z"
     },
     {
       "uid": "openrouter/openai/gpt-3.5-turbo-16k",
@@ -21157,10 +21197,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 29,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-12-05T20:33:58Z"
     },
     {
       "uid": "openrouter/openai/gpt-4",
@@ -21197,10 +21237,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 29,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-12-05T20:33:58Z"
     },
     {
       "uid": "openrouter/openai/gpt-4.1",
@@ -24292,8 +24332,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 1.7e-07,
-      "output_price": 3.6e-07,
+      "input_price": 3e-08,
+      "output_price": 1.3e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -26010,8 +26050,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 8.5e-08,
-      "output_price": 1.25e-07,
+      "input_price": 8.4e-08,
+      "output_price": 1.24e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -26227,8 +26267,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 1.14e-07,
-      "output_price": 8.56e-07,
+      "input_price": 1.01e-07,
+      "output_price": 7.55e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -27898,8 +27938,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 1.32e-07,
-      "output_price": 5.28e-07,
+      "input_price": 8.25e-08,
+      "output_price": 3.3e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -27939,8 +27979,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 8.34e-07,
-      "output_price": 2.501e-06,
+      "input_price": 4.17e-07,
+      "output_price": 1.2505e-06,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -28024,8 +28064,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 8.34e-07,
-      "output_price": 2.501e-06,
+      "input_price": 7.506e-07,
+      "output_price": 2.2509e-06,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -34981,31 +35021,34 @@
     }
   ],
   "last_refresh": {
-    "time": "2026-12-05T07:53:25Z",
+    "time": "2026-12-05T20:33:58Z",
     "gateways": {
       "openrouter": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 432,
-        "models_listed": 436,
-        "chat_models": 422,
+        "latency_ms": 875,
+        "models_listed": 428,
+        "chat_models": 414,
         "free_models": 14,
         "error": null,
-        "added_count": 1,
-        "removed_count": 3,
-        "added": [
-          "openrouter/stealth/tinsel-alpha"
-        ],
+        "added_count": 0,
+        "removed_count": 8,
+        "added": [],
         "removed": [
-          "openrouter/anthracite-org/magnum-v4-72b",
-          "openrouter/mancer/weaver",
-          "openrouter/undi95/remm-slerp-l2-13b"
+          "openrouter/mistralai/devstral-2512",
+          "openrouter/mistralai/mistral-large",
+          "openrouter/mistralai/mistral-large-2407",
+          "openrouter/mistralai/mistral-saba",
+          "openrouter/mistralai/mixtral-8x22b-instruct",
+          "openrouter/openai/gpt-3.5-turbo-0613",
+          "openrouter/openai/gpt-3.5-turbo-16k",
+          "openrouter/openai/gpt-4"
         ]
       },
       "groq": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 123,
+        "latency_ms": 209,
         "models_listed": 11,
         "chat_models": 4,
         "free_models": 4,
@@ -35027,7 +35070,7 @@
       "gemini": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 107,
+        "latency_ms": 122,
         "models_listed": 67,
         "chat_models": 26,
         "free_models": 22,
@@ -35040,7 +35083,7 @@
       "mistral": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 737,
+        "latency_ms": 290,
         "models_listed": 51,
         "chat_models": 25,
         "free_models": 17,
@@ -35053,20 +35096,22 @@
       "nvidia": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 122,
-        "models_listed": 31,
-        "chat_models": 15,
-        "free_models": 15,
+        "latency_ms": 199,
+        "models_listed": 32,
+        "chat_models": 16,
+        "free_models": 16,
         "error": null,
-        "added_count": 0,
+        "added_count": 1,
         "removed_count": 0,
-        "added": [],
+        "added": [
+          "nvidia/perplexity-ai/pplx-decider-v1.3"
+        ],
         "removed": []
       },
       "together": {
         "status": "error",
         "http_status": 401,
-        "latency_ms": 84,
+        "latency_ms": 154,
         "models_listed": null,
         "chat_models": null,
         "free_models": null,
@@ -35084,7 +35129,7 @@
       "tokenharbor": {
         "status": "no_free_models",
         "http_status": 200,
-        "latency_ms": 456,
+        "latency_ms": 613,
         "models_listed": 94,
         "chat_models": 94,
         "free_models": 0,
@@ -35097,7 +35142,7 @@
       "fastrouter": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 198,
+        "latency_ms": 244,
         "models_listed": 297,
         "chat_models": 239,
         "free_models": 8,
@@ -35113,15 +35158,15 @@
     "skipped": 2
   },
   "summary": {
-    "total": 835,
-    "free_active": 83,
+    "total": 836,
+    "free_active": 84,
     "by_gateway": {
       "cerebras": 3,
       "fastrouter": 8,
       "gemini": 22,
       "groq": 4,
       "mistral": 17,
-      "nvidia": 15,
+      "nvidia": 16,
       "openrouter": 14,
       "tokenharbor": 0
     }
