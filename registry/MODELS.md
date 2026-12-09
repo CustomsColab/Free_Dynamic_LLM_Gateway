@@ -1,6 +1,6 @@
 # Free LLM models: decision tables
 
-Updated **2026-12-08T18:35:26Z** | source: **live** | table format v3 | **83** free models on **7** gateways
+Updated **2026-12-09T11:31:45Z** | source: **live** | table format v3 | **84** free models on **7** gateways
 
 > Generated file. Do not edit by hand: it is rebuilt after every registry refresh. Grouped, colour-coded decision table: [models.csv](models.csv) (view on GitHub) and [models.xlsx](models.xlsx) (download, real colours + filters).
 
@@ -12,7 +12,7 @@ Updated **2026-12-08T18:35:26Z** | source: **live** | table format v3 | **83** f
 | **long** | 32K - 200K | ~25K-150K words | long reports, contracts, notices, big code files, many RAG chunks | Task `long_doc` picks from here. Send only what you need: quality drops near the limit | 12 |
 | **medium** | 8K - 32K | ~6K-25K words | RAG answers with a few chunks, one document, code review | Good default for most apps | 3 |
 | **short** | up to 8K | up to ~6K words | chat, classification, SQL/JSON generation, short Q&A | Fastest and cheapest on quota. Use task `fast` | 1 |
-| **unknown** | not reported | ? | treat as short until tested | The gateway does not report context length and no safe default is known | 17 |
+| **unknown** | not reported | ? | treat as short until tested | The gateway does not report context length and no safe default is known | 18 |
 
 Rule of thumb: 1 token is about 4 characters, or 0.75 English words. Your app can leave this decision to the router: it estimates the prompt size and skips models whose context is too small (`auto_context`, on by default).
 
@@ -25,7 +25,7 @@ Rule of thumb: 1 token is about 4 characters, or 0.75 English words. Your app ca
 | gemini | 20 | – | – | – | 2 | **22** |
 | groq | – | 3 | – | 1 | – | **4** |
 | mistral | 13 | 2 | 2 | – | – | **17** |
-| nvidia | 1 | – | – | – | 15 | **16** |
+| nvidia | 1 | – | – | – | 16 | **17** |
 | openrouter | 12 | 1 | – | – | – | **13** |
 
 Free models by **intelligence** and context class (pick the row you need, then the context you need):
@@ -36,7 +36,7 @@ Free models by **intelligence** and context class (pick the row you need, then t
 | ★★★★☆ Strong | 12 | 1 | 1 | – | 6 | **20** |
 | ★★★☆☆ Good | 19 | 3 | – | – | 5 | **27** |
 | ★★☆☆☆ Fair | 7 | 1 | – | 1 | 1 | **10** |
-| ★☆☆☆☆ Basic | 9 | 3 | 2 | – | 3 | **17** |
+| ★☆☆☆☆ Basic | 9 | 3 | 2 | – | 4 | **18** |
 
 ## 3. Best picks per task
 
@@ -146,7 +146,7 @@ Legend: ✅ declared by the gateway | ✅~ inferred from the name (not declared)
 |---|---|---:|---:|:-:|:-:|:-:|:-:|:-:|---|---:|---|---|
 | groq | `allam-2-7b` | 7B | 4K | ✅~ | ✅~ | – | – | – | ★★☆☆☆ Fair (53) | 87 | free tier | extraction, agent, fast |
 
-### Unknown context (not reported), 17 models
+### Unknown context (not reported), 18 models
 
 | Gateway | Model | Size | Context | Tools | JSON | Vision | Code | Reasoning | Intelligence | Speed | Free type | Best for |
 |---|---|---:|---:|:-:|:-:|:-:|:-:|:-:|---|---:|---|---|
@@ -166,22 +166,23 @@ Legend: ✅ declared by the gateway | ✅~ inferred from the name (not declared)
 | nvidia | `google/gemma-3-4b-it` | 4B | ? | – | ✅~ | ✅~ | – | – | ★★☆☆☆ Fair (45) | 53 | free tier | vision, fast |
 | nvidia | `nvidia/nemotron-3.5-bolt-e4b` | unknown | ? | ✅~ | ✅~ | – | – | ✅~ | ★☆☆☆☆ Basic (40) | 34 | free tier | reasoning, extraction, agent |
 | nvidia | `perplexity-ai/pplx-decider-v1.3` | unknown | ? | ✅~ | ✅~ | – | – | – | ★☆☆☆☆ Basic (35) | 34 | free tier | extraction, agent |
+| nvidia | `thinkingmachines/inkling-2-mini` | unknown | ? | ✅~ | ✅~ | – | – | – | ★☆☆☆☆ Basic (35) | 34 | free tier | extraction, agent, fast |
 | nvidia | `thinkingmachines/inkling-2-small` | unknown | ? | ✅~ | ✅~ | – | – | – | ★☆☆☆☆ Basic (35) | 34 | free tier | extraction, agent, fast |
 
 ## 5. Last refresh: gateway health
 
 | Gateway | Status | HTTP | Free models | Added | Removed | Error |
 |---|---|---:|---:|---:|---:|---|
-| openrouter | ok | 200 | 13 | 7 | 2 |  |
+| openrouter | ok | 200 | 13 | 0 | 1 |  |
 | groq | ok | 200 | 4 | 0 | 0 |  |
 | cerebras | skipped | – | – | – | – | API key not configured |
 | gemini | ok | 200 | 22 | 0 | 0 |  |
 | mistral | ok | 200 | 17 | 0 | 0 |  |
-| nvidia | ok | 200 | 16 | 0 | 0 |  |
+| nvidia | ok | 200 | 17 | 1 | 0 |  |
 | together | error | 401 | – | – | – | Client error '401 Unauthorized' for url 'https://api.together.xyz/v1/m |
 | fireworks | skipped | – | – | – | – | API key not configured |
 | tokenharbor | no_free_models | 200 | 0 | 0 | 0 |  |
-| fastrouter | ok | 200 | 8 | 2 | 0 |  |
+| fastrouter | ok | 200 | 8 | 0 | 0 |  |
 
 Full history: [refresh_log.jsonl](refresh_log.jsonl).
 
