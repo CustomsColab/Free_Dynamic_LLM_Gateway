@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "source": "live",
-  "updated_at": "2026-12-10T03:10:29Z",
+  "updated_at": "2026-12-10T22:53:09Z",
   "gateways": {
     "openrouter": {
       "base_url": "https://openrouter.ai/api/v1",
@@ -2093,6 +2093,82 @@
       "status": "active",
       "available": true,
       "first_seen": "2026-10-28T12:59:56Z",
+      "missing_since": null
+    },
+    {
+      "uid": "fastrouter/elevenlabs/scribe-v2",
+      "gateway": "fastrouter",
+      "model_id": "elevenlabs/scribe-v2",
+      "display_name": "ElevenLabs: Scribe v2",
+      "kind": "chat",
+      "size_b": null,
+      "size_label": "unknown",
+      "size_class": "unknown",
+      "context_length": 4096,
+      "context_class": "short",
+      "long_context": false,
+      "context_source": "api",
+      "is_free": false,
+      "free_kind": "paid",
+      "input_price": null,
+      "output_price": null,
+      "capabilities": {
+        "chat": true,
+        "json": false,
+        "tools": false,
+        "vision": false,
+        "coding": false,
+        "reasoning": false
+      },
+      "capability_source": "declared",
+      "categories": [
+        "general"
+      ],
+      "quality_hint": 35,
+      "intelligence_tier": 1,
+      "intelligence_label": "Basic",
+      "speed_hint": 39,
+      "status": "active",
+      "available": true,
+      "first_seen": "2026-12-10T22:53:09Z",
+      "missing_since": null
+    },
+    {
+      "uid": "fastrouter/elevenlabs/scribe-v3",
+      "gateway": "fastrouter",
+      "model_id": "elevenlabs/scribe-v3",
+      "display_name": "ElevenLabs: Scribe v3",
+      "kind": "chat",
+      "size_b": null,
+      "size_label": "unknown",
+      "size_class": "unknown",
+      "context_length": 4096,
+      "context_class": "short",
+      "long_context": false,
+      "context_source": "api",
+      "is_free": false,
+      "free_kind": "paid",
+      "input_price": null,
+      "output_price": null,
+      "capabilities": {
+        "chat": true,
+        "json": false,
+        "tools": false,
+        "vision": false,
+        "coding": false,
+        "reasoning": false
+      },
+      "capability_source": "declared",
+      "categories": [
+        "general"
+      ],
+      "quality_hint": 35,
+      "intelligence_tier": 1,
+      "intelligence_label": "Basic",
+      "speed_hint": 39,
+      "status": "active",
+      "available": true,
+      "first_seen": "2026-12-10T22:53:09Z",
       "missing_since": null
     },
     {
@@ -14845,48 +14921,6 @@
       "missing_since": null
     },
     {
-      "uid": "openrouter/baidu/ernie-5.5-flash-preview:free",
-      "gateway": "openrouter",
-      "model_id": "baidu/ernie-5.5-flash-preview:free",
-      "display_name": "Baidu: ERNIE-5.5-Flash-Preview (free)",
-      "kind": "chat",
-      "size_b": null,
-      "size_label": "unknown",
-      "size_class": "unknown",
-      "context_length": 1024000,
-      "context_class": "ultra",
-      "long_context": true,
-      "context_source": "api",
-      "is_free": true,
-      "free_kind": "zero_price",
-      "input_price": 0.0,
-      "output_price": 0.0,
-      "capabilities": {
-        "chat": true,
-        "json": true,
-        "tools": true,
-        "vision": false,
-        "coding": false,
-        "reasoning": false
-      },
-      "capability_source": "declared",
-      "categories": [
-        "general",
-        "extraction",
-        "agent",
-        "long_doc",
-        "fast"
-      ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
-      "speed_hint": 29,
-      "status": "missing",
-      "available": false,
-      "first_seen": "2026-11-11T19:39:20Z",
-      "missing_since": "2026-12-07T08:21:15Z"
-    },
-    {
       "uid": "openrouter/baidu/ernie-light-dt-1.0-intl",
       "gateway": "openrouter",
       "model_id": "baidu/ernie-light-dt-1.0-intl",
@@ -15827,8 +15861,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 5.2404e-07,
-      "output_price": 1.5639e-06,
+      "input_price": 6.0347e-07,
+      "output_price": 1.5157e-06,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -15869,8 +15903,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 1.294e-07,
-      "output_price": 4.4e-06,
+      "input_price": 5.5e-07,
+      "output_price": 2e-06,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -15955,8 +15989,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 2e-08,
-      "output_price": 2e-07,
+      "input_price": 4.5e-08,
+      "output_price": 2.5e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -17712,8 +17746,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 4.455e-08,
-      "output_price": 1.6335e-07,
+      "input_price": 3.2878e-08,
+      "output_price": 1.20553e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -17796,7 +17830,7 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 4.98e-08,
+      "input_price": 4.33e-08,
       "output_price": 1.59e-07,
       "capabilities": {
         "chat": true,
@@ -17838,8 +17872,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 1e-07,
-      "output_price": 3.4e-07,
+      "input_price": 2e-07,
+      "output_price": 4e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -17922,7 +17956,7 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 1.104e-07,
+      "input_price": 9.6e-08,
       "output_price": 2.96e-07,
       "capabilities": {
         "chat": true,
@@ -19333,8 +19367,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 1.5e-07,
-      "output_price": 6e-07,
+      "input_price": 7.5e-08,
+      "output_price": 3e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -24785,10 +24819,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 29,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-11-13T06:50:22Z",
-      "missing_since": null
+      "missing_since": "2026-12-10T22:53:09Z"
     },
     {
       "uid": "openrouter/perceptron/perceptron-mk1",
@@ -25936,7 +25970,7 @@
       "is_free": false,
       "free_kind": "paid",
       "input_price": 1.8e-07,
-      "output_price": 1.725e-06,
+      "output_price": 1.5e-06,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -26021,8 +26055,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 5e-07,
-      "output_price": 3.6e-06,
+      "input_price": 4.5e-07,
+      "output_price": 3e-06,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -26064,8 +26098,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 8.5e-08,
-      "output_price": 1.25e-07,
+      "input_price": 8.3e-08,
+      "output_price": 1.22e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -26324,8 +26358,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 1.17e-07,
-      "output_price": 8.75e-07,
+      "input_price": 1.2e-07,
+      "output_price": 9e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -26755,7 +26789,7 @@
       "is_free": false,
       "free_kind": "paid",
       "input_price": 3.4e-08,
-      "output_price": 1.44e-06,
+      "output_price": 1.25e-06,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -27997,8 +28031,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 1.32e-07,
-      "output_price": 5.28e-07,
+      "input_price": 8.25e-08,
+      "output_price": 3.3e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -30571,8 +30605,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 1.294e-07,
-      "output_price": 4.4e-06,
+      "input_price": 1.386e-07,
+      "output_price": 4.158e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -30869,8 +30903,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 1.453e-07,
-      "output_price": 1.22894e-05,
+      "input_price": 1.92e-07,
+      "output_price": 1.59e-05,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -34553,6 +34587,45 @@
       "missing_since": null
     },
     {
+      "uid": "tokenharbor/muse-ember-1.1",
+      "gateway": "tokenharbor",
+      "model_id": "muse-ember-1.1",
+      "display_name": "muse-ember-1.1",
+      "kind": "chat",
+      "size_b": null,
+      "size_label": "unknown",
+      "size_class": "unknown",
+      "context_length": 1048576,
+      "context_class": "ultra",
+      "long_context": true,
+      "context_source": "api",
+      "is_free": false,
+      "free_kind": "paid",
+      "input_price": null,
+      "output_price": null,
+      "capabilities": {
+        "chat": true,
+        "json": false,
+        "tools": false,
+        "vision": false,
+        "coding": false,
+        "reasoning": false
+      },
+      "capability_source": "inferred",
+      "categories": [
+        "general",
+        "long_doc"
+      ],
+      "quality_hint": 35,
+      "intelligence_tier": 1,
+      "intelligence_label": "Basic",
+      "speed_hint": 29,
+      "status": "active",
+      "available": true,
+      "first_seen": "2026-12-10T22:53:09Z",
+      "missing_since": null
+    },
+    {
       "uid": "tokenharbor/muse-spark-1-3",
       "gateway": "tokenharbor",
       "model_id": "muse-spark-1-3",
@@ -35164,25 +35237,27 @@
     }
   ],
   "last_refresh": {
-    "time": "2026-12-10T03:10:29Z",
+    "time": "2026-12-10T22:53:09Z",
     "gateways": {
       "openrouter": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 595,
-        "models_listed": 439,
-        "chat_models": 423,
-        "free_models": 13,
+        "latency_ms": 394,
+        "models_listed": 438,
+        "chat_models": 422,
+        "free_models": 12,
         "error": null,
         "added_count": 0,
-        "removed_count": 0,
+        "removed_count": 1,
         "added": [],
-        "removed": []
+        "removed": [
+          "openrouter/particle-ai/particle-1:free"
+        ]
       },
       "groq": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 209,
+        "latency_ms": 93,
         "models_listed": 11,
         "chat_models": 4,
         "free_models": 4,
@@ -35204,8 +35279,8 @@
       "gemini": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 155,
-        "models_listed": 68,
+        "latency_ms": 103,
+        "models_listed": 70,
         "chat_models": 26,
         "free_models": 22,
         "error": null,
@@ -35217,7 +35292,7 @@
       "mistral": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 322,
+        "latency_ms": 225,
         "models_listed": 51,
         "chat_models": 25,
         "free_models": 17,
@@ -35230,7 +35305,7 @@
       "nvidia": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 182,
+        "latency_ms": 15,
         "models_listed": 33,
         "chat_models": 17,
         "free_models": 17,
@@ -35243,7 +35318,7 @@
       "together": {
         "status": "error",
         "http_status": 401,
-        "latency_ms": 157,
+        "latency_ms": 110,
         "models_listed": null,
         "chat_models": null,
         "free_models": null,
@@ -35261,27 +35336,32 @@
       "tokenharbor": {
         "status": "no_free_models",
         "http_status": 200,
-        "latency_ms": 658,
-        "models_listed": 95,
-        "chat_models": 95,
+        "latency_ms": 676,
+        "models_listed": 96,
+        "chat_models": 96,
         "free_models": 0,
         "error": null,
-        "added_count": 0,
+        "added_count": 1,
         "removed_count": 0,
-        "added": [],
+        "added": [
+          "tokenharbor/muse-ember-1.1"
+        ],
         "removed": []
       },
       "fastrouter": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 285,
-        "models_listed": 300,
-        "chat_models": 241,
+        "latency_ms": 198,
+        "models_listed": 302,
+        "chat_models": 243,
         "free_models": 8,
         "error": null,
-        "added_count": 0,
+        "added_count": 2,
         "removed_count": 0,
-        "added": [],
+        "added": [
+          "fastrouter/elevenlabs/scribe-v2",
+          "fastrouter/elevenlabs/scribe-v3"
+        ],
         "removed": []
       }
     },
@@ -35290,8 +35370,8 @@
     "skipped": 2
   },
   "summary": {
-    "total": 839,
-    "free_active": 84,
+    "total": 841,
+    "free_active": 83,
     "by_gateway": {
       "cerebras": 3,
       "fastrouter": 8,
@@ -35299,7 +35379,7 @@
       "groq": 4,
       "mistral": 17,
       "nvidia": 17,
-      "openrouter": 13,
+      "openrouter": 12,
       "tokenharbor": 0
     }
   }
