@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "source": "live",
-  "updated_at": "2026-12-13T04:32:06Z",
+  "updated_at": "2026-12-13T21:44:30Z",
   "gateways": {
     "openrouter": {
       "base_url": "https://openrouter.ai/api/v1",
@@ -15904,8 +15904,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 5e-08,
-      "output_price": 4.8e-07,
+      "input_price": 1.4e-07,
+      "output_price": 4.2e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -18867,8 +18867,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 3e-07,
-      "output_price": 1.2e-06,
+      "input_price": 1.3e-07,
+      "output_price": 9e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -19326,8 +19326,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 1.5e-07,
-      "output_price": 6e-07,
+      "input_price": 7.5e-08,
+      "output_price": 3e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -21013,8 +21013,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 5e-08,
-      "output_price": 1.6e-07,
+      "input_price": 2e-08,
+      "output_price": 9e-08,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -26098,8 +26098,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 4.5e-07,
-      "output_price": 3e-06,
+      "input_price": 6e-07,
+      "output_price": 3.6e-06,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -26745,8 +26745,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 6e-08,
-      "output_price": 1.96e-06,
+      "input_price": 4e-08,
+      "output_price": 1.35e-06,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -30863,8 +30863,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 2.403e-07,
-      "output_price": 8.1523e-06,
+      "input_price": 2.53e-07,
+      "output_price": 8.1e-06,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -31200,7 +31200,7 @@
       "is_free": false,
       "free_kind": "paid",
       "input_price": 3.56e-08,
-      "output_price": 7.84e-08,
+      "output_price": 8.15e-08,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -35273,12 +35273,12 @@
     }
   ],
   "last_refresh": {
-    "time": "2026-12-13T04:32:06Z",
+    "time": "2026-12-13T21:44:30Z",
     "gateways": {
       "openrouter": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 668,
+        "latency_ms": 475,
         "models_listed": 434,
         "chat_models": 419,
         "free_models": 12,
@@ -35291,7 +35291,7 @@
       "groq": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 133,
+        "latency_ms": 145,
         "models_listed": 11,
         "chat_models": 4,
         "free_models": 4,
@@ -35313,7 +35313,7 @@
       "gemini": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 154,
+        "latency_ms": 120,
         "models_listed": 70,
         "chat_models": 26,
         "free_models": 22,
@@ -35326,7 +35326,7 @@
       "mistral": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 400,
+        "latency_ms": 437,
         "models_listed": 51,
         "chat_models": 25,
         "free_models": 17,
@@ -35339,7 +35339,7 @@
       "nvidia": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 44,
+        "latency_ms": 93,
         "models_listed": 33,
         "chat_models": 17,
         "free_models": 17,
@@ -35352,7 +35352,7 @@
       "together": {
         "status": "error",
         "http_status": 401,
-        "latency_ms": 123,
+        "latency_ms": 307,
         "models_listed": null,
         "chat_models": null,
         "free_models": null,
@@ -35370,7 +35370,7 @@
       "tokenharbor": {
         "status": "no_free_models",
         "http_status": 200,
-        "latency_ms": 303,
+        "latency_ms": 499,
         "models_listed": 99,
         "chat_models": 99,
         "free_models": 0,
@@ -35383,7 +35383,7 @@
       "fastrouter": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 86,
+        "latency_ms": 241,
         "models_listed": 302,
         "chat_models": 243,
         "free_models": 8,
