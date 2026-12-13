@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "source": "live",
-  "updated_at": "2026-12-12T09:39:05Z",
+  "updated_at": "2026-12-13T04:32:06Z",
   "gateways": {
     "openrouter": {
       "base_url": "https://openrouter.ai/api/v1",
@@ -13720,8 +13720,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 7.65e-07,
-      "output_price": 2.385e-06,
+      "input_price": 6.375e-07,
+      "output_price": 1.9875e-06,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -20388,8 +20388,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 1.92e-07,
-      "output_price": 1.59e-05,
+      "input_price": 1.5e-06,
+      "output_price": 7.5e-06,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -25796,8 +25796,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 2.1e-07,
-      "output_price": 1.9e-06,
+      "input_price": 2e-07,
+      "output_price": 8.8e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -26745,8 +26745,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 4e-08,
-      "output_price": 1.35e-06,
+      "input_price": 6e-08,
+      "output_price": 1.96e-06,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -27133,8 +27133,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 3.9e-08,
-      "output_price": 2.9e-07,
+      "input_price": 2.9e-08,
+      "output_price": 1.75e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -28142,47 +28142,6 @@
       "available": true,
       "first_seen": "2026-11-16T22:09:28Z",
       "missing_since": null
-    },
-    {
-      "uid": "openrouter/tencent/hy4-preview",
-      "gateway": "openrouter",
-      "model_id": "tencent/hy4-preview",
-      "display_name": "Tencent: Hy4 preview",
-      "kind": "chat",
-      "size_b": null,
-      "size_label": "unknown",
-      "size_class": "unknown",
-      "context_length": 1048576,
-      "context_class": "ultra",
-      "long_context": true,
-      "context_source": "api",
-      "is_free": false,
-      "free_kind": "paid",
-      "input_price": 8.34e-07,
-      "output_price": 2.501e-06,
-      "capabilities": {
-        "chat": true,
-        "json": true,
-        "tools": true,
-        "vision": false,
-        "coding": false,
-        "reasoning": false
-      },
-      "capability_source": "declared",
-      "categories": [
-        "general",
-        "extraction",
-        "agent",
-        "long_doc"
-      ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
-      "speed_hint": 29,
-      "status": "missing",
-      "available": false,
-      "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": "2026-12-09T11:31:45Z"
     },
     {
       "uid": "openrouter/thedrummer/cydonia-24b-v4.1",
@@ -29580,8 +29539,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 4e-07,
-      "output_price": 1.75e-06,
+      "input_price": 6e-07,
+      "output_price": 2.2e-06,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -29834,8 +29793,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 7e-09,
-      "output_price": 5.8e-06,
+      "input_price": 6.2e-07,
+      "output_price": 2.42e-06,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -35314,28 +35273,25 @@
     }
   ],
   "last_refresh": {
-    "time": "2026-12-12T09:39:05Z",
+    "time": "2026-12-13T04:32:06Z",
     "gateways": {
       "openrouter": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 289,
+        "latency_ms": 668,
         "models_listed": 434,
         "chat_models": 419,
         "free_models": 12,
         "error": null,
-        "added_count": 2,
+        "added_count": 0,
         "removed_count": 0,
-        "added": [
-          "openrouter/openai/gpt-6.3-astra",
-          "openrouter/openai/gpt-6.3-astra:batch"
-        ],
+        "added": [],
         "removed": []
       },
       "groq": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 70,
+        "latency_ms": 133,
         "models_listed": 11,
         "chat_models": 4,
         "free_models": 4,
@@ -35357,7 +35313,7 @@
       "gemini": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 165,
+        "latency_ms": 154,
         "models_listed": 70,
         "chat_models": 26,
         "free_models": 22,
@@ -35370,7 +35326,7 @@
       "mistral": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 606,
+        "latency_ms": 400,
         "models_listed": 51,
         "chat_models": 25,
         "free_models": 17,
@@ -35383,7 +35339,7 @@
       "nvidia": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 77,
+        "latency_ms": 44,
         "models_listed": 33,
         "chat_models": 17,
         "free_models": 17,
@@ -35396,7 +35352,7 @@
       "together": {
         "status": "error",
         "http_status": 401,
-        "latency_ms": 68,
+        "latency_ms": 123,
         "models_listed": null,
         "chat_models": null,
         "free_models": null,
@@ -35414,23 +35370,20 @@
       "tokenharbor": {
         "status": "no_free_models",
         "http_status": 200,
-        "latency_ms": 458,
+        "latency_ms": 303,
         "models_listed": 99,
         "chat_models": 99,
         "free_models": 0,
         "error": null,
-        "added_count": 2,
+        "added_count": 0,
         "removed_count": 0,
-        "added": [
-          "tokenharbor/gpt-6.3-astra",
-          "tokenharbor/gpt-6.3-astra-fast"
-        ],
+        "added": [],
         "removed": []
       },
       "fastrouter": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 237,
+        "latency_ms": 86,
         "models_listed": 302,
         "chat_models": 243,
         "free_models": 8,
@@ -35446,7 +35399,7 @@
     "skipped": 2
   },
   "summary": {
-    "total": 843,
+    "total": 842,
     "free_active": 83,
     "by_gateway": {
       "cerebras": 3,
