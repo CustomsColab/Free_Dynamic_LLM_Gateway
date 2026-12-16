@@ -43,48 +43,50 @@ Rank,Model,Intelligence,Tier (1-5),Size,Gateway,Gateway model id,Context class,C
 34,gemini-4-hydrogen,🔵 Good,3,unknown,gemini,gemini-4-hydrogen,🔵 Ultra (>200K),1048576,Text + Vision,Yes~,Yes~,No,No,49,Free tier,"vision, extraction, agent, long_doc",1
 35,gemini-4-neon,🔵 Good,3,unknown,gemini,gemini-4-neon,🔵 Ultra (>200K),1048576,Text + Vision,Yes~,Yes~,No,No,49,Free tier,"vision, extraction, agent, long_doc",1
 36,gemini-decision-1,🔵 Good,3,unknown,gemini,gemini-decision-1,🔵 Ultra (>200K),1048576,Text + Vision,Yes~,Yes~,No,No,49,Free tier,"vision, extraction, agent, long_doc",1
-37,laguna-xs-2.1,🔵 Good,3,unknown,nvidia,poolside/laguna-xs-2.1,⚪ Unknown,,Text,Yes~,Yes~,No,Yes~,34,Free tier,"extraction, agent, coding",1
-38,gemini-2.5-flash-lite,🔵 Good,3,unknown,gemini,gemini-2.5-flash-lite,🔵 Ultra (>200K),1048576,Text + Vision,Yes~,Yes~,Yes~,No,49,Free tier,"reasoning, vision, extraction, agent, long_doc, fast",1
-39,starcoder2-15b,🔵 Good,3,15B,nvidia,bigcode/starcoder2-15b,⚪ Unknown,,Text,Yes~,Yes~,No,Yes~,38,Free tier,"extraction, agent, coding",1
-40,ministral-14b-2512,🔵 Good,3,14B,mistral,ministral-14b-2512,🔵 Ultra (>200K),262144,Text + Vision,Yes,Yes,No,No,49,Free tier,"vision, extraction, agent, long_doc, fast",1
-41,ministral-14b-latest,🔵 Good,3,14B,mistral,ministral-14b-latest,🔵 Ultra (>200K),262144,Text + Vision,Yes,Yes,No,No,49,Free tier,"vision, extraction, agent, long_doc, fast",1
-42,mistral-small-2603,🔵 Good,3,unknown,mistral,mistral-small-2603,🔵 Ultra (>200K),262144,Text + Vision,Yes,Yes,No,No,44,Free tier,"vision, extraction, agent, long_doc, fast",1
-43,mistral-small-latest,🔵 Good,3,unknown,mistral,mistral-small-latest,🔵 Ultra (>200K),262144,Text + Vision,Yes,Yes,No,No,44,Free tier,"vision, extraction, agent, long_doc, fast",1
-44,gemma-3-12b-it,🔵 Good,3,12B,nvidia,google/gemma-3-12b-it,⚪ Unknown,,Text + Vision,Yes~,Yes~,No,No,40,Free tier,"vision, extraction, agent, fast",1
-45,gemini-3.1-flash-lite,🔵 Good,3,unknown,gemini,gemini-3.1-flash-lite,🔵 Ultra (>200K),1048576,Text + Vision,Yes~,Yes~,No,No,49,Free tier,"vision, extraction, agent, long_doc, fast",1
-46,gemini-3.1-flash-lite-preview,🔵 Good,3,unknown,gemini,gemini-3.1-flash-lite-preview,🔵 Ultra (>200K),1048576,Text + Vision,Yes~,Yes~,No,No,49,Free tier,"vision, extraction, agent, long_doc, fast",1
-47,gemini-3.5-flash-lite,🔵 Good,3,unknown,gemini,gemini-3.5-flash-lite,🔵 Ultra (>200K),1048576,Text + Vision,Yes~,Yes~,No,No,49,Free tier,"vision, extraction, agent, long_doc, fast",1
-48,gemini-flash-lite-latest,🔵 Good,3,unknown,gemini,gemini-flash-lite-latest,🔵 Ultra (>200K),1048576,Text + Vision,Yes~,Yes~,No,No,49,Free tier,"vision, extraction, agent, long_doc, fast",1
-49,mistral-vibe-cli-fast,🟡 Fair,2,unknown,mistral,mistral-vibe-cli-fast,🔵 Ultra (>200K),262144,Text + Vision,Yes,Yes,No,No,44,Free tier,"vision, extraction, agent, long_doc, fast",1
-50,mistral-vibe-cli-latest,🟡 Fair,2,unknown,mistral,mistral-vibe-cli-latest,🔵 Ultra (>200K),262144,Text + Vision,Yes,Yes,No,No,44,Free tier,"vision, extraction, agent, long_doc",1
-51,mistral-vibe-cli-with-tools,🟡 Fair,2,unknown,mistral,mistral-vibe-cli-with-tools,🔵 Ultra (>200K),262144,Text + Vision,Yes,Yes,No,No,44,Free tier,"vision, extraction, agent, long_doc",1
-52,mistral-code-fim-latest,🟡 Fair,2,unknown,mistral,mistral-code-fim-latest,🔵 Ultra (>200K),256000,Text,Yes,Yes,No,Yes,44,Free tier,"coding, extraction, agent, long_doc",1
-53,mistral-code-latest,🟡 Fair,2,unknown,mistral,mistral-code-latest,🔵 Ultra (>200K),256000,Text,Yes,Yes,No,Yes,44,Free tier,"coding, extraction, agent, long_doc",1
-54,ministral-8b-2512,🟡 Fair,2,8B,mistral,ministral-8b-2512,🔵 Ultra (>200K),262144,Text + Vision,Yes,Yes,No,No,55,Free tier,"vision, extraction, agent, long_doc, fast",1
-55,ministral-8b-latest,🟡 Fair,2,8B,mistral,ministral-8b-latest,🔵 Ultra (>200K),262144,Text + Vision,Yes,Yes,No,No,55,Free tier,"vision, extraction, agent, long_doc, fast",1
-56,llama3.1-8b,🟡 Fair,2,8B,cerebras,llama3.1-8b,🟢 Long (32K-200K),131072,Text,Yes~,Yes~,No,No,90,Free tier,"extraction, agent, long_doc, fast",1
-57,allam-2-7b,🟡 Fair,2,7B,groq,allam-2-7b,🟠 Short (<=8K),4096,Text,Yes~,Yes~,No,No,87,Free tier,"extraction, agent, fast",1
-58,gemma-3-4b-it,🟡 Fair,2,4B,nvidia,google/gemma-3-4b-it,⚪ Unknown,,Text + Vision,No,Yes~,No,No,53,Free tier,"vision, fast",1
-59,ministral-3b-2512,🔴 Basic,1,3B,mistral,ministral-3b-2512,🟢 Long (32K-200K),131072,Text + Vision,Yes,Yes,No,No,66,Free tier,"vision, long_doc, fast",1
-60,ministral-3b-latest,🔴 Basic,1,3B,mistral,ministral-3b-latest,🟢 Long (32K-200K),131072,Text + Vision,Yes,Yes,No,No,66,Free tier,"vision, long_doc, fast",1
-61,nemotron-3.5-lightning,🔴 Basic,1,unknown,openrouter,nvidia/nemotron-3.5-lightning:free,🔵 Ultra (>200K),1000000,Text,Yes,No,Yes,No,29,Price 0,"reasoning, agent, long_doc",1
-62,nemotron-3.5-bolt-e4b,🔴 Basic,1,unknown,nvidia,nvidia/nemotron-3.5-bolt-e4b,⚪ Unknown,,Text,Yes~,Yes~,Yes~,No,34,Free tier,"reasoning, extraction, agent",1
-63,glm-latest,🔴 Basic,1,unknown,openrouter,~z-ai/glm-latest:free,🔵 Ultra (>200K),1048576,Text,Yes,Yes,No,No,29,Price 0,"extraction, agent, long_doc",1
-64,muse-ember-1.1,🔴 Basic,1,unknown,openrouter,meta/muse-ember-1.1:free,🔵 Ultra (>200K),1048576,Text + Vision,Yes,Yes,No,No,29,Price 0,"vision, extraction, agent, long_doc",1
-65,auto,🔴 Basic,1,unknown,fastrouter,fastrouter/auto,🔵 Ultra (>200K),1000000,Text + Vision,No,No,No,No,39,Price 0,"vision, long_doc",1
-66,toolcall,🔴 Basic,1,unknown,openrouter,scaledown/toolcall:free,🔵 Ultra (>200K),1000000,Text,Yes,No,No,No,29,Price 0,"agent, long_doc",1
-67,flint-latest,🔴 Basic,1,unknown,openrouter,~recursive/flint-latest:free,🔵 Ultra (>200K),262144,Text,Yes,Yes,No,No,29,Price 0,"extraction, agent, long_doc",1
-68,flint-v1.1,🔴 Basic,1,unknown,openrouter,recursive/flint-v1.1:free,🔵 Ultra (>200K),262144,Text,Yes,Yes,No,No,29,Price 0,"extraction, agent, long_doc",1
-69,free,🔴 Basic,1,unknown,openrouter,openrouter/free,🟢 Long (32K-200K),200000,Text + Vision,Yes,Yes,No,No,29,Price 0,"vision, extraction, agent, long_doc",1
-70,voxtral-small-2507,🔴 Basic,1,unknown,mistral,voxtral-small-2507,🟡 Medium (8K-32K),32768,Text,Yes,Yes,No,No,44,Free tier,"extraction, agent, fast",1
-71,voxtral-small-latest,🔴 Basic,1,unknown,mistral,voxtral-small-latest,🟡 Medium (8K-32K),32768,Text,Yes,Yes,No,No,44,Free tier,"extraction, agent, fast",1
-72,music-v1,🔴 Basic,1,unknown,fastrouter,elevenlabs/music-v1,🟠 Short (<=8K),4100,Text,No,No,No,No,39,Price 0,general,1
-73,music-v2,🔴 Basic,1,unknown,fastrouter,elevenlabs/music-v2,🟠 Short (<=8K),4100,Text,No,No,No,No,39,Price 0,general,1
-74,music-v2-5,🔴 Basic,1,unknown,fastrouter,elevenlabs/music-v2-5,🟠 Short (<=8K),4100,Text,No,No,No,No,39,Price 0,general,1
-75,inkling-2-mini,🔴 Basic,1,unknown,nvidia,thinkingmachines/inkling-2-mini,⚪ Unknown,,Text,Yes~,Yes~,No,No,34,Free tier,"extraction, agent, fast",1
-76,inkling-2-small,🔴 Basic,1,unknown,nvidia,thinkingmachines/inkling-2-small,⚪ Unknown,,Text,Yes~,Yes~,No,No,34,Free tier,"extraction, agent, fast",1
-77,pplx-decider-v1.3,🔴 Basic,1,unknown,nvidia,perplexity-ai/pplx-decider-v1.3,⚪ Unknown,,Text,Yes~,Yes~,No,No,34,Free tier,"extraction, agent",1
-78,lfm-3-1.7b,🔴 Basic,1,1.7B,openrouter,liquid/lfm-3-1.7b:free,🔵 Ultra (>200K),262144,Text,Yes,Yes,No,No,58,Price 0,"long_doc, fast",1
+37,gemini-decision-2,🔵 Good,3,unknown,gemini,gemini-decision-2,🔵 Ultra (>200K),1048576,Text + Vision,Yes~,Yes~,No,No,49,Free tier,"vision, extraction, agent, long_doc",1
+38,laguna-xs-2.1,🔵 Good,3,unknown,nvidia,poolside/laguna-xs-2.1,⚪ Unknown,,Text,Yes~,Yes~,No,Yes~,34,Free tier,"extraction, agent, coding",1
+39,gemini-2.5-flash-lite,🔵 Good,3,unknown,gemini,gemini-2.5-flash-lite,🔵 Ultra (>200K),1048576,Text + Vision,Yes~,Yes~,Yes~,No,49,Free tier,"reasoning, vision, extraction, agent, long_doc, fast",1
+40,starcoder2-15b,🔵 Good,3,15B,nvidia,bigcode/starcoder2-15b,⚪ Unknown,,Text,Yes~,Yes~,No,Yes~,38,Free tier,"extraction, agent, coding",1
+41,ministral-14b-2512,🔵 Good,3,14B,mistral,ministral-14b-2512,🔵 Ultra (>200K),262144,Text + Vision,Yes,Yes,No,No,49,Free tier,"vision, extraction, agent, long_doc, fast",1
+42,ministral-14b-latest,🔵 Good,3,14B,mistral,ministral-14b-latest,🔵 Ultra (>200K),262144,Text + Vision,Yes,Yes,No,No,49,Free tier,"vision, extraction, agent, long_doc, fast",1
+43,mistral-small-2603,🔵 Good,3,unknown,mistral,mistral-small-2603,🔵 Ultra (>200K),262144,Text + Vision,Yes,Yes,No,No,44,Free tier,"vision, extraction, agent, long_doc, fast",1
+44,mistral-small-latest,🔵 Good,3,unknown,mistral,mistral-small-latest,🔵 Ultra (>200K),262144,Text + Vision,Yes,Yes,No,No,44,Free tier,"vision, extraction, agent, long_doc, fast",1
+45,gemma-3-12b-it,🔵 Good,3,12B,nvidia,google/gemma-3-12b-it,⚪ Unknown,,Text + Vision,Yes~,Yes~,No,No,40,Free tier,"vision, extraction, agent, fast",1
+46,gemini-3.1-flash-lite,🔵 Good,3,unknown,gemini,gemini-3.1-flash-lite,🔵 Ultra (>200K),1048576,Text + Vision,Yes~,Yes~,No,No,49,Free tier,"vision, extraction, agent, long_doc, fast",1
+47,gemini-3.1-flash-lite-preview,🔵 Good,3,unknown,gemini,gemini-3.1-flash-lite-preview,🔵 Ultra (>200K),1048576,Text + Vision,Yes~,Yes~,No,No,49,Free tier,"vision, extraction, agent, long_doc, fast",1
+48,gemini-3.5-flash-lite,🔵 Good,3,unknown,gemini,gemini-3.5-flash-lite,🔵 Ultra (>200K),1048576,Text + Vision,Yes~,Yes~,No,No,49,Free tier,"vision, extraction, agent, long_doc, fast",1
+49,gemini-flash-lite-latest,🔵 Good,3,unknown,gemini,gemini-flash-lite-latest,🔵 Ultra (>200K),1048576,Text + Vision,Yes~,Yes~,No,No,49,Free tier,"vision, extraction, agent, long_doc, fast",1
+50,nemotron-3.5-decision-8b,🔵 Good,3,8B,nvidia,nvidia/nemotron-3.5-decision-8b,⚪ Unknown,,Text,Yes~,Yes~,Yes~,No,45,Free tier,"reasoning, extraction, agent, fast",1
+51,mistral-vibe-cli-fast,🟡 Fair,2,unknown,mistral,mistral-vibe-cli-fast,🔵 Ultra (>200K),262144,Text + Vision,Yes,Yes,No,No,44,Free tier,"vision, extraction, agent, long_doc, fast",1
+52,mistral-vibe-cli-latest,🟡 Fair,2,unknown,mistral,mistral-vibe-cli-latest,🔵 Ultra (>200K),262144,Text + Vision,Yes,Yes,No,No,44,Free tier,"vision, extraction, agent, long_doc",1
+53,mistral-vibe-cli-with-tools,🟡 Fair,2,unknown,mistral,mistral-vibe-cli-with-tools,🔵 Ultra (>200K),262144,Text + Vision,Yes,Yes,No,No,44,Free tier,"vision, extraction, agent, long_doc",1
+54,mistral-code-fim-latest,🟡 Fair,2,unknown,mistral,mistral-code-fim-latest,🔵 Ultra (>200K),256000,Text,Yes,Yes,No,Yes,44,Free tier,"coding, extraction, agent, long_doc",1
+55,mistral-code-latest,🟡 Fair,2,unknown,mistral,mistral-code-latest,🔵 Ultra (>200K),256000,Text,Yes,Yes,No,Yes,44,Free tier,"coding, extraction, agent, long_doc",1
+56,ministral-8b-2512,🟡 Fair,2,8B,mistral,ministral-8b-2512,🔵 Ultra (>200K),262144,Text + Vision,Yes,Yes,No,No,55,Free tier,"vision, extraction, agent, long_doc, fast",1
+57,ministral-8b-latest,🟡 Fair,2,8B,mistral,ministral-8b-latest,🔵 Ultra (>200K),262144,Text + Vision,Yes,Yes,No,No,55,Free tier,"vision, extraction, agent, long_doc, fast",1
+58,llama3.1-8b,🟡 Fair,2,8B,cerebras,llama3.1-8b,🟢 Long (32K-200K),131072,Text,Yes~,Yes~,No,No,90,Free tier,"extraction, agent, long_doc, fast",1
+59,allam-2-7b,🟡 Fair,2,7B,groq,allam-2-7b,🟠 Short (<=8K),4096,Text,Yes~,Yes~,No,No,87,Free tier,"extraction, agent, fast",1
+60,gemma-3-4b-it,🟡 Fair,2,4B,nvidia,google/gemma-3-4b-it,⚪ Unknown,,Text + Vision,No,Yes~,No,No,53,Free tier,"vision, fast",1
+61,ministral-3b-2512,🔴 Basic,1,3B,mistral,ministral-3b-2512,🟢 Long (32K-200K),131072,Text + Vision,Yes,Yes,No,No,66,Free tier,"vision, long_doc, fast",1
+62,ministral-3b-latest,🔴 Basic,1,3B,mistral,ministral-3b-latest,🟢 Long (32K-200K),131072,Text + Vision,Yes,Yes,No,No,66,Free tier,"vision, long_doc, fast",1
+63,nemotron-3.5-lightning,🔴 Basic,1,unknown,openrouter,nvidia/nemotron-3.5-lightning:free,🔵 Ultra (>200K),1000000,Text,Yes,No,Yes,No,29,Price 0,"reasoning, agent, long_doc",1
+64,nemotron-3.5-bolt-e4b,🔴 Basic,1,unknown,nvidia,nvidia/nemotron-3.5-bolt-e4b,⚪ Unknown,,Text,Yes~,Yes~,Yes~,No,34,Free tier,"reasoning, extraction, agent",1
+65,glm-latest,🔴 Basic,1,unknown,openrouter,~z-ai/glm-latest:free,🔵 Ultra (>200K),1048576,Text,Yes,Yes,No,No,29,Price 0,"extraction, agent, long_doc",1
+66,auto,🔴 Basic,1,unknown,fastrouter,fastrouter/auto,🔵 Ultra (>200K),1000000,Text + Vision,No,No,No,No,39,Price 0,"vision, long_doc",1
+67,toolcall,🔴 Basic,1,unknown,openrouter,scaledown/toolcall:free,🔵 Ultra (>200K),1000000,Text,Yes,No,No,No,29,Price 0,"agent, long_doc",1
+68,flint-latest,🔴 Basic,1,unknown,openrouter,~recursive/flint-latest:free,🔵 Ultra (>200K),262144,Text,Yes,Yes,No,No,29,Price 0,"extraction, agent, long_doc",1
+69,flint-v1.1,🔴 Basic,1,unknown,openrouter,recursive/flint-v1.1:free,🔵 Ultra (>200K),262144,Text,Yes,Yes,No,No,29,Price 0,"extraction, agent, long_doc",1
+70,free,🔴 Basic,1,unknown,openrouter,openrouter/free,🟢 Long (32K-200K),200000,Text + Vision,Yes,Yes,No,No,29,Price 0,"vision, extraction, agent, long_doc",1
+71,toolcall-fast,🔴 Basic,1,unknown,openrouter,scaledown/toolcall-fast:free,🟢 Long (32K-200K),100000,Text,Yes,No,No,No,29,Price 0,"agent, long_doc, fast",1
+72,voxtral-small-2507,🔴 Basic,1,unknown,mistral,voxtral-small-2507,🟡 Medium (8K-32K),32768,Text,Yes,Yes,No,No,44,Free tier,"extraction, agent, fast",1
+73,voxtral-small-latest,🔴 Basic,1,unknown,mistral,voxtral-small-latest,🟡 Medium (8K-32K),32768,Text,Yes,Yes,No,No,44,Free tier,"extraction, agent, fast",1
+74,music-v1,🔴 Basic,1,unknown,fastrouter,elevenlabs/music-v1,🟠 Short (<=8K),4100,Text,No,No,No,No,39,Price 0,general,1
+75,music-v2,🔴 Basic,1,unknown,fastrouter,elevenlabs/music-v2,🟠 Short (<=8K),4100,Text,No,No,No,No,39,Price 0,general,1
+76,music-v2-5,🔴 Basic,1,unknown,fastrouter,elevenlabs/music-v2-5,🟠 Short (<=8K),4100,Text,No,No,No,No,39,Price 0,general,1
+77,inkling-2-mini,🔴 Basic,1,unknown,nvidia,thinkingmachines/inkling-2-mini,⚪ Unknown,,Text,Yes~,Yes~,No,No,34,Free tier,"extraction, agent, fast",1
+78,inkling-2-small,🔴 Basic,1,unknown,nvidia,thinkingmachines/inkling-2-small,⚪ Unknown,,Text,Yes~,Yes~,No,No,34,Free tier,"extraction, agent, fast",1
+79,pplx-decider-v1.3,🔴 Basic,1,unknown,nvidia,perplexity-ai/pplx-decider-v1.3,⚪ Unknown,,Text,Yes~,Yes~,No,No,34,Free tier,"extraction, agent",1
+80,lfm-3-1.7b,🔴 Basic,1,1.7B,openrouter,liquid/lfm-3-1.7b:free,🔵 Ultra (>200K),262144,Text,Yes,Yes,No,No,58,Price 0,"long_doc, fast",1
 ,,,,,,,,,,,,,,,,,
 "VISION-SPECIALIST MODELS (image models, listed separately; skip these if you only need text)",,,,,,,,,,,,,,,,,
 Rank,Model,Intelligence,Tier (1-5),Size,Gateway,Gateway model id,Context class,Context (tokens),Modality,Tools,JSON,Reasoning,Coding,Speed (0-100),Free type,Best for,Gateways in group
