@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "source": "live",
-  "updated_at": "2026-12-17T13:13:27Z",
+  "updated_at": "2026-12-17T22:09:23Z",
   "gateways": {
     "openrouter": {
       "base_url": "https://openrouter.ai/api/v1",
@@ -16552,8 +16552,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 2.6e-07,
-      "output_price": 3.8e-07,
+      "input_price": 2.8e-07,
+      "output_price": 4.2e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -16809,8 +16809,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 8.88188e-07,
-      "output_price": 1.5082e-06,
+      "input_price": 8.4347e-07,
+      "output_price": 1.5381e-06,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -16851,8 +16851,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 5.5e-07,
-      "output_price": 2e-06,
+      "input_price": 5.4912e-07,
+      "output_price": 1.64736e-06,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -16937,8 +16937,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 4.5e-08,
-      "output_price": 2.5e-07,
+      "input_price": 1e-07,
+      "output_price": 4e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -18780,8 +18780,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 9e-08,
-      "output_price": 2.7e-07,
+      "input_price": 7.65e-08,
+      "output_price": 2.295e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -20482,8 +20482,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 1.5e-07,
-      "output_price": 6e-07,
+      "input_price": 7.5e-08,
+      "output_price": 3e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -20563,7 +20563,7 @@
       "size_b": null,
       "size_label": "unknown",
       "size_class": "unknown",
-      "context_length": 1000000,
+      "context_length": 1048576,
       "context_class": "ultra",
       "long_context": true,
       "context_source": "api",
@@ -20849,6 +20849,92 @@
       "status": "active",
       "available": true,
       "first_seen": "2026-11-25T21:44:40Z",
+      "missing_since": null
+    },
+    {
+      "uid": "openrouter/mistralai/mistral-5-flash",
+      "gateway": "openrouter",
+      "model_id": "mistralai/mistral-5-flash",
+      "display_name": "Mistral: Mistral 5 Flash",
+      "kind": "chat",
+      "size_b": null,
+      "size_label": "unknown",
+      "size_class": "unknown",
+      "context_length": 1048576,
+      "context_class": "ultra",
+      "long_context": true,
+      "context_source": "api",
+      "is_free": false,
+      "free_kind": "paid",
+      "input_price": 1.05e-07,
+      "output_price": 3e-07,
+      "capabilities": {
+        "chat": true,
+        "json": true,
+        "tools": true,
+        "vision": true,
+        "coding": false,
+        "reasoning": false
+      },
+      "capability_source": "declared",
+      "categories": [
+        "general",
+        "vision",
+        "extraction",
+        "agent",
+        "long_doc",
+        "fast"
+      ],
+      "quality_hint": 35,
+      "intelligence_tier": 1,
+      "intelligence_label": "Basic",
+      "speed_hint": 29,
+      "status": "active",
+      "available": true,
+      "first_seen": "2026-12-17T22:09:23Z",
+      "missing_since": null
+    },
+    {
+      "uid": "openrouter/mistralai/mistral-5-nano",
+      "gateway": "openrouter",
+      "model_id": "mistralai/mistral-5-nano",
+      "display_name": "Mistral: Mistral 5 Nano",
+      "kind": "chat",
+      "size_b": null,
+      "size_label": "unknown",
+      "size_class": "unknown",
+      "context_length": 1048576,
+      "context_class": "ultra",
+      "long_context": true,
+      "context_source": "api",
+      "is_free": false,
+      "free_kind": "paid",
+      "input_price": 5.25e-08,
+      "output_price": 1.5e-07,
+      "capabilities": {
+        "chat": true,
+        "json": true,
+        "tools": true,
+        "vision": true,
+        "coding": false,
+        "reasoning": false
+      },
+      "capability_source": "declared",
+      "categories": [
+        "general",
+        "vision",
+        "extraction",
+        "agent",
+        "long_doc",
+        "fast"
+      ],
+      "quality_hint": 35,
+      "intelligence_tier": 1,
+      "intelligence_label": "Basic",
+      "speed_hint": 29,
+      "status": "active",
+      "available": true,
+      "first_seen": "2026-12-17T22:09:23Z",
       "missing_since": null
     },
     {
@@ -21777,10 +21863,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 29,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-11-08T06:07:37Z",
-      "missing_since": null
+      "missing_since": "2026-12-17T22:09:23Z"
     },
     {
       "uid": "openrouter/morph/morph-v3-large",
@@ -27086,8 +27172,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 8.5e-08,
-      "output_price": 1.25e-07,
+      "input_price": 7.2e-08,
+      "output_price": 1.06e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -27346,8 +27432,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 1.17e-07,
-      "output_price": 8.78e-07,
+      "input_price": 1.2e-07,
+      "output_price": 9e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -27690,8 +27776,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 4.5e-07,
-      "output_price": 3e-06,
+      "input_price": 4e-08,
+      "output_price": 1.35e-06,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -28206,8 +28292,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 1.5e-07,
-      "output_price": 1.875e-06,
+      "input_price": 2e-07,
+      "output_price": 2.5e-06,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -29673,10 +29759,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 29,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-11-25T08:40:54Z",
-      "missing_since": null
+      "missing_since": "2026-12-17T22:09:23Z"
     },
     {
       "uid": "openrouter/upstage/solar-pro4",
@@ -31556,8 +31642,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 5.5e-07,
-      "output_price": 2e-06,
+      "input_price": 5.4912e-07,
+      "output_price": 1.64736e-06,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -36388,25 +36474,31 @@
     }
   ],
   "last_refresh": {
-    "time": "2026-12-17T13:13:27Z",
+    "time": "2026-12-17T22:09:23Z",
     "gateways": {
       "openrouter": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 582,
+        "latency_ms": 482,
         "models_listed": 440,
         "chat_models": 424,
         "free_models": 14,
         "error": null,
-        "added_count": 0,
-        "removed_count": 0,
-        "added": [],
-        "removed": []
+        "added_count": 2,
+        "removed_count": 2,
+        "added": [
+          "openrouter/mistralai/mistral-5-flash",
+          "openrouter/mistralai/mistral-5-nano"
+        ],
+        "removed": [
+          "openrouter/morph/morph-v3-fast:batch",
+          "openrouter/upstage/solar-pro-4-contributor"
+        ]
       },
       "groq": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 85,
+        "latency_ms": 92,
         "models_listed": 11,
         "chat_models": 4,
         "free_models": 4,
@@ -36428,7 +36520,7 @@
       "gemini": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 139,
+        "latency_ms": 168,
         "models_listed": 73,
         "chat_models": 27,
         "free_models": 23,
@@ -36441,7 +36533,7 @@
       "mistral": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 312,
+        "latency_ms": 391,
         "models_listed": 51,
         "chat_models": 25,
         "free_models": 17,
@@ -36454,7 +36546,7 @@
       "nvidia": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 74,
+        "latency_ms": 57,
         "models_listed": 33,
         "chat_models": 18,
         "free_models": 18,
@@ -36467,7 +36559,7 @@
       "together": {
         "status": "error",
         "http_status": 401,
-        "latency_ms": 56,
+        "latency_ms": 59,
         "models_listed": null,
         "chat_models": null,
         "free_models": null,
@@ -36485,7 +36577,7 @@
       "tokenharbor": {
         "status": "no_free_models",
         "http_status": 200,
-        "latency_ms": 1326,
+        "latency_ms": 666,
         "models_listed": 99,
         "chat_models": 99,
         "free_models": 0,
@@ -36498,7 +36590,7 @@
       "fastrouter": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 169,
+        "latency_ms": 453,
         "models_listed": 324,
         "chat_models": 265,
         "free_models": 11,
@@ -36514,7 +36606,7 @@
     "skipped": 2
   },
   "summary": {
-    "total": 870,
+    "total": 872,
     "free_active": 90,
     "by_gateway": {
       "cerebras": 3,
