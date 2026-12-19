@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "source": "live",
-  "updated_at": "2026-12-19T05:18:33Z",
+  "updated_at": "2026-12-19T12:18:00Z",
   "gateways": {
     "openrouter": {
       "base_url": "https://openrouter.ai/api/v1",
@@ -18952,7 +18952,7 @@
       "is_free": false,
       "free_kind": "paid",
       "input_price": 8e-08,
-      "output_price": 4.5e-07,
+      "output_price": 1.6e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -20178,10 +20178,10 @@
       "missing_since": null
     },
     {
-      "uid": "openrouter/meta/muse-ember-1.1:free",
+      "uid": "openrouter/meta/muse-glimmer-1.5",
       "gateway": "openrouter",
-      "model_id": "meta/muse-ember-1.1:free",
-      "display_name": "Meta: Muse Ember 1.1 (free)",
+      "model_id": "meta/muse-glimmer-1.5",
+      "display_name": "Meta: Muse Glimmer 1.5",
       "kind": "chat",
       "size_b": null,
       "size_label": "unknown",
@@ -20190,14 +20190,14 @@
       "context_class": "ultra",
       "long_context": true,
       "context_source": "api",
-      "is_free": true,
-      "free_kind": "zero_price",
-      "input_price": 0.0,
-      "output_price": 0.0,
+      "is_free": false,
+      "free_kind": "paid",
+      "input_price": 3e-07,
+      "output_price": 1.2e-06,
       "capabilities": {
         "chat": true,
         "json": true,
-        "tools": true,
+        "tools": false,
         "vision": true,
         "coding": false,
         "reasoning": false
@@ -20207,17 +20207,16 @@
         "general",
         "vision",
         "extraction",
-        "agent",
         "long_doc"
       ],
       "quality_hint": 35,
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 29,
-      "status": "missing",
-      "available": false,
-      "first_seen": "2026-12-08T18:35:26Z",
-      "missing_since": "2026-12-16T08:37:49Z"
+      "status": "active",
+      "available": true,
+      "first_seen": "2026-12-19T12:18:00Z",
+      "missing_since": null
     },
     {
       "uid": "openrouter/meta/muse-glimmer-30b",
@@ -27550,8 +27549,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 6e-08,
-      "output_price": 8.8e-08,
+      "input_price": 4.9e-08,
+      "output_price": 7.2e-08,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -27810,8 +27809,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 1.17e-07,
-      "output_price": 8.78e-07,
+      "input_price": 1.2e-07,
+      "output_price": 9e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -28569,6 +28568,48 @@
       "status": "active",
       "available": true,
       "first_seen": "2026-12-04T20:54:37Z",
+      "missing_since": null
+    },
+    {
+      "uid": "openrouter/qwen/qwen4-35b-a3b:batch",
+      "gateway": "openrouter",
+      "model_id": "qwen/qwen4-35b-a3b:batch",
+      "display_name": "Qwen: Qwen4 35B A3B (batch)",
+      "kind": "chat",
+      "size_b": 35.0,
+      "size_label": "35B",
+      "size_class": "medium",
+      "context_length": 1048576,
+      "context_class": "ultra",
+      "long_context": true,
+      "context_source": "api",
+      "is_free": false,
+      "free_kind": "paid",
+      "input_price": 3e-08,
+      "output_price": 1.8e-07,
+      "capabilities": {
+        "chat": true,
+        "json": true,
+        "tools": true,
+        "vision": true,
+        "coding": false,
+        "reasoning": false
+      },
+      "capability_source": "declared",
+      "categories": [
+        "general",
+        "vision",
+        "extraction",
+        "agent",
+        "long_doc"
+      ],
+      "quality_hint": 76,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
+      "speed_hint": 23,
+      "status": "active",
+      "available": true,
+      "first_seen": "2026-12-19T12:18:00Z",
       "missing_since": null
     },
     {
@@ -36367,45 +36408,6 @@
       "missing_since": null
     },
     {
-      "uid": "tokenharbor/muse-ember-1.1:free",
-      "gateway": "tokenharbor",
-      "model_id": "muse-ember-1.1:free",
-      "display_name": "muse-ember-1.1:free",
-      "kind": "chat",
-      "size_b": null,
-      "size_label": "unknown",
-      "size_class": "unknown",
-      "context_length": 1048576,
-      "context_class": "ultra",
-      "long_context": true,
-      "context_source": "api",
-      "is_free": false,
-      "free_kind": "paid",
-      "input_price": null,
-      "output_price": null,
-      "capabilities": {
-        "chat": true,
-        "json": false,
-        "tools": false,
-        "vision": false,
-        "coding": false,
-        "reasoning": false
-      },
-      "capability_source": "inferred",
-      "categories": [
-        "general",
-        "long_doc"
-      ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
-      "speed_hint": 29,
-      "status": "missing",
-      "available": false,
-      "first_seen": "2026-12-11T15:13:30Z",
-      "missing_since": "2026-12-16T08:37:49Z"
-    },
-    {
       "uid": "tokenharbor/muse-spark-1-3",
       "gateway": "tokenharbor",
       "model_id": "muse-spark-1-3",
@@ -37017,33 +37019,28 @@
     }
   ],
   "last_refresh": {
-    "time": "2026-12-19T05:18:33Z",
+    "time": "2026-12-19T12:18:00Z",
     "gateways": {
       "openrouter": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 841,
-        "models_listed": 446,
-        "chat_models": 430,
+        "latency_ms": 561,
+        "models_listed": 448,
+        "chat_models": 432,
         "free_models": 15,
         "error": null,
-        "added_count": 3,
-        "removed_count": 3,
+        "added_count": 2,
+        "removed_count": 0,
         "added": [
-          "openrouter/amazon/ergo-1.0:batch",
-          "openrouter/prime-intellect/intellect-4",
-          "openrouter/prime-intellect/intellect-4:free"
+          "openrouter/meta/muse-glimmer-1.5",
+          "openrouter/qwen/qwen4-35b-a3b:batch"
         ],
-        "removed": [
-          "openrouter/z-ai/glm-4.5",
-          "openrouter/z-ai/glm-4.5v",
-          "openrouter/z-ai/glm-5-turbo"
-        ]
+        "removed": []
       },
       "groq": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 102,
+        "latency_ms": 89,
         "models_listed": 11,
         "chat_models": 4,
         "free_models": 4,
@@ -37065,7 +37062,7 @@
       "gemini": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 111,
+        "latency_ms": 227,
         "models_listed": 75,
         "chat_models": 29,
         "free_models": 25,
@@ -37078,7 +37075,7 @@
       "mistral": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 463,
+        "latency_ms": 634,
         "models_listed": 51,
         "chat_models": 25,
         "free_models": 17,
@@ -37091,7 +37088,7 @@
       "nvidia": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 95,
+        "latency_ms": 131,
         "models_listed": 33,
         "chat_models": 18,
         "free_models": 18,
@@ -37104,7 +37101,7 @@
       "together": {
         "status": "error",
         "http_status": 401,
-        "latency_ms": 243,
+        "latency_ms": 98,
         "models_listed": null,
         "chat_models": null,
         "free_models": null,
@@ -37122,7 +37119,7 @@
       "tokenharbor": {
         "status": "no_free_models",
         "http_status": 200,
-        "latency_ms": 451,
+        "latency_ms": 774,
         "models_listed": 101,
         "chat_models": 101,
         "free_models": 0,
@@ -37135,7 +37132,7 @@
       "fastrouter": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 310,
+        "latency_ms": 171,
         "models_listed": 325,
         "chat_models": 266,
         "free_models": 11,
