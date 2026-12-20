@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "source": "live",
-  "updated_at": "2026-12-20T05:08:28Z",
+  "updated_at": "2026-12-20T12:25:49Z",
   "gateways": {
     "openrouter": {
       "base_url": "https://openrouter.ai/api/v1",
@@ -14751,8 +14751,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 7.8e-07,
-      "output_price": 2.34e-06,
+      "input_price": 1e-06,
+      "output_price": 3e-06,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -21712,8 +21712,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 6e-07,
-      "output_price": 3e-06,
+      "input_price": 5e-07,
+      "output_price": 2.5e-06,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -28311,50 +28311,6 @@
       "available": true,
       "first_seen": "2026-10-08T17:59:10Z",
       "missing_since": null
-    },
-    {
-      "uid": "openrouter/qwen/qwen3.8-flash-next",
-      "gateway": "openrouter",
-      "model_id": "qwen/qwen3.8-flash-next",
-      "display_name": "Qwen: Qwen3.8 Flash Next",
-      "kind": "chat",
-      "size_b": null,
-      "size_label": "unknown",
-      "size_class": "unknown",
-      "context_length": 262144,
-      "context_class": "ultra",
-      "long_context": true,
-      "context_source": "api",
-      "is_free": false,
-      "free_kind": "paid",
-      "input_price": 1.5e-07,
-      "output_price": 5e-07,
-      "capabilities": {
-        "chat": true,
-        "json": true,
-        "tools": true,
-        "vision": true,
-        "coding": false,
-        "reasoning": true
-      },
-      "capability_source": "declared",
-      "categories": [
-        "general",
-        "reasoning",
-        "vision",
-        "extraction",
-        "agent",
-        "long_doc",
-        "fast"
-      ],
-      "quality_hint": 40,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
-      "speed_hint": 29,
-      "status": "missing",
-      "available": false,
-      "first_seen": "2026-12-16T08:37:49Z",
-      "missing_since": "2026-12-17T05:57:25Z"
     },
     {
       "uid": "openrouter/qwen/qwen3.8-max-0902",
@@ -37020,12 +36976,12 @@
     }
   ],
   "last_refresh": {
-    "time": "2026-12-20T05:08:28Z",
+    "time": "2026-12-20T12:25:49Z",
     "gateways": {
       "openrouter": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 513,
+        "latency_ms": 551,
         "models_listed": 448,
         "chat_models": 432,
         "free_models": 15,
@@ -37038,7 +36994,7 @@
       "groq": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 101,
+        "latency_ms": 139,
         "models_listed": 11,
         "chat_models": 4,
         "free_models": 4,
@@ -37060,7 +37016,7 @@
       "gemini": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 143,
+        "latency_ms": 160,
         "models_listed": 75,
         "chat_models": 29,
         "free_models": 25,
@@ -37073,7 +37029,7 @@
       "mistral": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 417,
+        "latency_ms": 284,
         "models_listed": 51,
         "chat_models": 25,
         "free_models": 17,
@@ -37086,7 +37042,7 @@
       "nvidia": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 91,
+        "latency_ms": 131,
         "models_listed": 33,
         "chat_models": 18,
         "free_models": 18,
@@ -37099,7 +37055,7 @@
       "together": {
         "status": "error",
         "http_status": 401,
-        "latency_ms": 110,
+        "latency_ms": 154,
         "models_listed": null,
         "chat_models": null,
         "free_models": null,
@@ -37117,7 +37073,7 @@
       "tokenharbor": {
         "status": "no_free_models",
         "http_status": 200,
-        "latency_ms": 2550,
+        "latency_ms": 1165,
         "models_listed": 101,
         "chat_models": 101,
         "free_models": 0,
@@ -37130,7 +37086,7 @@
       "fastrouter": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 171,
+        "latency_ms": 408,
         "models_listed": 325,
         "chat_models": 266,
         "free_models": 11,
@@ -37146,7 +37102,7 @@
     "skipped": 2
   },
   "summary": {
-    "total": 885,
+    "total": 884,
     "free_active": 93,
     "by_gateway": {
       "cerebras": 3,
