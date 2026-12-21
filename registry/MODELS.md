@@ -1,6 +1,6 @@
 # Free LLM models: decision tables
 
-Updated **2026-12-20T21:39:42Z** | source: **live** | table format v3 | **93** free models on **7** gateways
+Updated **2026-12-21T05:45:56Z** | source: **live** | table format v3 | **93** free models on **7** gateways
 
 > Generated file. Do not edit by hand: it is rebuilt after every registry refresh. Grouped, colour-coded decision table: [models.csv](models.csv) (view on GitHub) and [models.xlsx](models.xlsx) (download, real colours + filters).
 
@@ -182,7 +182,7 @@ Legend: ✅ declared by the gateway | ✅~ inferred from the name (not declared)
 
 | Gateway | Status | HTTP | Free models | Added | Removed | Error |
 |---|---|---:|---:|---:|---:|---|
-| openrouter | ok | 200 | 15 | 0 | 0 |  |
+| openrouter | ok | 200 | 15 | 1 | 0 |  |
 | groq | ok | 200 | 4 | 0 | 0 |  |
 | cerebras | skipped | – | – | – | – | API key not configured |
 | gemini | ok | 200 | 25 | 0 | 0 |  |
