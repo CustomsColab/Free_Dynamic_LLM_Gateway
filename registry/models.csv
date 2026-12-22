@@ -81,16 +81,15 @@ Rank,Model,Intelligence,Tier (1-5),Size,Gateway,Gateway model id,Context class,C
 72,flint-latest,🔴 Basic,1,unknown,openrouter,~recursive/flint-latest:free,🔵 Ultra (>200K),262144,Text,Yes,Yes,No,No,29,Price 0,"extraction, agent, long_doc",1
 73,flint-v1.1,🔴 Basic,1,unknown,openrouter,recursive/flint-v1.1:free,🔵 Ultra (>200K),262144,Text,Yes,Yes,No,No,29,Price 0,"extraction, agent, long_doc",1
 74,free,🔴 Basic,1,unknown,openrouter,openrouter/free,🟢 Long (32K-200K),200000,Text + Vision,Yes,Yes,No,No,29,Price 0,"vision, extraction, agent, long_doc",1
-75,toolcall-fast,🔴 Basic,1,unknown,openrouter,scaledown/toolcall-fast:free,🟢 Long (32K-200K),100000,Text,Yes,No,No,No,29,Price 0,"agent, long_doc, fast",1
-76,voxtral-small-2507,🔴 Basic,1,unknown,mistral,voxtral-small-2507,🟡 Medium (8K-32K),32768,Text,Yes,Yes,No,No,44,Free tier,"extraction, agent, fast",1
-77,voxtral-small-latest,🔴 Basic,1,unknown,mistral,voxtral-small-latest,🟡 Medium (8K-32K),32768,Text,Yes,Yes,No,No,44,Free tier,"extraction, agent, fast",1
-78,music-v1,🔴 Basic,1,unknown,fastrouter,elevenlabs/music-v1,🟠 Short (<=8K),4100,Text,No,No,No,No,39,Price 0,general,1
-79,music-v2,🔴 Basic,1,unknown,fastrouter,elevenlabs/music-v2,🟠 Short (<=8K),4100,Text,No,No,No,No,39,Price 0,general,1
-80,music-v2-5,🔴 Basic,1,unknown,fastrouter,elevenlabs/music-v2-5,🟠 Short (<=8K),4100,Text,No,No,No,No,39,Price 0,general,1
-81,inkling-2-mini,🔴 Basic,1,unknown,nvidia,thinkingmachines/inkling-2-mini,⚪ Unknown,,Text,Yes~,Yes~,No,No,34,Free tier,"extraction, agent, fast",1
-82,inkling-2-small,🔴 Basic,1,unknown,nvidia,thinkingmachines/inkling-2-small,⚪ Unknown,,Text,Yes~,Yes~,No,No,34,Free tier,"extraction, agent, fast",1
-83,pplx-decider-v1.3,🔴 Basic,1,unknown,nvidia,perplexity-ai/pplx-decider-v1.3,⚪ Unknown,,Text,Yes~,Yes~,No,No,34,Free tier,"extraction, agent",1
-84,lfm-3-1.7b,🔴 Basic,1,1.7B,openrouter,liquid/lfm-3-1.7b:free,🔵 Ultra (>200K),262144,Text,Yes,Yes,No,No,58,Price 0,"long_doc, fast",1
+75,voxtral-small-2507,🔴 Basic,1,unknown,mistral,voxtral-small-2507,🟡 Medium (8K-32K),32768,Text,Yes,Yes,No,No,44,Free tier,"extraction, agent, fast",1
+76,voxtral-small-latest,🔴 Basic,1,unknown,mistral,voxtral-small-latest,🟡 Medium (8K-32K),32768,Text,Yes,Yes,No,No,44,Free tier,"extraction, agent, fast",1
+77,music-v1,🔴 Basic,1,unknown,fastrouter,elevenlabs/music-v1,🟠 Short (<=8K),4100,Text,No,No,No,No,39,Price 0,general,1
+78,music-v2,🔴 Basic,1,unknown,fastrouter,elevenlabs/music-v2,🟠 Short (<=8K),4100,Text,No,No,No,No,39,Price 0,general,1
+79,music-v2-5,🔴 Basic,1,unknown,fastrouter,elevenlabs/music-v2-5,🟠 Short (<=8K),4100,Text,No,No,No,No,39,Price 0,general,1
+80,inkling-2-mini,🔴 Basic,1,unknown,nvidia,thinkingmachines/inkling-2-mini,⚪ Unknown,,Text,Yes~,Yes~,No,No,34,Free tier,"extraction, agent, fast",1
+81,inkling-2-small,🔴 Basic,1,unknown,nvidia,thinkingmachines/inkling-2-small,⚪ Unknown,,Text,Yes~,Yes~,No,No,34,Free tier,"extraction, agent, fast",1
+82,pplx-decider-v1.3,🔴 Basic,1,unknown,nvidia,perplexity-ai/pplx-decider-v1.3,⚪ Unknown,,Text,Yes~,Yes~,No,No,34,Free tier,"extraction, agent",1
+83,lfm-3-1.7b,🔴 Basic,1,1.7B,openrouter,liquid/lfm-3-1.7b:free,🔵 Ultra (>200K),262144,Text,Yes,Yes,No,No,58,Price 0,"long_doc, fast",1
 ,,,,,,,,,,,,,,,,,
 "VISION-SPECIALIST MODELS (image models, listed separately; skip these if you only need text)",,,,,,,,,,,,,,,,,
 Rank,Model,Intelligence,Tier (1-5),Size,Gateway,Gateway model id,Context class,Context (tokens),Modality,Tools,JSON,Reasoning,Coding,Speed (0-100),Free type,Best for,Gateways in group

@@ -1,6 +1,6 @@
 # Free LLM models: decision tables
 
-Updated **2026-12-22T14:09:25Z** | source: **live** | table format v3 | **94** free models on **7** gateways
+Updated **2026-12-22T23:11:39Z** | source: **live** | table format v3 | **93** free models on **7** gateways
 
 > Generated file. Do not edit by hand: it is rebuilt after every registry refresh. Grouped, colour-coded decision table: [models.csv](models.csv) (view on GitHub) and [models.xlsx](models.xlsx) (download, real colours + filters).
 
@@ -9,7 +9,7 @@ Updated **2026-12-22T14:09:25Z** | source: **live** | table format v3 | **94** f
 | Class | Tokens | About | Use it for | Notes | Models |
 |---|---|---|---|---|---|
 | **ultra** | over 200K | ~150K+ words | whole books, huge codebases, dozens of documents at once | Few models (mostly Gemini). Slowest, and free token-per-minute limits bite first | 56 |
-| **long** | 32K - 200K | ~25K-150K words | long reports, contracts, notices, big code files, many RAG chunks | Task `long_doc` picks from here. Send only what you need: quality drops near the limit | 13 |
+| **long** | 32K - 200K | ~25K-150K words | long reports, contracts, notices, big code files, many RAG chunks | Task `long_doc` picks from here. Send only what you need: quality drops near the limit | 12 |
 | **medium** | 8K - 32K | ~6K-25K words | RAG answers with a few chunks, one document, code review | Good default for most apps | 3 |
 | **short** | up to 8K | up to ~6K words | chat, classification, SQL/JSON generation, short Q&A | Fastest and cheapest on quota. Use task `fast` | 4 |
 | **unknown** | not reported | ? | treat as short until tested | The gateway does not report context length and no safe default is known | 18 |
@@ -26,7 +26,7 @@ Rule of thumb: 1 token is about 4 characters, or 0.75 English words. Your app ca
 | groq | – | 3 | – | 1 | – | **4** |
 | mistral | 13 | 2 | 2 | – | – | **17** |
 | nvidia | 2 | – | – | – | 16 | **18** |
-| openrouter | 14 | 2 | – | – | – | **16** |
+| openrouter | 14 | 1 | – | – | – | **15** |
 
 Free models by **intelligence** and context class (pick the row you need, then the context you need):
 
@@ -36,7 +36,7 @@ Free models by **intelligence** and context class (pick the row you need, then t
 | ★★★★☆ Strong | 14 | 1 | 1 | – | 5 | **21** |
 | ★★★☆☆ Good | 22 | 3 | – | – | 6 | **31** |
 | ★★☆☆☆ Fair | 7 | 1 | – | 1 | 1 | **10** |
-| ★☆☆☆☆ Basic | 10 | 4 | 2 | 3 | 4 | **23** |
+| ★☆☆☆☆ Basic | 10 | 3 | 2 | 3 | 4 | **22** |
 
 ## 3. Best picks per task
 
@@ -121,7 +121,7 @@ Legend: ✅ declared by the gateway | ✅~ inferred from the name (not declared)
 | openrouter | `~z-ai/glm-latest:free` | unknown | 1M | ✅ | ✅ | – | – | – | ★☆☆☆☆ Basic (35) | 29 | price 0 | extraction, agent, long_doc |
 | openrouter | `liquid/lfm-3-1.7b:free` | 1.7B | 256K | ✅ | ✅ | – | – | – | ★☆☆☆☆ Basic (33) | 58 | price 0 | long_doc, fast |
 
-### Long context (32K - 200K), 13 models
+### Long context (32K - 200K), 12 models
 
 | Gateway | Model | Size | Context | Tools | JSON | Vision | Code | Reasoning | Intelligence | Speed | Free type | Best for |
 |---|---|---:|---:|:-:|:-:|:-:|:-:|:-:|---|---:|---|---|
@@ -137,7 +137,6 @@ Legend: ✅ declared by the gateway | ✅~ inferred from the name (not declared)
 | mistral | `ministral-3b-2512` | 3B | 128K | ✅ | ✅ | ✅ | – | – | ★☆☆☆☆ Basic (41) | 66 | free tier | vision, long_doc, fast |
 | mistral | `ministral-3b-latest` | 3B | 128K | ✅ | ✅ | ✅ | – | – | ★☆☆☆☆ Basic (41) | 66 | free tier | vision, long_doc, fast |
 | openrouter | `openrouter/free` | unknown | 200K | ✅ | ✅ | ✅ | – | – | ★☆☆☆☆ Basic (35) | 29 | price 0 | vision, extraction, agent, long_doc |
-| openrouter | `scaledown/toolcall-fast:free` | unknown | 100K | ✅ | – | – | – | – | ★☆☆☆☆ Basic (35) | 29 | price 0 | agent, long_doc, fast |
 
 ### Medium context (8K - 32K), 3 models
 
@@ -183,7 +182,7 @@ Legend: ✅ declared by the gateway | ✅~ inferred from the name (not declared)
 
 | Gateway | Status | HTTP | Free models | Added | Removed | Error |
 |---|---|---:|---:|---:|---:|---|
-| openrouter | ok | 200 | 16 | 1 | 0 |  |
+| openrouter | ok | 200 | 15 | 3 | 4 |  |
 | groq | ok | 200 | 4 | 0 | 0 |  |
 | cerebras | skipped | – | – | – | – | API key not configured |
 | gemini | ok | 200 | 25 | 0 | 0 |  |
@@ -191,8 +190,8 @@ Legend: ✅ declared by the gateway | ✅~ inferred from the name (not declared)
 | nvidia | ok | 200 | 18 | 0 | 0 |  |
 | together | error | 401 | – | – | – | Client error '401 Unauthorized' for url 'https://api.together.xyz/v1/m |
 | fireworks | skipped | – | – | – | – | API key not configured |
-| tokenharbor | no_free_models | 200 | 0 | 1 | 0 |  |
-| fastrouter | ok | 200 | 11 | 3 | 0 |  |
+| tokenharbor | no_free_models | 200 | 0 | 0 | 0 |  |
+| fastrouter | ok | 200 | 11 | 0 | 0 |  |
 
 Full history: [refresh_log.jsonl](refresh_log.jsonl).
 
