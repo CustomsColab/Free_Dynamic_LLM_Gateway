@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "source": "live",
-  "updated_at": "2026-12-24T06:12:42Z",
+  "updated_at": "2026-12-24T13:58:33Z",
   "gateways": {
     "openrouter": {
       "base_url": "https://openrouter.ai/api/v1",
@@ -381,6 +381,45 @@
       "status": "active",
       "available": true,
       "first_seen": "2026-10-08T17:59:10Z",
+      "missing_since": null
+    },
+    {
+      "uid": "fastrouter/alibaba/happywan",
+      "gateway": "fastrouter",
+      "model_id": "alibaba/happywan",
+      "display_name": "Alibaba: HappyWan",
+      "kind": "chat",
+      "size_b": null,
+      "size_label": "unknown",
+      "size_class": "unknown",
+      "context_length": 4096,
+      "context_class": "short",
+      "long_context": false,
+      "context_source": "api",
+      "is_free": false,
+      "free_kind": "paid",
+      "input_price": null,
+      "output_price": null,
+      "capabilities": {
+        "chat": true,
+        "json": false,
+        "tools": false,
+        "vision": true,
+        "coding": false,
+        "reasoning": false
+      },
+      "capability_source": "declared",
+      "categories": [
+        "general",
+        "vision"
+      ],
+      "quality_hint": 35,
+      "intelligence_tier": 1,
+      "intelligence_label": "Basic",
+      "speed_hint": 39,
+      "status": "active",
+      "available": true,
+      "first_seen": "2026-12-24T13:58:33Z",
       "missing_since": null
     },
     {
@@ -15419,8 +15458,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 5e-07,
-      "output_price": 1.33e-06,
+      "input_price": 4.85e-07,
+      "output_price": 1.466e-06,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -18032,8 +18071,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 3.5e-08,
-      "output_price": 1.33e-07,
+      "input_price": 2.8e-08,
+      "output_price": 1.08e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -20696,8 +20735,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 5e-08,
-      "output_price": 8e-08,
+      "input_price": 2e-08,
+      "output_price": 4e-08,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -30936,10 +30975,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 29,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": null
+      "missing_since": "2026-12-24T13:58:33Z"
     },
     {
       "uid": "openrouter/thinkingmachines/inkling-small:batch",
@@ -38203,27 +38242,27 @@
     }
   ],
   "last_refresh": {
-    "time": "2026-12-24T06:12:42Z",
+    "time": "2026-12-24T13:58:33Z",
     "gateways": {
       "openrouter": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 637,
-        "models_listed": 458,
-        "chat_models": 441,
+        "latency_ms": 656,
+        "models_listed": 457,
+        "chat_models": 440,
         "free_models": 15,
         "error": null,
-        "added_count": 1,
-        "removed_count": 0,
-        "added": [
-          "openrouter/tencent/hy4.1-flash"
-        ],
-        "removed": []
+        "added_count": 0,
+        "removed_count": 1,
+        "added": [],
+        "removed": [
+          "openrouter/thinkingmachines/inkling-small"
+        ]
       },
       "groq": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 126,
+        "latency_ms": 92,
         "models_listed": 11,
         "chat_models": 4,
         "free_models": 4,
@@ -38245,7 +38284,7 @@
       "gemini": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 134,
+        "latency_ms": 115,
         "models_listed": 75,
         "chat_models": 29,
         "free_models": 25,
@@ -38258,7 +38297,7 @@
       "mistral": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 563,
+        "latency_ms": 631,
         "models_listed": 55,
         "chat_models": 25,
         "free_models": 17,
@@ -38271,7 +38310,7 @@
       "nvidia": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 137,
+        "latency_ms": 85,
         "models_listed": 33,
         "chat_models": 18,
         "free_models": 18,
@@ -38284,7 +38323,7 @@
       "together": {
         "status": "error",
         "http_status": 401,
-        "latency_ms": 119,
+        "latency_ms": 131,
         "models_listed": null,
         "chat_models": null,
         "free_models": null,
@@ -38302,7 +38341,7 @@
       "tokenharbor": {
         "status": "no_free_models",
         "http_status": 200,
-        "latency_ms": 465,
+        "latency_ms": 595,
         "models_listed": 105,
         "chat_models": 105,
         "free_models": 0,
@@ -38315,14 +38354,16 @@
       "fastrouter": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 141,
-        "models_listed": 318,
-        "chat_models": 261,
+        "latency_ms": 259,
+        "models_listed": 319,
+        "chat_models": 262,
         "free_models": 11,
         "error": null,
-        "added_count": 0,
+        "added_count": 1,
         "removed_count": 0,
-        "added": [],
+        "added": [
+          "fastrouter/alibaba/happywan"
+        ],
         "removed": []
       }
     },
@@ -38331,7 +38372,7 @@
     "skipped": 2
   },
   "summary": {
-    "total": 911,
+    "total": 912,
     "free_active": 93,
     "by_gateway": {
       "cerebras": 3,
