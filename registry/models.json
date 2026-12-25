@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "source": "live",
-  "updated_at": "2026-12-25T06:09:52Z",
+  "updated_at": "2026-12-25T13:54:42Z",
   "gateways": {
     "openrouter": {
       "base_url": "https://openrouter.ai/api/v1",
@@ -9871,10 +9871,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 39,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-11-04T06:30:19Z",
-      "missing_since": null
+      "missing_since": "2026-12-25T13:54:42Z"
     },
     {
       "uid": "fastrouter/typesafe/jev-1.13.0",
@@ -14631,8 +14631,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 5e-07,
-      "output_price": 1.366e-06,
+      "input_price": 4.85e-07,
+      "output_price": 1.466e-06,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -37375,12 +37375,12 @@
     }
   ],
   "last_refresh": {
-    "time": "2026-12-25T06:09:52Z",
+    "time": "2026-12-25T13:54:42Z",
     "gateways": {
       "openrouter": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 909,
+        "latency_ms": 500,
         "models_listed": 457,
         "chat_models": 440,
         "free_models": 15,
@@ -37393,7 +37393,7 @@
       "groq": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 192,
+        "latency_ms": 188,
         "models_listed": 11,
         "chat_models": 4,
         "free_models": 4,
@@ -37415,7 +37415,7 @@
       "gemini": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 160,
+        "latency_ms": 136,
         "models_listed": 75,
         "chat_models": 29,
         "free_models": 25,
@@ -37428,7 +37428,7 @@
       "mistral": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 399,
+        "latency_ms": 351,
         "models_listed": 55,
         "chat_models": 25,
         "free_models": 17,
@@ -37441,7 +37441,7 @@
       "nvidia": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 173,
+        "latency_ms": 119,
         "models_listed": 33,
         "chat_models": 18,
         "free_models": 18,
@@ -37454,7 +37454,7 @@
       "together": {
         "status": "error",
         "http_status": 401,
-        "latency_ms": 179,
+        "latency_ms": 160,
         "models_listed": null,
         "chat_models": null,
         "free_models": null,
@@ -37472,7 +37472,7 @@
       "tokenharbor": {
         "status": "no_free_models",
         "http_status": 200,
-        "latency_ms": 544,
+        "latency_ms": 814,
         "models_listed": 105,
         "chat_models": 105,
         "free_models": 0,
@@ -37485,15 +37485,17 @@
       "fastrouter": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 372,
-        "models_listed": 319,
-        "chat_models": 262,
+        "latency_ms": 425,
+        "models_listed": 318,
+        "chat_models": 261,
         "free_models": 11,
         "error": null,
         "added_count": 0,
-        "removed_count": 0,
+        "removed_count": 1,
         "added": [],
-        "removed": []
+        "removed": [
+          "fastrouter/thinkingmachines/inkling-small"
+        ]
       }
     },
     "ok": 6,
