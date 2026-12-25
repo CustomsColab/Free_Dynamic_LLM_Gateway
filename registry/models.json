@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "source": "live",
-  "updated_at": "2026-12-25T13:54:42Z",
+  "updated_at": "2026-12-25T22:59:01Z",
   "gateways": {
     "openrouter": {
       "base_url": "https://openrouter.ai/api/v1",
@@ -17024,8 +17024,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 1.3e-07,
-      "output_price": 5.9e-07,
+      "input_price": 5e-08,
+      "output_price": 2.4e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -17200,8 +17200,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 1.3e-08,
-      "output_price": 2.1e-07,
+      "input_price": 2e-08,
+      "output_price": 1e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -17244,8 +17244,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 2.7e-08,
-      "output_price": 1.59e-07,
+      "input_price": 3e-08,
+      "output_price": 1.76e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -19041,8 +19041,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 7.5e-08,
-      "output_price": 2.25e-07,
+      "input_price": 5.625e-08,
+      "output_price": 1.6875e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -19167,8 +19167,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 6.9e-08,
-      "output_price": 1.15e-07,
+      "input_price": 8.9e-08,
+      "output_price": 1.48e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -20700,8 +20700,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 1.5e-07,
-      "output_price": 6e-07,
+      "input_price": 7.5e-08,
+      "output_price": 3e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -22003,6 +22003,50 @@
       "status": "active",
       "available": true,
       "first_seen": "2026-12-21T15:31:14Z",
+      "missing_since": null
+    },
+    {
+      "uid": "openrouter/moonshotai/kimi-k3.2-flash",
+      "gateway": "openrouter",
+      "model_id": "moonshotai/kimi-k3.2-flash",
+      "display_name": "MoonshotAI: Kimi K3.2 Flash",
+      "kind": "chat",
+      "size_b": null,
+      "size_label": "unknown",
+      "size_class": "unknown",
+      "context_length": 1048576,
+      "context_class": "ultra",
+      "long_context": true,
+      "context_source": "api",
+      "is_free": false,
+      "free_kind": "paid",
+      "input_price": 3e-07,
+      "output_price": 1.2e-06,
+      "capabilities": {
+        "chat": true,
+        "json": true,
+        "tools": true,
+        "vision": true,
+        "coding": true,
+        "reasoning": false
+      },
+      "capability_source": "declared",
+      "categories": [
+        "general",
+        "vision",
+        "extraction",
+        "agent",
+        "long_doc",
+        "fast",
+        "coding"
+      ],
+      "quality_hint": 88,
+      "intelligence_tier": 5,
+      "intelligence_label": "Top",
+      "speed_hint": 29,
+      "status": "active",
+      "available": true,
+      "first_seen": "2026-12-25T22:59:01Z",
       "missing_since": null
     },
     {
@@ -32025,8 +32069,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 1.3e-08,
-      "output_price": 2.1e-07,
+      "input_price": 2e-08,
+      "output_price": 1e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -37375,25 +37419,27 @@
     }
   ],
   "last_refresh": {
-    "time": "2026-12-25T13:54:42Z",
+    "time": "2026-12-25T22:59:01Z",
     "gateways": {
       "openrouter": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 500,
-        "models_listed": 457,
-        "chat_models": 440,
+        "latency_ms": 746,
+        "models_listed": 458,
+        "chat_models": 441,
         "free_models": 15,
         "error": null,
-        "added_count": 0,
+        "added_count": 1,
         "removed_count": 0,
-        "added": [],
+        "added": [
+          "openrouter/moonshotai/kimi-k3.2-flash"
+        ],
         "removed": []
       },
       "groq": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 188,
+        "latency_ms": 130,
         "models_listed": 11,
         "chat_models": 4,
         "free_models": 4,
@@ -37415,7 +37461,7 @@
       "gemini": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 136,
+        "latency_ms": 138,
         "models_listed": 75,
         "chat_models": 29,
         "free_models": 25,
@@ -37428,7 +37474,7 @@
       "mistral": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 351,
+        "latency_ms": 310,
         "models_listed": 55,
         "chat_models": 25,
         "free_models": 17,
@@ -37441,7 +37487,7 @@
       "nvidia": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 119,
+        "latency_ms": 140,
         "models_listed": 33,
         "chat_models": 18,
         "free_models": 18,
@@ -37454,7 +37500,7 @@
       "together": {
         "status": "error",
         "http_status": 401,
-        "latency_ms": 160,
+        "latency_ms": 173,
         "models_listed": null,
         "chat_models": null,
         "free_models": null,
@@ -37472,7 +37518,7 @@
       "tokenharbor": {
         "status": "no_free_models",
         "http_status": 200,
-        "latency_ms": 814,
+        "latency_ms": 427,
         "models_listed": 105,
         "chat_models": 105,
         "free_models": 0,
@@ -37485,17 +37531,15 @@
       "fastrouter": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 425,
+        "latency_ms": 465,
         "models_listed": 318,
         "chat_models": 261,
         "free_models": 11,
         "error": null,
         "added_count": 0,
-        "removed_count": 1,
+        "removed_count": 0,
         "added": [],
-        "removed": [
-          "fastrouter/thinkingmachines/inkling-small"
-        ]
+        "removed": []
       }
     },
     "ok": 6,
@@ -37503,7 +37547,7 @@
     "skipped": 2
   },
   "summary": {
-    "total": 891,
+    "total": 892,
     "free_active": 93,
     "by_gateway": {
       "cerebras": 3,
