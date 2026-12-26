@@ -1,6 +1,6 @@
 # Free LLM models: decision tables
 
-Updated **2026-12-25T22:59:01Z** | source: **live** | table format v3 | **93** free models on **7** gateways
+Updated **2026-12-26T05:58:57Z** | source: **live** | table format v3 | **93** free models on **7** gateways
 
 > Generated file. Do not edit by hand: it is rebuilt after every registry refresh. Grouped, colour-coded decision table: [models.csv](models.csv) (view on GitHub) and [models.xlsx](models.xlsx) (download, real colours + filters).
 
