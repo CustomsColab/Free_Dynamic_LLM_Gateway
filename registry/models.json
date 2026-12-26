@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "source": "live",
-  "updated_at": "2026-12-26T13:13:42Z",
+  "updated_at": "2026-12-26T21:55:00Z",
   "gateways": {
     "openrouter": {
       "base_url": "https://openrouter.ai/api/v1",
@@ -14631,8 +14631,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 4.85e-07,
-      "output_price": 1.466e-06,
+      "input_price": 5e-07,
+      "output_price": 1.286e-06,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -17156,8 +17156,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 2.1e-07,
-      "output_price": 1.1e-06,
+      "input_price": 3e-07,
+      "output_price": 1.2e-06,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -20658,8 +20658,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 1.5e-07,
-      "output_price": 6e-07,
+      "input_price": 7.5e-08,
+      "output_price": 3e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -21370,6 +21370,47 @@
       "missing_since": null
     },
     {
+      "uid": "openrouter/mistralai/mistral-nemo:tee",
+      "gateway": "openrouter",
+      "model_id": "mistralai/mistral-nemo:tee",
+      "display_name": "Mistral: Mistral Nemo (TEE)",
+      "kind": "chat",
+      "size_b": null,
+      "size_label": "unknown",
+      "size_class": "unknown",
+      "context_length": 131072,
+      "context_class": "long",
+      "long_context": true,
+      "context_source": "api",
+      "is_free": false,
+      "free_kind": "paid",
+      "input_price": 3e-08,
+      "output_price": 3e-08,
+      "capabilities": {
+        "chat": true,
+        "json": true,
+        "tools": true,
+        "vision": false,
+        "coding": false,
+        "reasoning": false
+      },
+      "capability_source": "declared",
+      "categories": [
+        "general",
+        "extraction",
+        "agent",
+        "long_doc"
+      ],
+      "quality_hint": 35,
+      "intelligence_tier": 1,
+      "intelligence_label": "Basic",
+      "speed_hint": 29,
+      "status": "active",
+      "available": true,
+      "first_seen": "2026-12-26T21:55:00Z",
+      "missing_since": null
+    },
+    {
       "uid": "openrouter/mistralai/mistral-small-24b-instruct-2501",
       "gateway": "openrouter",
       "model_id": "mistralai/mistral-small-24b-instruct-2501",
@@ -21935,8 +21976,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 4e-06,
-      "output_price": 2e-05,
+      "input_price": 2e-06,
+      "output_price": 1e-05,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -22088,10 +22129,10 @@
       "intelligence_tier": 5,
       "intelligence_label": "Top",
       "speed_hint": 29,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-12-18T22:03:01Z",
-      "missing_since": null
+      "missing_since": "2026-12-26T21:55:00Z"
     },
     {
       "uid": "openrouter/morph/morph-v3-fast",
@@ -26905,6 +26946,48 @@
       "missing_since": null
     },
     {
+      "uid": "openrouter/qwen/qwen3-30b-a3b-instruct-2507:tee",
+      "gateway": "openrouter",
+      "model_id": "qwen/qwen3-30b-a3b-instruct-2507:tee",
+      "display_name": "Qwen: Qwen3 30B A3B Instruct 2507 (TEE)",
+      "kind": "chat",
+      "size_b": 30.0,
+      "size_label": "30B",
+      "size_class": "medium",
+      "context_length": 262144,
+      "context_class": "ultra",
+      "long_context": true,
+      "context_source": "api",
+      "is_free": false,
+      "free_kind": "paid",
+      "input_price": 1e-07,
+      "output_price": 3.2e-07,
+      "capabilities": {
+        "chat": true,
+        "json": true,
+        "tools": true,
+        "vision": false,
+        "coding": false,
+        "reasoning": true
+      },
+      "capability_source": "declared",
+      "categories": [
+        "general",
+        "reasoning",
+        "extraction",
+        "agent",
+        "long_doc"
+      ],
+      "quality_hint": 79,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
+      "speed_hint": 25,
+      "status": "active",
+      "available": true,
+      "first_seen": "2026-12-26T21:55:00Z",
+      "missing_since": null
+    },
+    {
       "uid": "openrouter/qwen/qwen3-32b",
       "gateway": "openrouter",
       "model_id": "qwen/qwen3-32b",
@@ -27120,6 +27203,49 @@
       "missing_since": null
     },
     {
+      "uid": "openrouter/qwen/qwen3-coder-next:tee",
+      "gateway": "openrouter",
+      "model_id": "qwen/qwen3-coder-next:tee",
+      "display_name": "Qwen: Qwen3 Coder Next (TEE)",
+      "kind": "chat",
+      "size_b": null,
+      "size_label": "unknown",
+      "size_class": "unknown",
+      "context_length": 262144,
+      "context_class": "ultra",
+      "long_context": true,
+      "context_source": "api",
+      "is_free": false,
+      "free_kind": "paid",
+      "input_price": 1.1e-07,
+      "output_price": 8e-07,
+      "capabilities": {
+        "chat": true,
+        "json": true,
+        "tools": true,
+        "vision": false,
+        "coding": true,
+        "reasoning": true
+      },
+      "capability_source": "declared",
+      "categories": [
+        "general",
+        "coding",
+        "reasoning",
+        "extraction",
+        "agent",
+        "long_doc"
+      ],
+      "quality_hint": 93,
+      "intelligence_tier": 5,
+      "intelligence_label": "Top",
+      "speed_hint": 29,
+      "status": "active",
+      "available": true,
+      "first_seen": "2026-12-26T21:55:00Z",
+      "missing_since": null
+    },
+    {
       "uid": "openrouter/qwen/qwen3-next-80b-a3b-instruct",
       "gateway": "openrouter",
       "model_id": "qwen/qwen3-next-80b-a3b-instruct",
@@ -27245,6 +27371,49 @@
       "status": "active",
       "available": true,
       "first_seen": "2026-10-08T17:59:10Z",
+      "missing_since": null
+    },
+    {
+      "uid": "openrouter/qwen/qwen3-vl-30b-a3b-instruct:tee",
+      "gateway": "openrouter",
+      "model_id": "qwen/qwen3-vl-30b-a3b-instruct:tee",
+      "display_name": "Qwen: Qwen3 VL 30B A3B Instruct (TEE)",
+      "kind": "chat",
+      "size_b": 30.0,
+      "size_label": "30B",
+      "size_class": "medium",
+      "context_length": 262144,
+      "context_class": "ultra",
+      "long_context": true,
+      "context_source": "api",
+      "is_free": false,
+      "free_kind": "paid",
+      "input_price": 1.7e-07,
+      "output_price": 6.5e-07,
+      "capabilities": {
+        "chat": true,
+        "json": true,
+        "tools": true,
+        "vision": true,
+        "coding": false,
+        "reasoning": true
+      },
+      "capability_source": "declared",
+      "categories": [
+        "general",
+        "reasoning",
+        "vision",
+        "extraction",
+        "agent",
+        "long_doc"
+      ],
+      "quality_hint": 79,
+      "intelligence_tier": 4,
+      "intelligence_label": "Strong",
+      "speed_hint": 25,
+      "status": "active",
+      "available": true,
+      "first_seen": "2026-12-26T21:55:00Z",
       "missing_since": null
     },
     {
@@ -32396,10 +32565,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 29,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-12-18T22:03:01Z",
-      "missing_since": null
+      "missing_since": "2026-12-26T21:55:00Z"
     },
     {
       "uid": "openrouter/~moonshotai/kimi-pro-latest",
@@ -32458,8 +32627,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 4e-06,
-      "output_price": 2e-05,
+      "input_price": 2e-06,
+      "output_price": 1e-05,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -37296,25 +37465,33 @@
     }
   ],
   "last_refresh": {
-    "time": "2026-12-26T13:13:42Z",
+    "time": "2026-12-26T21:55:00Z",
     "gateways": {
       "openrouter": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 559,
-        "models_listed": 459,
-        "chat_models": 442,
+        "latency_ms": 562,
+        "models_listed": 461,
+        "chat_models": 444,
         "free_models": 15,
         "error": null,
-        "added_count": 0,
-        "removed_count": 0,
-        "added": [],
-        "removed": []
+        "added_count": 4,
+        "removed_count": 2,
+        "added": [
+          "openrouter/mistralai/mistral-nemo:tee",
+          "openrouter/qwen/qwen3-30b-a3b-instruct-2507:tee",
+          "openrouter/qwen/qwen3-coder-next:tee",
+          "openrouter/qwen/qwen3-vl-30b-a3b-instruct:tee"
+        ],
+        "removed": [
+          "openrouter/moonshotai/kimi-k3:tee",
+          "openrouter/~moonshotai/kimi-latest:tee"
+        ]
       },
       "groq": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 134,
+        "latency_ms": 136,
         "models_listed": 11,
         "chat_models": 4,
         "free_models": 4,
@@ -37336,7 +37513,7 @@
       "gemini": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 119,
+        "latency_ms": 116,
         "models_listed": 75,
         "chat_models": 29,
         "free_models": 25,
@@ -37349,7 +37526,7 @@
       "mistral": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 202,
+        "latency_ms": 460,
         "models_listed": 55,
         "chat_models": 25,
         "free_models": 17,
@@ -37362,7 +37539,7 @@
       "nvidia": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 105,
+        "latency_ms": 95,
         "models_listed": 33,
         "chat_models": 18,
         "free_models": 18,
@@ -37375,7 +37552,7 @@
       "together": {
         "status": "error",
         "http_status": 401,
-        "latency_ms": 109,
+        "latency_ms": 119,
         "models_listed": null,
         "chat_models": null,
         "free_models": null,
@@ -37393,7 +37570,7 @@
       "tokenharbor": {
         "status": "no_free_models",
         "http_status": 200,
-        "latency_ms": 709,
+        "latency_ms": 589,
         "models_listed": 105,
         "chat_models": 105,
         "free_models": 0,
@@ -37406,7 +37583,7 @@
       "fastrouter": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 204,
+        "latency_ms": 337,
         "models_listed": 318,
         "chat_models": 261,
         "free_models": 11,
@@ -37422,7 +37599,7 @@
     "skipped": 2
   },
   "summary": {
-    "total": 889,
+    "total": 893,
     "free_active": 93,
     "by_gateway": {
       "cerebras": 3,
