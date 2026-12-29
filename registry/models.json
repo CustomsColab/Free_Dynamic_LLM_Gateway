@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "source": "live",
-  "updated_at": "2026-12-29T07:14:31Z",
+  "updated_at": "2026-12-29T20:01:09Z",
   "gateways": {
     "openrouter": {
       "base_url": "https://openrouter.ai/api/v1",
@@ -17022,7 +17022,7 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 8.9e-07,
+      "input_price": 8.7894e-07,
       "output_price": 1.5069e-06,
       "capabilities": {
         "chat": true,
@@ -19123,8 +19123,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 7.5e-08,
-      "output_price": 2.25e-07,
+      "input_price": 6.375e-08,
+      "output_price": 1.9125e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -19249,8 +19249,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 6.3e-08,
-      "output_price": 1.06e-07,
+      "input_price": 8.3e-08,
+      "output_price": 1.39e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -20782,8 +20782,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 1.5e-07,
-      "output_price": 6e-07,
+      "input_price": 7.5e-08,
+      "output_price": 3e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -28808,8 +28808,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 2e-08,
-      "output_price": 1.5e-07,
+      "input_price": 6e-08,
+      "output_price": 3.6e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -30295,8 +30295,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 1.5e-07,
-      "output_price": 5e-07,
+      "input_price": 1.9e-07,
+      "output_price": 1.5e-06,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -37590,12 +37590,12 @@
     }
   ],
   "last_refresh": {
-    "time": "2026-12-29T07:14:31Z",
+    "time": "2026-12-29T20:01:09Z",
     "gateways": {
       "openrouter": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 483,
+        "latency_ms": 582,
         "models_listed": 460,
         "chat_models": 445,
         "free_models": 15,
@@ -37608,7 +37608,7 @@
       "groq": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 127,
+        "latency_ms": 103,
         "models_listed": 11,
         "chat_models": 4,
         "free_models": 4,
@@ -37630,7 +37630,7 @@
       "gemini": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 106,
+        "latency_ms": 126,
         "models_listed": 75,
         "chat_models": 29,
         "free_models": 25,
@@ -37643,7 +37643,7 @@
       "mistral": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 247,
+        "latency_ms": 565,
         "models_listed": 55,
         "chat_models": 25,
         "free_models": 17,
@@ -37656,7 +37656,7 @@
       "nvidia": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 72,
+        "latency_ms": 39,
         "models_listed": 33,
         "chat_models": 18,
         "free_models": 18,
@@ -37669,7 +37669,7 @@
       "together": {
         "status": "error",
         "http_status": 401,
-        "latency_ms": 110,
+        "latency_ms": 122,
         "models_listed": null,
         "chat_models": null,
         "free_models": null,
@@ -37687,7 +37687,7 @@
       "tokenharbor": {
         "status": "no_free_models",
         "http_status": 200,
-        "latency_ms": 508,
+        "latency_ms": 721,
         "models_listed": 105,
         "chat_models": 105,
         "free_models": 0,
@@ -37700,7 +37700,7 @@
       "fastrouter": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 353,
+        "latency_ms": 138,
         "models_listed": 320,
         "chat_models": 263,
         "free_models": 11,
