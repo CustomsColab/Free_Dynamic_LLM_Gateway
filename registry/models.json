@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "source": "live",
-  "updated_at": "2026-12-29T20:01:09Z",
+  "updated_at": "2026-12-30T06:37:03Z",
   "gateways": {
     "openrouter": {
       "base_url": "https://openrouter.ai/api/v1",
@@ -14671,8 +14671,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 5e-07,
-      "output_price": 1.337e-06,
+      "input_price": 4.67e-07,
+      "output_price": 1.366e-06,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -17022,7 +17022,7 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 8.7894e-07,
+      "input_price": 8.9e-07,
       "output_price": 1.5069e-06,
       "capabilities": {
         "chat": true,
@@ -17326,8 +17326,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 3.8e-08,
-      "output_price": 1.35e-07,
+      "input_price": 5e-08,
+      "output_price": 1.5e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -19123,8 +19123,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 6.375e-08,
-      "output_price": 1.9125e-07,
+      "input_price": 7.5e-08,
+      "output_price": 2.25e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -19249,8 +19249,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 8.3e-08,
-      "output_price": 1.39e-07,
+      "input_price": 7.9e-08,
+      "output_price": 1.32e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -20782,8 +20782,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 7.5e-08,
-      "output_price": 3e-07,
+      "input_price": 1.5e-07,
+      "output_price": 6e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -22214,49 +22214,6 @@
       "available": true,
       "first_seen": "2026-10-08T17:59:10Z",
       "missing_since": null
-    },
-    {
-      "uid": "openrouter/moonshotai/kimi-k3:tee",
-      "gateway": "openrouter",
-      "model_id": "moonshotai/kimi-k3:tee",
-      "display_name": "MoonshotAI: Kimi K3 (TEE)",
-      "kind": "chat",
-      "size_b": null,
-      "size_label": "unknown",
-      "size_class": "unknown",
-      "context_length": 1048576,
-      "context_class": "ultra",
-      "long_context": true,
-      "context_source": "api",
-      "is_free": false,
-      "free_kind": "paid",
-      "input_price": 2.3e-06,
-      "output_price": 1.2e-05,
-      "capabilities": {
-        "chat": true,
-        "json": true,
-        "tools": true,
-        "vision": true,
-        "coding": true,
-        "reasoning": false
-      },
-      "capability_source": "declared",
-      "categories": [
-        "general",
-        "vision",
-        "extraction",
-        "agent",
-        "long_doc",
-        "coding"
-      ],
-      "quality_hint": 88,
-      "intelligence_tier": 5,
-      "intelligence_label": "Top",
-      "speed_hint": 29,
-      "status": "missing",
-      "available": false,
-      "first_seen": "2026-12-18T22:03:01Z",
-      "missing_since": "2026-12-26T21:55:00Z"
     },
     {
       "uid": "openrouter/morph/morph-v3-fast",
@@ -29916,8 +29873,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 3.5e-08,
-      "output_price": 1.405e-07,
+      "input_price": 5e-08,
+      "output_price": 2e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -31514,8 +31471,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 6.2e-07,
-      "output_price": 2.42e-06,
+      "input_price": 6.5e-08,
+      "output_price": 5.2e-06,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -31556,8 +31513,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 4.5e-07,
-      "output_price": 2e-06,
+      "input_price": 7.74e-08,
+      "output_price": 1.554e-06,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -32652,48 +32609,6 @@
       "available": true,
       "first_seen": "2026-10-08T17:59:10Z",
       "missing_since": null
-    },
-    {
-      "uid": "openrouter/~moonshotai/kimi-latest:tee",
-      "gateway": "openrouter",
-      "model_id": "~moonshotai/kimi-latest:tee",
-      "display_name": "MoonshotAI: Kimi Latest (TEE)",
-      "kind": "chat",
-      "size_b": null,
-      "size_label": "unknown",
-      "size_class": "unknown",
-      "context_length": 1048576,
-      "context_class": "ultra",
-      "long_context": true,
-      "context_source": "api",
-      "is_free": false,
-      "free_kind": "paid",
-      "input_price": 2.3e-06,
-      "output_price": 1.2e-05,
-      "capabilities": {
-        "chat": true,
-        "json": true,
-        "tools": true,
-        "vision": true,
-        "coding": false,
-        "reasoning": false
-      },
-      "capability_source": "declared",
-      "categories": [
-        "general",
-        "vision",
-        "extraction",
-        "agent",
-        "long_doc"
-      ],
-      "quality_hint": 35,
-      "intelligence_tier": 1,
-      "intelligence_label": "Basic",
-      "speed_hint": 29,
-      "status": "missing",
-      "available": false,
-      "first_seen": "2026-12-18T22:03:01Z",
-      "missing_since": "2026-12-26T21:55:00Z"
     },
     {
       "uid": "openrouter/~moonshotai/kimi-pro-latest",
@@ -37590,12 +37505,12 @@
     }
   ],
   "last_refresh": {
-    "time": "2026-12-29T20:01:09Z",
+    "time": "2026-12-30T06:37:03Z",
     "gateways": {
       "openrouter": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 582,
+        "latency_ms": 536,
         "models_listed": 460,
         "chat_models": 445,
         "free_models": 15,
@@ -37608,7 +37523,7 @@
       "groq": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 103,
+        "latency_ms": 117,
         "models_listed": 11,
         "chat_models": 4,
         "free_models": 4,
@@ -37630,7 +37545,7 @@
       "gemini": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 126,
+        "latency_ms": 133,
         "models_listed": 75,
         "chat_models": 29,
         "free_models": 25,
@@ -37643,7 +37558,7 @@
       "mistral": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 565,
+        "latency_ms": 293,
         "models_listed": 55,
         "chat_models": 25,
         "free_models": 17,
@@ -37656,7 +37571,7 @@
       "nvidia": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 39,
+        "latency_ms": 35,
         "models_listed": 33,
         "chat_models": 18,
         "free_models": 18,
@@ -37669,7 +37584,7 @@
       "together": {
         "status": "error",
         "http_status": 401,
-        "latency_ms": 122,
+        "latency_ms": 125,
         "models_listed": null,
         "chat_models": null,
         "free_models": null,
@@ -37687,7 +37602,7 @@
       "tokenharbor": {
         "status": "no_free_models",
         "http_status": 200,
-        "latency_ms": 721,
+        "latency_ms": 526,
         "models_listed": 105,
         "chat_models": 105,
         "free_models": 0,
@@ -37700,7 +37615,7 @@
       "fastrouter": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 138,
+        "latency_ms": 191,
         "models_listed": 320,
         "chat_models": 263,
         "free_models": 11,
@@ -37716,7 +37631,7 @@
     "skipped": 2
   },
   "summary": {
-    "total": 896,
+    "total": 894,
     "free_active": 93,
     "by_gateway": {
       "cerebras": 3,
