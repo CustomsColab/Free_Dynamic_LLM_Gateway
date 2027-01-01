@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "source": "live",
-  "updated_at": "2026-12-31T19:54:04Z",
+  "updated_at": "2027-01-01T07:00:17Z",
   "gateways": {
     "openrouter": {
       "base_url": "https://openrouter.ai/api/v1",
@@ -5188,10 +5188,10 @@
       "intelligence_tier": 1,
       "intelligence_label": "Basic",
       "speed_hint": 39,
-      "status": "active",
-      "available": true,
+      "status": "missing",
+      "available": false,
       "first_seen": "2026-11-04T06:30:19Z",
-      "missing_since": null
+      "missing_since": "2027-01-01T07:00:17Z"
     },
     {
       "uid": "fastrouter/minimax/minimax-h3",
@@ -10177,7 +10177,7 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 2.1e-08,
+      "input_price": 4.2e-08,
       "output_price": 0.0,
       "capabilities": {
         "chat": true,
@@ -14879,8 +14879,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 4.4e-07,
-      "output_price": 1.317e-06,
+      "input_price": 4.09e-07,
+      "output_price": 1.226e-06,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -17314,8 +17314,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 5e-08,
-      "output_price": 2.4e-07,
+      "input_price": 1.3e-07,
+      "output_price": 5.9e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -17490,8 +17490,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 2.25e-08,
-      "output_price": 9e-08,
+      "input_price": 3e-08,
+      "output_price": 1.2e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -17780,50 +17780,6 @@
       "missing_since": null
     },
     {
-      "uid": "openrouter/google/gemini-2.5-pro-preview",
-      "gateway": "openrouter",
-      "model_id": "google/gemini-2.5-pro-preview",
-      "display_name": "Google: Gemini 2.5 Pro Preview 06-05",
-      "kind": "chat",
-      "size_b": null,
-      "size_label": "unknown",
-      "size_class": "unknown",
-      "context_length": 1048576,
-      "context_class": "ultra",
-      "long_context": true,
-      "context_source": "api",
-      "is_free": false,
-      "free_kind": "paid",
-      "input_price": 1.25e-06,
-      "output_price": 1e-05,
-      "capabilities": {
-        "chat": true,
-        "json": true,
-        "tools": true,
-        "vision": true,
-        "coding": true,
-        "reasoning": true
-      },
-      "capability_source": "declared",
-      "categories": [
-        "general",
-        "reasoning",
-        "vision",
-        "extraction",
-        "agent",
-        "long_doc",
-        "coding"
-      ],
-      "quality_hint": 99,
-      "intelligence_tier": 5,
-      "intelligence_label": "Top",
-      "speed_hint": 29,
-      "status": "missing",
-      "available": false,
-      "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": "2026-12-28T22:32:47Z"
-    },
-    {
       "uid": "openrouter/google/gemini-3-flash-preview",
       "gateway": "openrouter",
       "model_id": "google/gemini-3-flash-preview",
@@ -17995,49 +17951,6 @@
       "available": true,
       "first_seen": "2026-12-08T18:35:26Z",
       "missing_since": null
-    },
-    {
-      "uid": "openrouter/google/gemini-3.1-flash-lite-preview",
-      "gateway": "openrouter",
-      "model_id": "google/gemini-3.1-flash-lite-preview",
-      "display_name": "Google: Gemini 3.1 Flash Lite Preview",
-      "kind": "chat",
-      "size_b": null,
-      "size_label": "unknown",
-      "size_class": "unknown",
-      "context_length": 1048576,
-      "context_class": "ultra",
-      "long_context": true,
-      "context_source": "api",
-      "is_free": false,
-      "free_kind": "paid",
-      "input_price": 2.5e-07,
-      "output_price": 1.5e-06,
-      "capabilities": {
-        "chat": true,
-        "json": true,
-        "tools": true,
-        "vision": true,
-        "coding": false,
-        "reasoning": false
-      },
-      "capability_source": "declared",
-      "categories": [
-        "general",
-        "vision",
-        "extraction",
-        "agent",
-        "long_doc",
-        "fast"
-      ],
-      "quality_hint": 60,
-      "intelligence_tier": 3,
-      "intelligence_label": "Good",
-      "speed_hint": 29,
-      "status": "missing",
-      "available": false,
-      "first_seen": "2026-10-08T17:59:10Z",
-      "missing_since": "2026-12-28T22:32:47Z"
     },
     {
       "uid": "openrouter/google/gemini-3.1-flash-lite:batch",
@@ -19290,8 +19203,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 5e-08,
-      "output_price": 1e-07,
+      "input_price": 4e-08,
+      "output_price": 5e-08,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -19331,8 +19244,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 4.55e-08,
-      "output_price": 2.21e-07,
+      "input_price": 3.2878e-08,
+      "output_price": 1.20553e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -20156,8 +20069,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 2e-08,
-      "output_price": 4e-08,
+      "input_price": 5e-08,
+      "output_price": 8e-08,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -20990,8 +20903,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 7.5e-08,
-      "output_price": 3e-07,
+      "input_price": 1.5e-07,
+      "output_price": 6e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -21374,8 +21287,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 1.05e-07,
-      "output_price": 3e-07,
+      "input_price": 2.1e-07,
+      "output_price": 6e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -21417,8 +21330,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 5.25e-08,
-      "output_price": 1.5e-07,
+      "input_price": 1.05e-07,
+      "output_price": 3e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -27851,8 +27764,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 2.6e-07,
-      "output_price": 2.6e-06,
+      "input_price": 1.95e-07,
+      "output_price": 1.56e-06,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -28197,7 +28110,7 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 4.5e-07,
+      "input_price": 3.2e-07,
       "output_price": 3.2e-06,
       "capabilities": {
         "chat": true,
@@ -32448,8 +32361,8 @@
       "context_source": "api",
       "is_free": false,
       "free_kind": "paid",
-      "input_price": 2.25e-08,
-      "output_price": 9e-08,
+      "input_price": 3e-08,
+      "output_price": 1.2e-07,
       "capabilities": {
         "chat": true,
         "json": true,
@@ -37757,31 +37670,25 @@
     }
   ],
   "last_refresh": {
-    "time": "2026-12-31T19:54:04Z",
+    "time": "2027-01-01T07:00:17Z",
     "gateways": {
       "openrouter": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 544,
+        "latency_ms": 558,
         "models_listed": 458,
         "chat_models": 443,
         "free_models": 15,
         "error": null,
-        "added_count": 1,
-        "removed_count": 3,
-        "added": [
-          "openrouter/z-ai/glm-5.4:tee"
-        ],
-        "removed": [
-          "openrouter/microsoft/phi-4",
-          "openrouter/mistralai/codestral-2508",
-          "openrouter/mistralai/codestral-2508:batch"
-        ]
+        "added_count": 0,
+        "removed_count": 0,
+        "added": [],
+        "removed": []
       },
       "groq": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 103,
+        "latency_ms": 171,
         "models_listed": 11,
         "chat_models": 4,
         "free_models": 4,
@@ -37803,7 +37710,7 @@
       "gemini": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 113,
+        "latency_ms": 125,
         "models_listed": 75,
         "chat_models": 29,
         "free_models": 25,
@@ -37816,7 +37723,7 @@
       "mistral": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 343,
+        "latency_ms": 313,
         "models_listed": 55,
         "chat_models": 25,
         "free_models": 17,
@@ -37829,7 +37736,7 @@
       "nvidia": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 111,
+        "latency_ms": 134,
         "models_listed": 33,
         "chat_models": 18,
         "free_models": 18,
@@ -37842,7 +37749,7 @@
       "together": {
         "status": "error",
         "http_status": 401,
-        "latency_ms": 64,
+        "latency_ms": 146,
         "models_listed": null,
         "chat_models": null,
         "free_models": null,
@@ -37860,7 +37767,7 @@
       "tokenharbor": {
         "status": "no_free_models",
         "http_status": 200,
-        "latency_ms": 529,
+        "latency_ms": 545,
         "models_listed": 105,
         "chat_models": 105,
         "free_models": 0,
@@ -37873,15 +37780,17 @@
       "fastrouter": {
         "status": "ok",
         "http_status": 200,
-        "latency_ms": 156,
-        "models_listed": 325,
-        "chat_models": 268,
+        "latency_ms": 251,
+        "models_listed": 324,
+        "chat_models": 267,
         "free_models": 11,
         "error": null,
         "added_count": 0,
-        "removed_count": 0,
+        "removed_count": 1,
         "added": [],
-        "removed": []
+        "removed": [
+          "fastrouter/microsoft/phi-4"
+        ]
       }
     },
     "ok": 6,
@@ -37889,7 +37798,7 @@
     "skipped": 2
   },
   "summary": {
-    "total": 900,
+    "total": 898,
     "free_active": 93,
     "by_gateway": {
       "cerebras": 3,
